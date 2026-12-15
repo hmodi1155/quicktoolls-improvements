@@ -977,9 +977,6 @@ const htmlPages = [
   { file: "ar/tools/text-redactor/index.html", label: "ar:text-redactor", canonical: true },
   { file: "es/tools/text-redactor/index.html", label: "es:text-redactor", canonical: true },
   ...routeTools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
-  { file: "whatsapp-chat-analyzer/index.html", label: "whatsapp-analyzer", canonical: true },
-  { file: "ar/whatsapp-chat-analyzer/index.html", label: "ar:whatsapp-analyzer", canonical: true },
-  { file: "es/whatsapp-chat-analyzer/index.html", label: "es:whatsapp-analyzer", canonical: true },
   ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
   { file: "categories/index.html", label: "categories", canonical: true },
   ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true })),
@@ -1023,6 +1020,18 @@ check("structured data is valid JSON-LD", () => {
   }
   assert(problems.length === 0, problems.slice(0, 6).join("; "));
   return blocks + " blocks";
+});
+
+check("standalone WhatsApp Analyzer pages keep localized metadata and structured data", () => {
+  for (const [locale, prefix] of [["en", ""], ["ar", "ar/"], ["es", "es/"]]) {
+    const html = read(prefix + "whatsapp-chat-analyzer/index.html");
+    assert(html.includes('<html lang="' + locale + '"'), prefix + " WhatsApp page has wrong language");
+    assert((html.match(/<h1\\b/g) || []).length === 1, prefix + " WhatsApp page must have one H1");
+    assert(html.includes('rel="canonical"'), prefix + " WhatsApp page has no canonical");
+    assert(html.includes('"@type": "WebApplication"') || html.includes('"@type":"WebApplication"'), prefix + " WhatsApp page has no WebApplication schema");
+    assert(html.includes('"@type": "FAQPage"') || html.includes('"@type":"FAQPage"'), prefix + " WhatsApp page has no FAQ schema");
+  }
+  return "EN, AR and ES standalone pages checked";
 });
 
 check("all three homepage titles and descriptions are localized and descriptive", () => {
@@ -1293,6 +1302,18 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
       const defaultExpected = 'hreflang="x-default" href="' + base + "/" + route + '"';
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
     }
+  }
+  for (const locale of ["en", "ar", "es"]) {
+    const prefix = locale === "en" ? "" : locale + "/";
+    const file = prefix + "whatsapp-chat-analyzer/index.html";
+    const html = read(file);
+    const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+    if (!canonical || canonical[1] !== base + "/" + prefix + "whatsapp-chat-analyzer/") problems.push(file + ": standalone canonical mismatch");
+    for (const alternate of ["en", "ar", "es"]) {
+      const altPrefix = alternate === "en" ? "" : alternate + "/";
+      if (!html.includes('hreflang="' + alternate + '" href="' + base + "/" + altPrefix + "whatsapp-chat-analyzer/" + '"')) problems.push(file + ": missing " + alternate + " alternate");
+    }
+    if (!html.includes('"@type": "WebApplication"') && !html.includes('"@type":"WebApplication"')) problems.push(file + ": missing WebApplication schema");
   }
   let legacyPages = 0;
   for (const locale of retired) {
