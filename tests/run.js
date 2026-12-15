@@ -1502,7 +1502,7 @@ check("tool cards link to the matching tool pages", () => {
     if (!card) return true;
     const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
     return tool.id === "whatsapp-chat-analyzer"
-      ? href !== "/whatsapp-chat-analyzer/"
+      ? href !== "./whatsapp-chat-analyzer/"
       : !["./tools/" + tool.id + "/", "./tools/" + tool.id + "/index.html", "tools/" + tool.id + "/"].includes(href);
   });
   assert(missing.length === 0, "home has missing or incorrect tool routes: " + missing.map((tool) => tool.id).join(", "));
