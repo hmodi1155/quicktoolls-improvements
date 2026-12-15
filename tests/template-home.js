@@ -12,6 +12,8 @@ const pages = [
 ];
 for (const [route, lang, canonical] of pages) {
   const html = fs.readFileSync(path.join(ROOT, route), "utf8");
+  const source = fs.readFileSync(path.join(ROOT, "templates", "home-" + lang + ".html"), "utf8");
+  if (html !== source) throw new Error(route + " does not match its maintained source template");
   const langMatch = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i);
   if (!langMatch || langMatch[1] !== lang) throw new Error("Incorrect language: " + route);
   if (!html.includes('<link rel="canonical" href="' + canonical + '">')) throw new Error("Incorrect canonical: " + route);
