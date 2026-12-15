@@ -30,12 +30,12 @@
     var counts = { emails: 0, phones: 0, ids: 0 };
     var result = source;
     if (email.checked) result = result.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, function (m) { counts.emails++; return "[REDACTED EMAIL]"; });
-    if (ids.checked) result = result.replace(/\b\d{8,18}\b/g, function (m) { counts.ids++; return "[REDACTED ID]"; });
-    if (phone.checked) result = result.replace(/\+?\d[\d\s().-]{6,}\d/g, function (m) {
+    if (phone.checked) result = result.replace(/(?:\+\d[\d\s().-]{6,}\d|\b\d{1,4}[ -]\d{2,4}[ -]\d{3,4}(?:[ -]\d{2,4})?\b)/g, function (m) {
       var digits = m.replace(/\D/g, "");
       if (digits.length < 8 || digits.length > 15) return m;
       counts.phones++; return "[REDACTED PHONE]";
     });
+    if (ids.checked) result = result.replace(/\b\d{8,18}\b/g, function (m) { counts.ids++; return "[REDACTED ID]"; });
     return { text: result, counts: counts };
   }
   var result = "";
