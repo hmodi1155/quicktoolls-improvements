@@ -45,19 +45,24 @@
     var summary = T.summary.replace("{emails}", processed.counts.emails).replace("{phones}", processed.counts.phones).replace("{ids}", processed.counts.ids);
     status.className = "redactor-status success"; status.textContent = T.ready + " " + summary;
   }
-  var actions = el("div", { className: "tool-toolbar" });
+  [[email, T.emails], [phone, T.phones], [ids, T.ids]].forEach(function (pair) {
+    var label = el("label", { className: "redactor-option" });
+    label.appendChild(pair[0]);
+    label.appendChild(document.createTextNode(" " + pair[1]));
+    options.appendChild(label);
+  });
   var runBtn = el("button", { type: "button", className: "btn btn-primary" }, T.run);
   var copyBtn = el("button", { type: "button", className: "btn btn-outline" }, T.copy);
-  var downloadBtn = el("button", { type: "button", className: "btn ghost" }, T.download);
-  var clearBtn = el("button", { type: "button", className: "btn ghost" }, T.clear);
+  var downloadBtn = el("button", { type: "button", className: "btn btn-outline" }, T.download);
+  var clearBtn = el("button", { type: "button", className: "btn btn-outline" }, T.clear);
   runBtn.addEventListener("click", run);
   copyBtn.addEventListener("click", function () {
-    if (!result) { status.className = "msg warn"; status.textContent = T.empty; return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(result).then(function () { status.textContent = T.copied; }, function () { output.focus(); output.select(); status.textContent = T.copyFail; });
-    else { output.focus(); output.select(); status.textContent = T.copyFail; }
+    if (!result) { status.className = "redactor-status error"; status.textContent = T.empty; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(result).then(function () { status.className = "redactor-status success"; status.textContent = T.copied; }, function () { output.focus(); output.select(); status.className = "redactor-status error"; status.textContent = T.copyFail; });
+    else { output.focus(); output.select(); status.className = "redactor-status error"; status.textContent = T.copyFail; }
   });
   downloadBtn.addEventListener("click", function () {
-    if (!result) { status.className = "msg warn"; status.textContent = T.noResult; return; }
+    if (!result) { status.className = "redactor-status error"; status.textContent = T.noResult; return; }
     var blob = new Blob([result], { type: "text/plain;charset=utf-8" });
     var url = URL.createObjectURL(blob), a = el("a", { href: url, download: "redacted-text.txt" });
     document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
