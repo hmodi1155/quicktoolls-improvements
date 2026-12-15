@@ -17,6 +17,9 @@ for (const page of pages) {
   const langMatch = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i);
   if (!langMatch || langMatch[1] !== page.lang) throw new Error("Wrong language in homepage template: " + page.source);
   if (!html.includes('<link rel="canonical" href="' + page.canonical + '">')) throw new Error("Wrong canonical URL in homepage template: " + page.source);
+  if (!html.includes('Content-Security-Policy')) throw new Error(page.source + " is missing the local-resource Content Security Policy");
+  if (/<script(?![^>]*\\bsrc=)(?![^>]*application\\/ld\\+json)[^>]*>/i.test(html)) throw new Error(page.source + " contains an inline executable script");
+  if (/<(?:a|link)\\b[^>]*\\b(?:href|src)=["']\\/(?!\\/)/i.test(html)) throw new Error(page.source + " contains a root-relative asset or link that can break on project subpaths");
   const tools = (html.match(/class="tool-tile"/g) || []).length;
   if (tools !== 83) throw new Error(page.source + " must contain 83 static tool cards; found " + tools);
   const tabs = (html.match(/class="cat-tab/g) || []).length;
