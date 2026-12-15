@@ -48,9 +48,9 @@ jobs:
           for root, dirs, files in os.walk(src):
               rel = Path(root).relative_to(src)
               if rel == Path("."):
-                  dirs[:] = [d for d in dirs if d not in excluded]
+                  dirs[:] = [d for d in dirs if d not in (excluded | {".github"})]
               else:
-                  dirs[:] = [d for d in dirs if d != ".git"]
+                  dirs[:] = [d for d in dirs if d not in {".git", ".github"}]
               outdir = dst / rel
               outdir.mkdir(parents=True, exist_ok=True)
               for name in files:
