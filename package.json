@@ -2,15 +2,16 @@
   "name": "quicktools",
   "version": "3.0.0",
   "private": true,
-  "description": "82 free, private, browser-based tools built as static HTML for GitHub Pages.",
+  "description": "83 free, private, browser-based tools and 51 real estate calculators built as static HTML for GitHub Pages.",
   "scripts": {
-    "build": "node build.js && node scripts/build-locales.js && node scripts/build-articles.js && node scripts/build-magazine.js && node scripts/build-real-estate.js && node scripts/retire-locales.js && node scripts/ads-gate.js",
+    "build": "node build.js && node scripts/build-locales.js && node scripts/build-articles.js && node scripts/build-magazine.js && node scripts/build-real-estate.js && node scripts/retire-locales.js && node scripts/restore-template-home.js && node scripts/ads-gate.js",
     "test": "node tests/run.js",
     "test:fast": "node tests/run.js --no-browser",
-    "test:seo": "node tests/seo-locales.js && node tests/seo-articles.js && node tests/seo.js",
+    "test:seo": "node tests/seo-locales.js && node tests/seo-articles.js && node tests/seo.js && node tests/template-home.js",
     "test:deploy": "node tests/deploy.js",
     "serve": "node tests/server.js",
-    "audit:seo": "node scripts/adsense-seo-audit.js"
+    "audit:seo": "node scripts/adsense-seo-audit.js",
+    "test:template": "node tests/template-home.js"
   },
   "engines": {
     "node": ">=18"

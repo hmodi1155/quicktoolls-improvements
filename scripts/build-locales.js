@@ -2536,7 +2536,16 @@ for (const locale of QT_LOCALE_ORDER) {
         }
       });
     } else {
-      fs.cpSync(source, destination, { recursive: true });
+      fs.cpSync(source, destination, {
+        recursive: true,
+        filter: (entry) => {
+          const relative = path.relative(source, entry).split(path.sep).join("/");
+          // The Text Redactor has separately authored EN/AR/ES pages. Do not
+          // overwrite the translated AR/ES files with the English source copy.
+          if (folder === "tools" && (relative === "text-redactor" || relative.startsWith("text-redactor/"))) return false;
+          return true;
+        }
+      });
     }
   }
 
@@ -2546,7 +2555,7 @@ for (const locale of QT_LOCALE_ORDER) {
     // These locale article files are editorially translated and committed as the
     // source of truth. Do not replace them with the English source during build;
     // this keeps future builds from silently regressing article copy.
-    if ((preservedTranslatedArticleLocales.has(locale) && rel.includes("articles/") && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "whatsapp-chat-analyzer/index.html" && fs.existsSync(dest))) continue;
+    if ((preservedTranslatedArticleLocales.has(locale) && rel.includes("articles/") && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "whatsapp-chat-analyzer/index.html" && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "tools/text-redactor/index.html" && fs.existsSync(dest))) continue;
     fs.writeFileSync(dest, localize(sourceHtml.get(rel), locale, rel), "utf8");
   }
 }

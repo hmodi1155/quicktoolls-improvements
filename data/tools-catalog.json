@@ -2,7 +2,7 @@
   "site_name": "QuickToolls",
   "domain": "https://quicktoolls.com",
   "total_core_tools": 83,
-  "total_real_estate_tools": 45,
+  "total_real_estate_tools": 51,
   "tools": [
     {
       "slug": "pdf-merge",
@@ -1641,6 +1641,36 @@
       "slug": "square-feet-to-acres-converter",
       "title": "Square Feet to Acres Converter",
       "desc": "Convert square footage into exact acreage decimals."
+    },
+    {
+      "slug": "home-affordability-calculator",
+      "title": "Home Affordability Calculator",
+      "desc": "Estimate a comfortable home price from income, debts, down payment and monthly housing costs."
+    },
+    {
+      "slug": "monthly-mortgage-payment-calculator",
+      "title": "Monthly Mortgage Payment Calculator",
+      "desc": "Estimate principal and interest payments from a loan amount, interest rate and mortgage term."
+    },
+    {
+      "slug": "brrrr-calculator",
+      "title": "BRRRR Calculator",
+      "desc": "Evaluate a buy, rehab, rent, refinance and repeat deal using costs, rental income and refinance assumptions."
+    },
+    {
+      "slug": "vacancy-rate-calculator",
+      "title": "Vacancy Rate Calculator",
+      "desc": "Calculate rental vacancy rate from vacant units and total available units over a selected period."
+    },
+    {
+      "slug": "rental-property-expense-calculator",
+      "title": "Rental Property Expense Calculator",
+      "desc": "Estimate monthly and annual rental property expenses, including taxes, insurance, maintenance and management."
+    },
+    {
+      "slug": "monthly-rent-calculator",
+      "title": "Monthly Rent Calculator",
+      "desc": "Estimate monthly rent from annual rent, weekly rent or a daily rate using clear conversion assumptions."
     }
   ]
 }

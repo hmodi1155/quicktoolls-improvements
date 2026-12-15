@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>QuickToolls — A Smarter Way to Use 83+ PDF, Image, Text &amp; Calculator Tools Online</title>
+  <meta name="description" content="Free client-side online tools for PDFs, images, text, code, dates, and real estate calculations. 100% browser-based with zero file uploads and no sign-ups.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="es" href="https://quicktoolls.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/">
+  <meta property="og:title" content="QuickToolls — 83+ Free Client-Side Online Tools">
+  <meta property="og:description" content="Edit PDFs, compress images to 50KB/WebP, count words, validate JSON, and calculate business days locally in your browser with zero uploads.">
+  <meta property="og:image" content="https://quicktoolls.com/assets/img/og-cover.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicktoolls.com/">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "QuickToolls",
+    "url": "https://quicktoolls.com/",
+    "inLanguage": "en",
+    "description": "83 free client-side browser tools and 51 real estate calculators with zero file uploads."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What exactly is QuickToolls?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "QuickToolls is a free browser-based suite of 83 utility tools and 51 real estate calculators covering PDFs, images, text processing, developer formats, and dates—running 100% locally in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All PDF merging, image compression, JSON validation, and text processing execute inside your local browser memory using JavaScript and Web APIs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install software or create an account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No installation and no account required. Open QuickToolls in Chrome, Safari, Edge, or Firefox on Windows, macOS, iOS, or Android and start immediately."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-root="./">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="./assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="./index.html#all-tools" class="active">All Tools</a>
+        <a href="./real-estate-tools/index.html" class="">Real Estate</a>
+        <a href="./articles/index.html" class="">Guides</a>
+        <a href="./about.html" class="">About</a>
+        <a href="./contact.html" class="">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="./index.html" class="active" hreflang="en">EN</a>
+          <a href="./ar/index.html" class="" hreflang="ar">AR</a>
+          <a href="./es/index.html" class="" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (PDFServices-Inspired Layout with Visual Dropzone Card) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          <span>83 Free Browser Tools + 51 Real Estate Calculators &bull; 0 Uploads</span>
+        </div>
+        <h1>A smarter way to use everyday tools online</h1>
+        <p class="hero-sub">Merge PDFs, compress images to exact KB limits, analyze text, format JSON, and calculate business days in seconds—100% privately inside your browser.</p>
+
+        <div class="hero-dropzone-card" id="heroDropzone">
+          <img src="./assets/img/hero-workspace.webp" alt="QuickToolls drag and drop browser workspace for PDF, images, text, and JSON" class="hero-illustration" width="580" height="260">
+
+          <div class="hero-drop-actions">
+            <button type="button" class="btn btn-primary" id="heroFileBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Choose a file to start</span>
+            </button>
+            <a href="#all-tools" class="btn btn-outline">Browse all 83 tools</a>
+            <input type="file" id="heroFileInput" class="sr-only" accept=".pdf,.png,.jpg,.jpeg,.webp,.json,.txt,.md">
+          </div>
+
+          <div class="hero-search-wrap">
+            <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="toolSearch" class="hero-search-input" placeholder="Search 83 tools — try PDF merge, 50KB image, business days, JSON, checklist..." aria-label="Search all 83 tools">
+          </div>
+          <p class="drop-hint">Drop any PDF, image, JSON, or text file here — files are processed strictly on your device.</p>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>100% Client-Side Engine</span></div>
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>Files Stay Strictly Private</span></div>
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>Free Forever &bull; No Sign-Up</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 83 Tools Categorized Directory (Preserving ALL Real URLs) -->
+    <section class="section" id="all-tools">
+      <div class="container">
+        <div class="section-heading">
+          <h2>All 83 tools in one clean place</h2>
+          <p>Filter by category or search above to open any utility instantly with zero clutter.</p>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Tool categories">
+          <button type="button" class="cat-tab active" data-filter="all">All Tools (83)</button>
+          <button type="button" class="cat-tab" data-filter="pdf">PDF Suite (14)</button>
+          <button type="button" class="cat-tab" data-filter="image">Image Studio (12)</button>
+          <button type="button" class="cat-tab" data-filter="text">Text &amp; Writing (12)</button>
+          <button type="button" class="cat-tab" data-filter="dev">Developer &amp; Data (16)</button>
+          <button type="button" class="cat-tab" data-filter="calc">Calculators (11)</button>
+          <button type="button" class="cat-tab" data-filter="time">Date &amp; Time (7)</button>
+          <button type="button" class="cat-tab" data-filter="design">Design (5)</button>
+          <button type="button" class="cat-tab" data-filter="productivity">Productivity (6)</button>
+        </div>
+
+        <div class="tools-grid">
+          <a href="./tools/pdf-merge/" class="tool-tile" data-category="pdf" data-slug="pdf-merge">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>Merge PDF</h3>
+              <p>Combine multiple PDF files into one document in order.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-split-by-size/" class="tool-tile" data-category="pdf" data-slug="pdf-split-by-size">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>Split PDF by Size</h3>
+              <p>Split large PDFs into smaller parts by target MB size.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-extract-pages/" class="tool-tile" data-category="pdf" data-slug="pdf-extract-pages">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>Extract PDF Pages</h3>
+              <p>Save specific pages from any PDF as a clean new file.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-organize-pages/" class="tool-tile" data-category="pdf" data-slug="pdf-organize-pages">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>Organize PDF Pages</h3>
+              <p>Reorder, rotate, or delete PDF pages visually in browser.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-pdf-to-100kb/" class="tool-tile" data-category="pdf" data-slug="compress-pdf-to-100kb">
+            <div class="tile-badge">100K</div>
+            <div class="tile-body">
+              <h3>Compress PDF to 100KB</h3>
+              <p>Shrink PDF documents under 100 KB for portals and forms.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-pdf-to-200kb/" class="tool-tile" data-category="pdf" data-slug="compress-pdf-to-200kb">
+            <div class="tile-badge">200K</div>
+            <div class="tile-body">
+              <h3>Compress PDF to 200KB</h3>
+              <p>Optimize PDF size under 200 KB while preserving clarity.</p>
+            </div>
+          </a>
+          <a href="./tools/sign-pdf/" class="tool-tile" data-category="pdf" data-slug="sign-pdf">
+            <div class="tile-badge">SIGN</div>
+            <div class="tile-body">
+              <h3>Sign PDF</h3>
+              <p>Draw or type your signature and place it onto any PDF.</p>
+            </div>
+          </a>
+          <a href="./tools/ocr-pdf/" class="tool-tile" data-category="pdf" data-slug="ocr-pdf">
+            <div class="tile-badge">OCR</div>
+            <div class="tile-body">
+              <h3>OCR PDF</h3>
+              <p>Extract searchable text from scanned PDF pages locally.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-to-jpg/" class="tool-tile" data-category="pdf" data-slug="pdf-to-jpg">
+            <div class="tile-badge">JPG</div>
+            <div class="tile-body">
+              <h3>PDF to JPG</h3>
+              <p>Export every PDF page as crisp high-resolution JPG images.</p>
+            </div>
+          </a>
+          <a href="./tools/images-to-pdf/" class="tool-tile" data-category="pdf" data-slug="images-to-pdf">
+            <div class="tile-badge">IMG</div>
+            <div class="tile-body">
+              <h3>Images to PDF</h3>
+              <p>Turn JPG, PNG, and WebP photos into a single PDF file.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-watermark/" class="tool-tile" data-category="pdf" data-slug="pdf-watermark">
+            <div class="tile-badge">WM</div>
+            <div class="tile-body">
+              <h3>PDF Watermark</h3>
+              <p>Stamp text or logo watermarks across PDF pages.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-page-numbers/" class="tool-tile" data-category="pdf" data-slug="pdf-page-numbers">
+            <div class="tile-badge">123</div>
+            <div class="tile-body">
+              <h3>PDF Page Numbers</h3>
+              <p>Add customizable page numbering and skip cover pages.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-flattener/" class="tool-tile" data-category="pdf" data-slug="pdf-flattener">
+            <div class="tile-badge">FLT</div>
+            <div class="tile-body">
+              <h3>PDF Flattener</h3>
+              <p>Flatten interactive PDF forms and annotations safely.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-metadata-remover/" class="tool-tile" data-category="pdf" data-slug="pdf-metadata-remover">
+            <div class="tile-badge">META</div>
+            <div class="tile-body">
+              <h3>PDF Metadata Remover</h3>
+              <p>Strip author, software, and hidden metadata from PDFs.</p>
+            </div>
+          </a>
+          <a href="./tools/image-tool/index.html" class="tool-tile" data-category="image" data-slug="image-tool">
+            <div class="tile-badge">IMG</div>
+            <div class="tile-body">
+              <h3>Image Compressor & Studio</h3>
+              <p>Compress, resize, and convert PNG, JPG, and WebP locally.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-image-to-50kb/" class="tool-tile" data-category="image" data-slug="compress-image-to-50kb">
+            <div class="tile-badge">50K</div>
+            <div class="tile-body">
+              <h3>Compress Image to 50KB</h3>
+              <p>Hit exact 50 KB photo limits for IDs and official portals.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-image-to-100kb/" class="tool-tile" data-category="image" data-slug="compress-image-to-100kb">
+            <div class="tile-badge">100K</div>
+            <div class="tile-body">
+              <h3>Compress Image to 100KB</h3>
+              <p>Reduce JPG or PNG files under 100 KB with crisp quality.</p>
+            </div>
+          </a>
+          <a href="./tools/png-to-webp/" class="tool-tile" data-category="image" data-slug="png-to-webp">
+            <div class="tile-badge">WEBP</div>
+            <div class="tile-body">
+              <h3>PNG to WebP Converter</h3>
+              <p>Convert PNG/JPG into fast WebP files to boost page speed.</p>
+            </div>
+          </a>
+          <a href="./tools/heic-to-jpg/" class="tool-tile" data-category="image" data-slug="heic-to-jpg">
+            <div class="tile-badge">HEIC</div>
+            <div class="tile-body">
+              <h3>HEIC to JPG Converter</h3>
+              <p>Convert iPhone HEIC photos to universal JPG locally.</p>
+            </div>
+          </a>
+          <a href="./tools/avif-to-jpg/" class="tool-tile" data-category="image" data-slug="avif-to-jpg">
+            <div class="tile-badge">AVIF</div>
+            <div class="tile-body">
+              <h3>AVIF to JPG Converter</h3>
+              <p>Turn modern AVIF images into widely supported JPG/PNG.</p>
+            </div>
+          </a>
+          <a href="./tools/image-resizer/" class="tool-tile" data-category="image" data-slug="image-resizer">
+            <div class="tile-badge">SIZE</div>
+            <div class="tile-body">
+              <h3>Image Resizer</h3>
+              <p>Resize images by exact pixel width, height, or ratio.</p>
+            </div>
+          </a>
+          <a href="./tools/image-crop-rotate/" class="tool-tile" data-category="image" data-slug="image-crop-rotate">
+            <div class="tile-badge">CROP</div>
+            <div class="tile-body">
+              <h3>Image Crop & Rotate</h3>
+              <p>Crop aspect ratios, flip, and rotate photos cleanly.</p>
+            </div>
+          </a>
+          <a href="./tools/image-filters/" class="tool-tile" data-category="image" data-slug="image-filters">
+            <div class="tile-badge">FX</div>
+            <div class="tile-body">
+              <h3>Image Filters</h3>
+              <p>Apply brightness, contrast, blur, and grayscale presets.</p>
+            </div>
+          </a>
+          <a href="./tools/image-watermark/" class="tool-tile" data-category="image" data-slug="image-watermark">
+            <div class="tile-badge">WM</div>
+            <div class="tile-body">
+              <h3>Image Watermark</h3>
+              <p>Add text or logo watermarks to protect your photos.</p>
+            </div>
+          </a>
+          <a href="./tools/image-to-base64/" class="tool-tile" data-category="image" data-slug="image-to-base64">
+            <div class="tile-badge">B64</div>
+            <div class="tile-body">
+              <h3>Image to Base64</h3>
+              <p>Encode any image file into a ready-to-use Data URI.</p>
+            </div>
+          </a>
+          <a href="./tools/qr-code-generator/" class="tool-tile" data-category="image" data-slug="qr-code-generator">
+            <div class="tile-badge">QR</div>
+            <div class="tile-body">
+              <h3>QR Code Generator</h3>
+              <p>Create crisp scannable QR codes for URLs, Wi-Fi, and text.</p>
+            </div>
+          </a>
+          <a href="./tools/word-counter/index.html" class="tool-tile" data-category="text" data-slug="word-counter">
+            <div class="tile-badge">Aa</div>
+            <div class="tile-body">
+              <h3>Word & Character Counter</h3>
+              <p>Count words, characters, sentences, and keyword density.</p>
+            </div>
+          </a>
+          <a href="./tools/text-diff/index.html" class="tool-tile" data-category="text" data-slug="text-diff">
+            <div class="tile-badge">DIFF</div>
+            <div class="tile-body">
+              <h3>Text Diff Checker</h3>
+              <p>Compare two versions of text or code line by line.</p>
+            </div>
+          </a>
+          <a href="./tools/case-converter/" class="tool-tile" data-category="text" data-slug="case-converter">
+            <div class="tile-badge">CASE</div>
+            <div class="tile-body">
+              <h3>Text Case Converter</h3>
+              <p>Switch between UPPERCASE, lowercase, Title & camelCase.</p>
+            </div>
+          </a>
+          <a href="./tools/text-cleaner/" class="tool-tile" data-category="text" data-slug="text-cleaner">
+            <div class="tile-badge">CLN</div>
+            <div class="tile-body">
+              <h3>Text Cleaner</h3>
+              <p>Remove extra spaces, blank lines, and hidden formatting.</p>
+            </div>
+          </a>
+          <a href="./tools/find-replace/" class="tool-tile" data-category="text" data-slug="find-replace">
+            <div class="tile-badge">F&R</div>
+            <div class="tile-body">
+              <h3>Find & Replace Text</h3>
+              <p>Bulk find and replace text with optional regex support.</p>
+            </div>
+          </a>
+          <a href="./tools/line-tools/" class="tool-tile" data-category="text" data-slug="line-tools">
+            <div class="tile-badge">LINE</div>
+            <div class="tile-body">
+              <h3>Line Sorter & Deduplicator</h3>
+              <p>Sort lines alphabetically, reverse order, or strip duplicates.</p>
+            </div>
+          </a>
+          <a href="./tools/word-frequency/" class="tool-tile" data-category="text" data-slug="word-frequency">
+            <div class="tile-badge">FREQ</div>
+            <div class="tile-body">
+              <h3>Word Frequency Analyzer</h3>
+              <p>Find the most repeated keywords and phrases in any draft.</p>
+            </div>
+          </a>
+          <a href="./tools/text-to-speech/" class="tool-tile" data-category="text" data-slug="text-to-speech">
+            <div class="tile-badge">TTS</div>
+            <div class="tile-body">
+              <h3>Text to Speech</h3>
+              <p>Listen to pasted text aloud using native browser voices.</p>
+            </div>
+          </a>
+          <a href="./tools/markdown-preview/" class="tool-tile" data-category="text" data-slug="markdown-preview">
+            <div class="tile-badge">MD</div>
+            <div class="tile-body">
+              <h3>Markdown Live Preview</h3>
+              <p>Write Markdown and preview clean HTML side by side.</p>
+            </div>
+          </a>
+          <a href="./tools/slug-generator/" class="tool-tile" data-category="text" data-slug="slug-generator">
+            <div class="tile-badge">URL</div>
+            <div class="tile-body">
+              <h3>URL Slug Generator</h3>
+              <p>Turn article titles into clean, SEO-friendly URL slugs.</p>
+            </div>
+          </a>
+          <a href="./tools/lorem-ipsum-generator/" class="tool-tile" data-category="text" data-slug="lorem-ipsum-generator">
+            <div class="tile-badge">TXT</div>
+            <div class="tile-body">
+              <h3>Lorem Ipsum Generator</h3>
+              <p>Generate placeholder paragraphs, sentences, or words.</p>
+            </div>
+          </a>
+          <a href="./tools/text-redactor/" class="tool-tile" data-category="text" data-slug="text-redactor">
+            <div class="tile-badge">HIDE</div>
+            <div class="tile-body">
+              <h3>Zero-Upload Text Redactor</h3>
+              <p>Mask emails, phone numbers, and sensitive IDs locally.</p>
+            </div>
+          </a>
+          <a href="./tools/json-formatter/index.html" class="tool-tile" data-category="dev" data-slug="json-formatter">
+            <div class="tile-badge">{}</div>
+            <div class="tile-body">
+              <h3>JSON Formatter & Validator</h3>
+              <p>Beautify, minify, and pinpoint JSON syntax errors safely.</p>
+            </div>
+          </a>
+          <a href="./tools/csv-viewer/" class="tool-tile" data-category="dev" data-slug="csv-viewer">
+            <div class="tile-badge">CSV</div>
+            <div class="tile-body">
+              <h3>CSV Viewer & Filter</h3>
+              <p>Inspect, search, and sort large CSV tables in your browser.</p>
+            </div>
+          </a>
+          <a href="./tools/csv-json-converter/" class="tool-tile" data-category="dev" data-slug="csv-json-converter">
+            <div class="tile-badge">C2J</div>
+            <div class="tile-body">
+              <h3>CSV to JSON Converter</h3>
+              <p>Convert CSV spreadsheets to structured JSON and back.</p>
+            </div>
+          </a>
+          <a href="./tools/base64/" class="tool-tile" data-category="dev" data-slug="base64">
+            <div class="tile-badge">B64</div>
+            <div class="tile-body">
+              <h3>Base64 Encoder / Decoder</h3>
+              <p>Encode or decode Base64 and URL-safe Base64 strings.</p>
+            </div>
+          </a>
+          <a href="./tools/url-codec/" class="tool-tile" data-category="dev" data-slug="url-codec">
+            <div class="tile-badge">%20</div>
+            <div class="tile-body">
+              <h3>URL Encoder / Decoder</h3>
+              <p>Encode query parameters or decode percent-encoded links.</p>
+            </div>
+          </a>
+          <a href="./tools/url-parser/" class="tool-tile" data-category="dev" data-slug="url-parser">
+            <div class="tile-badge">URI</div>
+            <div class="tile-body">
+              <h3>URL Parser</h3>
+              <p>Break any URL into protocol, host, path, and query params.</p>
+            </div>
+          </a>
+          <a href="./tools/html-entities/" class="tool-tile" data-category="dev" data-slug="html-entities">
+            <div class="tile-badge">&lt;</div>
+            <div class="tile-body">
+              <h3>HTML Entities Encoder</h3>
+              <p>Escape or unescape HTML special characters safely.</p>
+            </div>
+          </a>
+          <a href="./tools/html-minifier/" class="tool-tile" data-category="dev" data-slug="html-minifier">
+            <div class="tile-badge">HTML</div>
+            <div class="tile-body">
+              <h3>HTML Minifier</h3>
+              <p>Strip comments and whitespace to shrink HTML payloads.</p>
+            </div>
+          </a>
+          <a href="./tools/css-minifier/" class="tool-tile" data-category="dev" data-slug="css-minifier">
+            <div class="tile-badge">CSS</div>
+            <div class="tile-body">
+              <h3>CSS Minifier</h3>
+              <p>Compress stylesheets for faster page rendering.</p>
+            </div>
+          </a>
+          <a href="./tools/sql-formatter/" class="tool-tile" data-category="dev" data-slug="sql-formatter">
+            <div class="tile-badge">SQL</div>
+            <div class="tile-body">
+              <h3>SQL Formatter</h3>
+              <p>Format complex SQL queries with readable indentation.</p>
+            </div>
+          </a>
+          <a href="./tools/xml-formatter/" class="tool-tile" data-category="dev" data-slug="xml-formatter">
+            <div class="tile-badge">XML</div>
+            <div class="tile-body">
+              <h3>XML Formatter</h3>
+              <p>Beautify and validate XML documents and sitemaps.</p>
+            </div>
+          </a>
+          <a href="./tools/regex-tester/" class="tool-tile" data-category="dev" data-slug="regex-tester">
+            <div class="tile-badge">.*</div>
+            <div class="tile-body">
+              <h3>Regex Tester</h3>
+              <p>Test regular expressions with real-time match highlighting.</p>
+            </div>
+          </a>
+          <a href="./tools/hash-generator/" class="tool-tile" data-category="dev" data-slug="hash-generator">
+            <div class="tile-badge">SHA</div>
+            <div class="tile-body">
+              <h3>Hash Generator (SHA-256)</h3>
+              <p>Generate SHA-256, SHA-512, and MD5 hashes locally.</p>
+            </div>
+          </a>
+          <a href="./tools/uuid-generator/" class="tool-tile" data-category="dev" data-slug="uuid-generator">
+            <div class="tile-badge">ID</div>
+            <div class="tile-body">
+              <h3>UUID / GUID Generator</h3>
+              <p>Generate bulk RFC-4122 v4 UUIDs with one click.</p>
+            </div>
+          </a>
+          <a href="./tools/jwt-decoder/" class="tool-tile" data-category="dev" data-slug="jwt-decoder">
+            <div class="tile-badge">JWT</div>
+            <div class="tile-body">
+              <h3>JWT Token Decoder</h3>
+              <p>Inspect JWT header and payload claims without uploading.</p>
+            </div>
+          </a>
+          <a href="./tools/number-base-converter/" class="tool-tile" data-category="dev" data-slug="number-base-converter">
+            <div class="tile-badge">HEX</div>
+            <div class="tile-body">
+              <h3>Number Base Converter</h3>
+              <p>Convert between Binary, Octal, Decimal, and Hexadecimal.</p>
+            </div>
+          </a>
+          <a href="./tools/percentage-calculator/" class="tool-tile" data-category="calc" data-slug="percentage-calculator">
+            <div class="tile-badge">%</div>
+            <div class="tile-body">
+              <h3>Percentage Calculator</h3>
+              <p>Calculate percent increase, decrease, and ratios clearly.</p>
+            </div>
+          </a>
+          <a href="./tools/discount-calculator/" class="tool-tile" data-category="calc" data-slug="discount-calculator">
+            <div class="tile-badge">TAG</div>
+            <div class="tile-body">
+              <h3>Discount Calculator</h3>
+              <p>Find final sale price and exact savings after discounts.</p>
+            </div>
+          </a>
+          <a href="./tools/sales-tax-calculator/" class="tool-tile" data-category="calc" data-slug="sales-tax-calculator">
+            <div class="tile-badge">TAX</div>
+            <div class="tile-body">
+              <h3>Sales Tax & VAT Calculator</h3>
+              <p>Add or extract VAT / sales tax (like 15% VAT) accurately.</p>
+            </div>
+          </a>
+          <a href="./tools/loan-calculator/" class="tool-tile" data-category="calc" data-slug="loan-calculator">
+            <div class="tile-badge">LOAN</div>
+            <div class="tile-body">
+              <h3>Loan Payment Calculator</h3>
+              <p>Estimate monthly payments, total interest, and schedules.</p>
+            </div>
+          </a>
+          <a href="./tools/compound-interest-calculator/" class="tool-tile" data-category="calc" data-slug="compound-interest-calculator">
+            <div class="tile-badge">ROI</div>
+            <div class="tile-body">
+              <h3>Compound Interest Calculator</h3>
+              <p>Project investment growth with recurring contributions.</p>
+            </div>
+          </a>
+          <a href="./tools/tip-calculator/" class="tool-tile" data-category="calc" data-slug="tip-calculator">
+            <div class="tile-badge">TIP</div>
+            <div class="tile-body">
+              <h3>Tip & Bill Split Calculator</h3>
+              <p>Calculate tips and split group bills fairly per person.</p>
+            </div>
+          </a>
+          <a href="./tools/scientific-calculator/" class="tool-tile" data-category="calc" data-slug="scientific-calculator">
+            <div class="tile-badge">SIN</div>
+            <div class="tile-body">
+              <h3>Scientific Calculator</h3>
+              <p>Full trigonometry, logarithms, roots, and power math.</p>
+            </div>
+          </a>
+          <a href="./tools/fraction-calculator/" class="tool-tile" data-category="calc" data-slug="fraction-calculator">
+            <div class="tile-badge">1/2</div>
+            <div class="tile-body">
+              <h3>Fraction Calculator</h3>
+              <p>Add, subtract, multiply, divide, and simplify fractions.</p>
+            </div>
+          </a>
+          <a href="./tools/statistics-calculator/" class="tool-tile" data-category="calc" data-slug="statistics-calculator">
+            <div class="tile-badge">AVG</div>
+            <div class="tile-body">
+              <h3>Statistics Calculator</h3>
+              <p>Compute mean, median, mode, variance, and std deviation.</p>
+            </div>
+          </a>
+          <a href="./tools/unit-converter/" class="tool-tile" data-category="calc" data-slug="unit-converter">
+            <div class="tile-badge">UNIT</div>
+            <div class="tile-body">
+              <h3>Unit Converter</h3>
+              <p>Convert length, weight, temperature, area, and speed.</p>
+            </div>
+          </a>
+          <a href="./tools/bmi-calculator/" class="tool-tile" data-category="calc" data-slug="bmi-calculator">
+            <div class="tile-badge">BMI</div>
+            <div class="tile-body">
+              <h3>BMI Calculator</h3>
+              <p>Check Body Mass Index across metric and imperial units.</p>
+            </div>
+          </a>
+          <a href="./tools/business-days/index.html" class="tool-tile" data-category="time" data-slug="business-days">
+            <div class="tile-badge">BIZ</div>
+            <div class="tile-body">
+              <h3>Business Days Calculator</h3>
+              <p>Add or subtract 5, 10, 15, or 30 working days skipping weekends.</p>
+            </div>
+          </a>
+          <a href="./tools/date-calculator/index.html" class="tool-tile" data-category="time" data-slug="date-calculator">
+            <div class="tile-badge">DATE</div>
+            <div class="tile-body">
+              <h3>Online Date Calculator</h3>
+              <p>Count exact days, weeks, and weekdays between two dates.</p>
+            </div>
+          </a>
+          <a href="./tools/age-calculator/" class="tool-tile" data-category="time" data-slug="age-calculator">
+            <div class="tile-badge">AGE</div>
+            <div class="tile-body">
+              <h3>Age Calculator</h3>
+              <p>Find exact age in years, months, days, and next birthday.</p>
+            </div>
+          </a>
+          <a href="./tools/days-until/" class="tool-tile" data-category="time" data-slug="days-until">
+            <div class="tile-badge">CNT</div>
+            <div class="tile-body">
+              <h3>Days Until Countdown</h3>
+              <p>Count exact days remaining until any target event date.</p>
+            </div>
+          </a>
+          <a href="./tools/time-zone-converter/" class="tool-tile" data-category="time" data-slug="time-zone-converter">
+            <div class="tile-badge">TZ</div>
+            <div class="tile-body">
+              <h3>Time Zone Converter</h3>
+              <p>Compare meeting times across global cities effortlessly.</p>
+            </div>
+          </a>
+          <a href="./tools/timestamp-converter/" class="tool-tile" data-category="time" data-slug="timestamp-converter">
+            <div class="tile-badge">UNIX</div>
+            <div class="tile-body">
+              <h3>Unix Timestamp Converter</h3>
+              <p>Convert Epoch seconds/milliseconds to human dates.</p>
+            </div>
+          </a>
+          <a href="./tools/stopwatch-timer/" class="tool-tile" data-category="time" data-slug="stopwatch-timer">
+            <div class="tile-badge">TIME</div>
+            <div class="tile-body">
+              <h3>Stopwatch & Timer</h3>
+              <p>Accurate online stopwatch, lap tracker, and countdown.</p>
+            </div>
+          </a>
+          <a href="./tools/checklist/index.html" class="tool-tile" data-category="productivity" data-slug="checklist">
+            <div class="tile-badge">CHK</div>
+            <div class="tile-body">
+              <h3>Online Checklist Creator</h3>
+              <p>Build interactive to-do checklists and export or print.</p>
+            </div>
+          </a>
+          <a href="./tools/password-generator/" class="tool-tile" data-category="productivity" data-slug="password-generator">
+            <div class="tile-badge">PWD</div>
+            <div class="tile-body">
+              <h3>Strong Password Generator</h3>
+              <p>Generate cryptographically secure random passwords.</p>
+            </div>
+          </a>
+          <a href="./tools/password-strength/" class="tool-tile" data-category="productivity" data-slug="password-strength">
+            <div class="tile-badge">CHK</div>
+            <div class="tile-body">
+              <h3>Password Strength Checker</h3>
+              <p>Estimate password entropy and crack time offline.</p>
+            </div>
+          </a>
+          <a href="./tools/random-number-generator/" class="tool-tile" data-category="productivity" data-slug="random-number-generator">
+            <div class="tile-badge">RNG</div>
+            <div class="tile-body">
+              <h3>Random Number Generator</h3>
+              <p>Pick unbiased random numbers within any custom range.</p>
+            </div>
+          </a>
+          <a href="./tools/random-picker/" class="tool-tile" data-category="productivity" data-slug="random-picker">
+            <div class="tile-badge">PICK</div>
+            <div class="tile-body">
+              <h3>Random Name Picker</h3>
+              <p>Draw fair random winners from any pasted list of names.</p>
+            </div>
+          </a>
+          <a href="./tools/color-converter/" class="tool-tile" data-category="design" data-slug="color-converter">
+            <div class="tile-badge">HEX</div>
+            <div class="tile-body">
+              <h3>Color Converter (HEX/RGB)</h3>
+              <p>Convert between HEX, RGB, HSL, and CMYK with swatches.</p>
+            </div>
+          </a>
+          <a href="./tools/contrast-checker/" class="tool-tile" data-category="design" data-slug="contrast-checker">
+            <div class="tile-badge">WCAG</div>
+            <div class="tile-body">
+              <h3>WCAG Contrast Checker</h3>
+              <p>Verify AA and AAA text contrast ratios for accessibility.</p>
+            </div>
+          </a>
+          <a href="./tools/palette-generator/" class="tool-tile" data-category="design" data-slug="palette-generator">
+            <div class="tile-badge">PAL</div>
+            <div class="tile-body">
+              <h3>Color Palette Generator</h3>
+              <p>Create harmonious brand color schemes and copy CSS vars.</p>
+            </div>
+          </a>
+          <a href="./tools/gradient-generator/" class="tool-tile" data-category="design" data-slug="gradient-generator">
+            <div class="tile-badge">GRAD</div>
+            <div class="tile-body">
+              <h3>CSS Gradient Generator</h3>
+              <p>Design smooth linear and radial CSS gradients visually.</p>
+            </div>
+          </a>
+          <a href="./tools/box-shadow-generator/" class="tool-tile" data-category="design" data-slug="box-shadow-generator">
+            <div class="tile-badge">SHAD</div>
+            <div class="tile-body">
+              <h3>CSS Box-Shadow Generator</h3>
+              <p>Tune layered shadows visually and copy clean CSS.</p>
+            </div>
+          </a>
+          <a href="./whatsapp-chat-analyzer/" class="tool-tile" data-category="productivity" data-slug="whatsapp-chat-analyzer">
+            <div class="tile-badge">CHAT</div>
+            <div class="tile-body">
+              <h3>WhatsApp Chat Analyzer</h3>
+              <p>Analyze exported chat stats & activity charts 100% locally.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          No tools matched your search. Try a broader term like <strong>PDF</strong>, <strong>image</strong>, <strong>date</strong>, or <strong>JSON</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Alternating Feature Showcases with Embedded Visual Illustrations -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Designed around how you actually work</h2>
+          <p>Built to feel as fast and calm as native desktop software—without downloads or paywalls.</p>
+        </div>
+
+        <div class="showcase-list">
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="./assets/img/feature-any-device.webp" alt="QuickToolls working smoothly across desktop laptop and mobile phone browsers" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">Cross-Platform Speed</span>
+              <h3>Any device, any modern browser</h3>
+              <p>Start organizing a PDF or compressing photos on your laptop, then run quick date or percentage checks on your phone. Every interface adapts cleanly to desktop, tablet, and mobile screens.</p>
+              <ul class="check-list">
+                <li>Works on Windows, macOS, Linux, iOS, and Android</li>
+                <li>Zero app downloads or browser extensions required</li>
+                <li>Full native localization in English, Arabic (RTL), and Spanish</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-media">
+              <img src="./assets/img/feature-privacy.webp" alt="Local browser sandbox architecture showing zero server uploads" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">Zero-Upload Privacy</span>
+              <h3>Your privacy, guaranteed by architecture</h3>
+              <p>Unlike cloud converters that upload your contracts, IDs, or API payloads to remote servers, QuickToolls executes directly inside local browser memory. When you close the tab, your data is gone.</p>
+              <ul class="check-list">
+                <li>0 KB uploaded to external servers — ever</li>
+                <li>Safe for confidential PDFs, client proposals, and JSON tokens</li>
+                <li>No registration walls or forced email tracking</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="./assets/img/feature-all-in-one.webp" alt="Overview of 83 core browser utilities and 51 real estate calculators" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">Complete Toolkit</span>
+              <h3>83 daily utilities + 51 Real Estate calculators</h3>
+              <p>Stop jumping across ten ad-heavy websites just to merge a PDF, shrink a photo under 50 KB, check working days, or estimate homeowners insurance. Everything shares one consistent, distraction-free layout.</p>
+              <p><a href="./real-estate-tools/index.html" class="btn btn-outline btn-sm">Explore all 51 Real Estate Calculators &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Easy Steps Section with Visual Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Get tasks done in 3 easy steps</h2>
+          <p>Works exactly the way you expect it to—fast, predictable, and clear.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <img src="./assets/img/step-1-select.webp" alt="Step 1: Select a tool or drop your file" width="380" height="180" loading="lazy">
+            <h3>1. Choose a tool or drop a file</h3>
+            <p>Pick any of the 83 utilities above or drag your PDF, photo, CSV, or text directly into the workspace.</p>
+          </div>
+          <div class="step-card">
+            <img src="./assets/img/step-2-process.webp" alt="Step 2: Process locally inside browser memory" width="380" height="180" loading="lazy">
+            <h3>2. Process instantly in browser</h3>
+            <p>Adjust quality sliders, date ranges, or formatting options with real-time previews powered locally on your CPU.</p>
+          </div>
+          <div class="step-card">
+            <img src="./assets/img/step-3-download.webp" alt="Step 3: Copy or download your clean result" width="380" height="180" loading="lazy">
+            <h3>3. Copy or download immediately</h3>
+            <p>Export your finished file or copy your result with a single click—no watermarks, no waiting queues.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Everyday Workflows (Clean 4-Card Section) -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Built for real everyday workflows</h2>
+          <p>How students, writers, developers, and homebuyers use QuickToolls daily.</p>
+        </div>
+        <div class="usecases-grid">
+          <div class="usecase-card">
+            <span class="usecase-role">Office &amp; HR</span>
+            <h3>Deadlines &amp; Contract Packets</h3>
+            <p>Calculate exact 5-day or 10-day business deadlines, merge PDF attachments, and compress files under 200 KB for email portals.</p>
+          </div>
+          <div class="usecase-card">
+            <span class="usecase-role">Web &amp; Content</span>
+            <h3>Faster Pages &amp; Clean Copy</h3>
+            <p>Convert PNG screenshots into lightweight WebP images, verify SEO character lengths, and compare article revisions line by line.</p>
+          </div>
+          <div class="usecase-card">
+            <span class="usecase-role">Developers</span>
+            <h3>Safe Local Debugging</h3>
+            <p>Beautify production JSON payloads, inspect JWT tokens, test regular expressions, and encode Base64 strings without server logs.</p>
+          </div>
+          <div class="usecase-card">
+            <span class="usecase-role">Real Estate</span>
+            <h3>Smarter Property Decisions</h3>
+            <p>Estimate homeowners insurance, compare rent versus buy, and calculate cap rate and monthly mortgage payments in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Got questions? We've got answers.</h2>
+          <p>Everything you need to know about privacy, compatibility, and usage.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What makes QuickToolls different from other online converters?</summary>
+            <div class="faq-answer">Most online converters upload your documents to remote servers and lock downloads behind subscriptions. QuickToolls runs 100% client-side inside your browser—free, instant, and completely private.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are all 83 tools and 51 real estate calculators completely free?</summary>
+            <div class="faq-answer">Yes. Every utility on quicktoolls.com is free to use without sign-ups, daily paywalls, or forced watermarks on exported files.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which browsers and devices are supported?</summary>
+            <div class="faq-answer">QuickToolls works on all modern browsers—Chrome, Safari, Firefox, and Edge—across Windows, macOS, Linux, iOS, and Android devices.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use QuickToolls in Arabic or Spanish?</summary>
+            <div class="faq-answer">Yes. Use the EN / AR / ES language switcher in the top navigation bar at any time to switch between English, right-to-left Arabic, and Spanish interfaces.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Card -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="bottom-cta">
+          <h2>Ready to save time on your next task?</h2>
+          <p>Jump straight into our most-used browser utilities or explore our practical step-by-step guides.</p>
+          <div class="hero-drop-actions" style="margin-bottom:0;">
+            <a href="#all-tools" class="btn btn-white">Explore All 83 Tools</a>
+            <a href="./articles/index.html" class="btn btn-outline" style="color:#ffffff;border-color:rgba(255,255,255,0.45);background:transparent;">Read Technical Guides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="./index.html" class="brand">
+            <img src="./assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 free client-side browser tools &amp; 51 real estate calculators. Zero file uploads, zero sign-ups, instant results.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF &amp; Image Suite</h4>
+          <ul>
+            <li><a href="./tools/image-tool/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="./tools/pdf-merge/index.html">Merge PDF</a></li>
+            <li><a href="./tools/compress-pdf-to-200kb/index.html">Compress PDF to 200KB</a></li>
+            <li><a href="./tools/heic-to-jpg/index.html">HEIC to JPG Converter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Text &amp; Developer</h4>
+          <ul>
+            <li><a href="./tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="./tools/text-diff/index.html">Text Diff Checker</a></li>
+            <li><a href="./tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+            <li><a href="./tools/checklist/index.html">Online Checklist Creator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Time &amp; Real Estate</h4>
+          <ul>
+            <li><a href="./tools/business-days/index.html">Business Days Calculator</a></li>
+            <li><a href="./tools/date-calculator/index.html">Online Date Calculator</a></li>
+            <li><a href="./real-estate-tools/homeowners-insurance-calculator/index.html">Homeowners Insurance Calc</a></li>
+            <li><a href="./real-estate-tools/index.html">All 51 Real Estate Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="./articles/index.html">Guides &amp; Articles</a></li>
+            <li><a href="./about.html">About QuickToolls</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>100% Client-Side Browser Execution &bull; EN / AR / ES</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

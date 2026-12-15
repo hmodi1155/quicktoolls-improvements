@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>QuickToolls — طريقة أذكى لاستخدام 83+ أداة PDF وصور ونصوص وحاسبات أونلاين</title>
+  <meta name="description" content="83 أداة متصفح مجانية و51 حاسبة عقارية لملفات PDF والصور والنصوص والأكواد والتواريخ — تعمل محلياً 100% على جهازك بدون رفع ملفات.">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="es" href="https://quicktoolls.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/">
+  <meta property="og:image" content="https://quicktoolls.com/assets/img/og-cover.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "QuickToolls",
+    "url": "https://quicktoolls.com/ar/",
+    "inLanguage": "ar",
+    "description": "83 أداة مجانية تعمل محليًا في المتصفح و51 حاسبة عقارية دون رفع الملفات."
+  }
+  </script>
+  </head>
+<body data-root="../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../ar/index.html#all-tools" class="active">كل الأدوات (83)</a>
+        <a href="../real-estate-tools/index.html" class="">حاسبات العقار</a>
+        <a href="./articles/index.html" class="">الأدلة والمقالات</a>
+        <a href="./pages/about/" class="">من نحن</a>
+        <a href="./pages/contact/" class="">اتصل بنا</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="../index.html" class="" hreflang="en">EN</a>
+          <a href="./index.html" class="active" hreflang="ar">AR</a>
+          <a href="../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          <span>83 أداة متصفح مجانية + 51 حاسبة عقارية &bull; بدون رفع ملفات</span>
+        </div>
+        <h1>طريقة أذكى لإنجاز مهامك اليومية أونلاين</h1>
+        <p class="hero-sub">ادمج ملفات PDF، اضغط الصور لأقل من 50 كيلوبايت، حلّل النصوص، نسّق JSON، واحسب أيام العمل في ثوانٍ بخصوصية تامة داخل متصفحك.</p>
+
+        <div class="hero-dropzone-card" id="heroDropzone">
+          <img src="../assets/img/hero-workspace.webp" alt="مساحة عمل QuickToolls لمعالجة ملفات PDF والصور والنصوص محلياً" class="hero-illustration" width="580" height="260">
+
+          <div class="hero-drop-actions">
+            <button type="button" class="btn btn-primary" id="heroFileBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>اختر ملفاً للبدء فوراً</span>
+            </button>
+            <a href="#all-tools" class="btn btn-outline">تصفّح جميع الأدوات (83)</a>
+            <input type="file" id="heroFileInput" class="sr-only" accept=".pdf,.png,.jpg,.jpeg,.webp,.json,.txt,.md">
+          </div>
+
+          <div class="hero-search-wrap">
+            <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="toolSearch" class="hero-search-input" placeholder="ابحث في 83 أداة (مثل: دمج PDF، ضغط الصور، أيام العمل، عداد الكلمات)..." aria-label="البحث في جميع الأدوات">
+          </div>
+          <p class="drop-hint">اسحب أي ملف PDF أو صورة أو JSON هنا — تتم المعالجة محلياً 100% على جهازك.</p>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>معالجة محلية داخل المتصفح</span></div>
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>ملفاتك تبقى خاصة على جهازك</span></div>
+          <div class="trust-item"><span class="trust-icon">&#10003;</span><span>مجاني بالكامل وبدون تسجيل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="all-tools">
+      <div class="container">
+        <div class="section-heading">
+          <h2>جميع أدواتك الـ 83 في مكان واحد مرتّب</h2>
+          <p>اختر التصنيف أو ابحث بالأعلى للوصول الفوري إلى الأداة التي تحتاجها.</p>
+        </div>
+
+        <div class="category-tabs" role="tablist">
+          <button type="button" class="cat-tab active" data-filter="all">الكل (83)</button>
+          <button type="button" class="cat-tab" data-filter="pdf">ملفات PDF (14)</button>
+          <button type="button" class="cat-tab" data-filter="image">أدوات الصور (12)</button>
+          <button type="button" class="cat-tab" data-filter="text">النصوص (12)</button>
+          <button type="button" class="cat-tab" data-filter="dev">المطورون والبيانات (16)</button>
+          <button type="button" class="cat-tab" data-filter="calc">الحاسبات (11)</button>
+          <button type="button" class="cat-tab" data-filter="time">الوقت والتاريخ (7)</button>
+          <button type="button" class="cat-tab" data-filter="design">التصميم (5)</button>
+          <button type="button" class="cat-tab" data-filter="productivity">الإنتاجية (6)</button>
+        </div>
+
+        <div class="tools-grid">
+          <a href="./tools/pdf-merge/" class="tool-tile" data-category="pdf" data-slug="pdf-merge">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>دمج ملفات PDF</h3>
+              <p>ادمج عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-split-by-size/" class="tool-tile" data-category="pdf" data-slug="pdf-split-by-size">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>تقسيم PDF حسب الحجم</h3>
+              <p>قسّم ملفات PDF الكبيرة إلى أجزاء أصغر حسب الحجم المطلوب.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-extract-pages/" class="tool-tile" data-category="pdf" data-slug="pdf-extract-pages">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>استخراج صفحات PDF</h3>
+              <p>استخرج صفحات محددة من أي ملف PDF واحفظها في ملف مستقل.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-organize-pages/" class="tool-tile" data-category="pdf" data-slug="pdf-organize-pages">
+            <div class="tile-badge">PDF</div>
+            <div class="tile-body">
+              <h3>ترتيب صفحات PDF</h3>
+              <p>أعد ترتيب أو تدوير أو حذف صفحات PDF بسهولة داخل متصفحك.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-pdf-to-100kb/" class="tool-tile" data-category="pdf" data-slug="compress-pdf-to-100kb">
+            <div class="tile-badge">100K</div>
+            <div class="tile-body">
+              <h3>ضغط PDF إلى 100 كيلوبايت</h3>
+              <p>قلّل حجم ملف PDF لأقل من 100 كيلوبايت لقبوله في المنصات.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-pdf-to-200kb/" class="tool-tile" data-category="pdf" data-slug="compress-pdf-to-200kb">
+            <div class="tile-badge">200K</div>
+            <div class="tile-body">
+              <h3>ضغط PDF إلى 200 كيلوبايت</h3>
+              <p>اضغط ملفات PDF لأقل من 200 كيلوبايت مع الحفاظ على الوضوح.</p>
+            </div>
+          </a>
+          <a href="./tools/sign-pdf/" class="tool-tile" data-category="pdf" data-slug="sign-pdf">
+            <div class="tile-badge">SIGN</div>
+            <div class="tile-body">
+              <h3>توقيع ملفات PDF</h3>
+              <p>أضف توقيعك الإلكتروني مباشرة على مستندات PDF دون طباعة.</p>
+            </div>
+          </a>
+          <a href="./tools/ocr-pdf/" class="tool-tile" data-category="pdf" data-slug="ocr-pdf">
+            <div class="tile-badge">OCR</div>
+            <div class="tile-body">
+              <h3>استخراج النص من PDF (OCR)</h3>
+              <p>حوّل ملفات PDF المصوّرة إلى نصوص قابلة للنسخ والبحث.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-to-jpg/" class="tool-tile" data-category="pdf" data-slug="pdf-to-jpg">
+            <div class="tile-badge">JPG</div>
+            <div class="tile-body">
+              <h3>تحويل PDF إلى صور JPG</h3>
+              <p>حوّل صفحات ملف PDF إلى صور JPG عالية الدقة فوراً.</p>
+            </div>
+          </a>
+          <a href="./tools/images-to-pdf/" class="tool-tile" data-category="pdf" data-slug="images-to-pdf">
+            <div class="tile-badge">IMG</div>
+            <div class="tile-body">
+              <h3>تحويل الصور إلى PDF</h3>
+              <p>اجمع صور JPG وPNG وWebP في ملف PDF واحد مرتب.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-watermark/" class="tool-tile" data-category="pdf" data-slug="pdf-watermark">
+            <div class="tile-badge">WM</div>
+            <div class="tile-body">
+              <h3>إضافة علامة مائية لـ PDF</h3>
+              <p>أضف علامة مائية نصية أو شعاراً لحماية مستندات PDF.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-page-numbers/" class="tool-tile" data-category="pdf" data-slug="pdf-page-numbers">
+            <div class="tile-badge">123</div>
+            <div class="tile-body">
+              <h3>ترقيم صفحات PDF</h3>
+              <p>أضف أرقام الصفحات لملفات PDF مع خيار تخطي الغلاف.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-flattener/" class="tool-tile" data-category="pdf" data-slug="pdf-flattener">
+            <div class="tile-badge">FLT</div>
+            <div class="tile-body">
+              <h3>تسطيح ملفات PDF</h3>
+              <p>دمج الحقول والتعليقات داخل PDF لمنع تعديلها لاحقاً.</p>
+            </div>
+          </a>
+          <a href="./tools/pdf-metadata-remover/" class="tool-tile" data-category="pdf" data-slug="pdf-metadata-remover">
+            <div class="tile-badge">META</div>
+            <div class="tile-body">
+              <h3>حذف بيانات PDF الوصفية</h3>
+              <p>احذف معلومات المؤلف والبيانات المخفية من ملف PDF لخصوصية أكبر.</p>
+            </div>
+          </a>
+          <a href="./tools/image-tool/index.html" class="tool-tile" data-category="image" data-slug="image-tool">
+            <div class="tile-badge">IMG</div>
+            <div class="tile-body">
+              <h3>استوديو وضغط الصور</h3>
+              <p>اضغط الصور وعدّل أبعادها وحوّلها إلى WebP أو JPG محلياً.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-image-to-50kb/" class="tool-tile" data-category="image" data-slug="compress-image-to-50kb">
+            <div class="tile-badge">50K</div>
+            <div class="tile-body">
+              <h3>ضغط الصورة إلى 50 كيلوبايت</h3>
+              <p>صغّر حجم صورتك لأقل من 50 كيلوبايت لمتطلبات النماذج الرسمية.</p>
+            </div>
+          </a>
+          <a href="./tools/compress-image-to-100kb/" class="tool-tile" data-category="image" data-slug="compress-image-to-100kb">
+            <div class="tile-badge">100K</div>
+            <div class="tile-body">
+              <h3>ضغط الصورة إلى 100 كيلوبايت</h3>
+              <p>قلّل حجم صور JPG وPNG لأقل من 100 كيلوبايت بجودة عالية.</p>
+            </div>
+          </a>
+          <a href="./tools/png-to-webp/" class="tool-tile" data-category="image" data-slug="png-to-webp">
+            <div class="tile-badge">WEBP</div>
+            <div class="tile-body">
+              <h3>تحويل الصور إلى WebP</h3>
+              <p>حوّل صور PNG وJPG إلى صيغة WebP لتسريع موقعك.</p>
+            </div>
+          </a>
+          <a href="./tools/heic-to-jpg/" class="tool-tile" data-category="image" data-slug="heic-to-jpg">
+            <div class="tile-badge">HEIC</div>
+            <div class="tile-body">
+              <h3>تحويل HEIC إلى JPG</h3>
+              <p>حوّل صور الآيفون HEIC إلى JPG متوافقة مع كل الأجهزة.</p>
+            </div>
+          </a>
+          <a href="./tools/avif-to-jpg/" class="tool-tile" data-category="image" data-slug="avif-to-jpg">
+            <div class="tile-badge">AVIF</div>
+            <div class="tile-body">
+              <h3>تحويل AVIF إلى JPG</h3>
+              <p>حوّل صور AVIF إلى صيغة JPG أو PNG بسهولة.</p>
+            </div>
+          </a>
+          <a href="./tools/image-resizer/" class="tool-tile" data-category="image" data-slug="image-resizer">
+            <div class="tile-badge">SIZE</div>
+            <div class="tile-body">
+              <h3>تغيير أبعاد الصور</h3>
+              <p>عدّل عرض وارتفاع الصور بدقة بالبكسل أو النسبة المئوية.</p>
+            </div>
+          </a>
+          <a href="./tools/image-crop-rotate/" class="tool-tile" data-category="image" data-slug="image-crop-rotate">
+            <div class="tile-badge">CROP</div>
+            <div class="tile-body">
+              <h3>قص وتدوير الصور</h3>
+              <p>قص الصور وقم بتدويرها أو قلبها بأبعاد مخصصة.</p>
+            </div>
+          </a>
+          <a href="./tools/image-filters/" class="tool-tile" data-category="image" data-slug="image-filters">
+            <div class="tile-badge">FX</div>
+            <div class="tile-body">
+              <h3>فلاتر وتعديل الصور</h3>
+              <p>طبّق فلاتر الإضاءة والتباين والأبيض والأسود على صورك.</p>
+            </div>
+          </a>
+          <a href="./tools/image-watermark/" class="tool-tile" data-category="image" data-slug="image-watermark">
+            <div class="tile-badge">WM</div>
+            <div class="tile-body">
+              <h3>علامة مائية للصور</h3>
+              <p>أضف نصاً أو شعاراً شفافاً لحماية حقوق صورك.</p>
+            </div>
+          </a>
+          <a href="./tools/image-to-base64/" class="tool-tile" data-category="image" data-slug="image-to-base64">
+            <div class="tile-badge">B64</div>
+            <div class="tile-body">
+              <h3>تحويل الصورة إلى Base64</h3>
+              <p>حوّل أي صورة إلى كود Base64 جاهز للاستخدام في HTML وCSS.</p>
+            </div>
+          </a>
+          <a href="./tools/qr-code-generator/" class="tool-tile" data-category="image" data-slug="qr-code-generator">
+            <div class="tile-badge">QR</div>
+            <div class="tile-body">
+              <h3>صانع رمز QR</h3>
+              <p>أنشئ رموز QR عالية الدقة للروابط والنصوص وشبكات Wi-Fi.</p>
+            </div>
+          </a>
+          <a href="./tools/word-counter/index.html" class="tool-tile" data-category="text" data-slug="word-counter">
+            <div class="tile-badge">Aa</div>
+            <div class="tile-body">
+              <h3>عداد الكلمات والحروف</h3>
+              <p>احسب الكلمات والحروف والجمل ووقت القراءة وكثافة الكلمات.</p>
+            </div>
+          </a>
+          <a href="./tools/text-diff/index.html" class="tool-tile" data-category="text" data-slug="text-diff">
+            <div class="tile-badge">DIFF</div>
+            <div class="tile-body">
+              <h3>مقارنة النصوص</h3>
+              <p>قارن بين نصين أو ملفين واكتشف الفروقات سطراً بسطر.</p>
+            </div>
+          </a>
+          <a href="./tools/case-converter/" class="tool-tile" data-category="text" data-slug="case-converter">
+            <div class="tile-badge">CASE</div>
+            <div class="tile-body">
+              <h3>تحويل حالة الأحرف</h3>
+              <p>حوّل النصوص الإنجليزية بين الأحرف الكبيرة والصغيرة والعناوين.</p>
+            </div>
+          </a>
+          <a href="./tools/text-cleaner/" class="tool-tile" data-category="text" data-slug="text-cleaner">
+            <div class="tile-badge">CLN</div>
+            <div class="tile-body">
+              <h3>تنظيف النصوص</h3>
+              <p>أزل المسافات الزائدة والأسطر الفارغة والتنسيقات غير المرغوبة.</p>
+            </div>
+          </a>
+          <a href="./tools/find-replace/" class="tool-tile" data-category="text" data-slug="find-replace">
+            <div class="tile-badge">F&R</div>
+            <div class="tile-body">
+              <h3>بحث واستبدال النص</h3>
+              <p>ابحث واستبدل الكلمات والعبارات داخل النصوص الطويلة دفعة واحدة.</p>
+            </div>
+          </a>
+          <a href="./tools/line-tools/" class="tool-tile" data-category="text" data-slug="line-tools">
+            <div class="tile-badge">LINE</div>
+            <div class="tile-body">
+              <h3>ترتيب وحذف الأسطر المكررة</h3>
+              <p>رتّب الأسطر أبجدياً واحذف الأسطر المكررة بنقرة واحدة.</p>
+            </div>
+          </a>
+          <a href="./tools/word-frequency/" class="tool-tile" data-category="text" data-slug="word-frequency">
+            <div class="tile-badge">FREQ</div>
+            <div class="tile-body">
+              <h3>تحليل تكرار الكلمات</h3>
+              <p>اكتشف أكثر الكلمات تكراراً ونسبتها المئوية داخل مقالك.</p>
+            </div>
+          </a>
+          <a href="./tools/text-to-speech/" class="tool-tile" data-category="text" data-slug="text-to-speech">
+            <div class="tile-badge">TTS</div>
+            <div class="tile-body">
+              <h3>تحويل النص إلى صوت</h3>
+              <p>استمع إلى النصوص العربية والإنجليزية بصوت واضح من المتصفح.</p>
+            </div>
+          </a>
+          <a href="./tools/markdown-preview/" class="tool-tile" data-category="text" data-slug="markdown-preview">
+            <div class="tile-badge">MD</div>
+            <div class="tile-body">
+              <h3>معاينة Markdown</h3>
+              <p>اكتب نصوص Markdown وشاهد المعاينة المنسقة مباشرة.</p>
+            </div>
+          </a>
+          <a href="./tools/slug-generator/" class="tool-tile" data-category="text" data-slug="slug-generator">
+            <div class="tile-badge">URL</div>
+            <div class="tile-body">
+              <h3>مولد روابط السيو (Slug)</h3>
+              <p>حوّل عناوين المقالات إلى روابط نظيفة وصديقة لمحركات البحث.</p>
+            </div>
+          </a>
+          <a href="./tools/lorem-ipsum-generator/" class="tool-tile" data-category="text" data-slug="lorem-ipsum-generator">
+            <div class="tile-badge">TXT</div>
+            <div class="tile-body">
+              <h3>مولد النصوص التجريبية</h3>
+              <p>أنشئ فقرات نصوص تجريبية لتصاميم المواقع والواجهات.</p>
+            </div>
+          </a>
+          <a href="./tools/text-redactor/" class="tool-tile" data-category="text" data-slug="text-redactor">
+            <div class="tile-badge">HIDE</div>
+            <div class="tile-body">
+              <h3>أداة التعتيم وإخفاء البيانات</h3>
+              <p>أخفِ الأرقام والإيميلات والبيانات الحساسة من النصوص محلياً.</p>
+            </div>
+          </a>
+          <a href="./tools/json-formatter/index.html" class="tool-tile" data-category="dev" data-slug="json-formatter">
+            <div class="tile-badge">{}</div>
+            <div class="tile-body">
+              <h3>منسّق وفاحص JSON</h3>
+              <p>رتّب أكواد JSON واضغطها واكتشف أخطاء الصياغة فوراً.</p>
+            </div>
+          </a>
+          <a href="./tools/csv-viewer/" class="tool-tile" data-category="dev" data-slug="csv-viewer">
+            <div class="tile-badge">CSV</div>
+            <div class="tile-body">
+              <h3>عارض ملفات CSV</h3>
+              <p>افتح جداول CSV وابحث فيها ورتّب أعمدتها بدون إكسل.</p>
+            </div>
+          </a>
+          <a href="./tools/csv-json-converter/" class="tool-tile" data-category="dev" data-slug="csv-json-converter">
+            <div class="tile-badge">C2J</div>
+            <div class="tile-body">
+              <h3>تحويل CSV إلى JSON</h3>
+              <p>حوّل ملفات CSV إلى JSON منظم أو العكس بضغطة زر.</p>
+            </div>
+          </a>
+          <a href="./tools/base64/" class="tool-tile" data-category="dev" data-slug="base64">
+            <div class="tile-badge">B64</div>
+            <div class="tile-body">
+              <h3>تشفير وفك Base64</h3>
+              <p>شفّر وفك تشفير نصوص Base64 القياسية والآمنة للروابط.</p>
+            </div>
+          </a>
+          <a href="./tools/url-codec/" class="tool-tile" data-category="dev" data-slug="url-codec">
+            <div class="tile-badge">%20</div>
+            <div class="tile-body">
+              <h3>ترميز وفك الروابط URL</h3>
+              <p>رمّز الروابط العربية والخاصة أو فك ترميزها بسهولة.</p>
+            </div>
+          </a>
+          <a href="./tools/url-parser/" class="tool-tile" data-category="dev" data-slug="url-parser">
+            <div class="tile-badge">URI</div>
+            <div class="tile-body">
+              <h3>محلل الروابط URL</h3>
+              <p>فكّك أي رابط إلى نطاق ومسار ومعاملات استعلام بوضوح.</p>
+            </div>
+          </a>
+          <a href="./tools/html-entities/" class="tool-tile" data-category="dev" data-slug="html-entities">
+            <div class="tile-badge">&lt;</div>
+            <div class="tile-body">
+              <h3>ترميز رموز HTML</h3>
+              <p>حوّل رموز HTML الخاصة لتجنب أخطاء العرض في المتصفح.</p>
+            </div>
+          </a>
+          <a href="./tools/html-minifier/" class="tool-tile" data-category="dev" data-slug="html-minifier">
+            <div class="tile-badge">HTML</div>
+            <div class="tile-body">
+              <h3>ضغط كود HTML</h3>
+              <p>احذف المسافات والتعليقات لتصغير حجم صفحات HTML.</p>
+            </div>
+          </a>
+          <a href="./tools/css-minifier/" class="tool-tile" data-category="dev" data-slug="css-minifier">
+            <div class="tile-badge">CSS</div>
+            <div class="tile-body">
+              <h3>ضغط كود CSS</h3>
+              <p>اضغط ملفات التنسيق CSS لتسريع تحميل صفحات موقعك.</p>
+            </div>
+          </a>
+          <a href="./tools/sql-formatter/" class="tool-tile" data-category="dev" data-slug="sql-formatter">
+            <div class="tile-badge">SQL</div>
+            <div class="tile-body">
+              <h3>منسّق استعلامات SQL</h3>
+              <p>رتّب استعلامات SQL الطويلة لتسهيل قراءتها ومراجعتها.</p>
+            </div>
+          </a>
+          <a href="./tools/xml-formatter/" class="tool-tile" data-category="dev" data-slug="xml-formatter">
+            <div class="tile-badge">XML</div>
+            <div class="tile-body">
+              <h3>منسّق وفاحص XML</h3>
+              <p>رتّب ملفات XML وخرائط المواقع وتأكد من سلامتها.</p>
+            </div>
+          </a>
+          <a href="./tools/regex-tester/" class="tool-tile" data-category="dev" data-slug="regex-tester">
+            <div class="tile-badge">.*</div>
+            <div class="tile-body">
+              <h3>مختبر التعبيرات النمطية Regex</h3>
+              <p>اختبر تعبيرات Regex وشاهد التطابقات مباشرة على النص.</p>
+            </div>
+          </a>
+          <a href="./tools/hash-generator/" class="tool-tile" data-category="dev" data-slug="hash-generator">
+            <div class="tile-badge">SHA</div>
+            <div class="tile-body">
+              <h3>مولد التشفير Hash</h3>
+              <p>أنشئ بصمات SHA-256 وSHA-512 للنصوص محلياً.</p>
+            </div>
+          </a>
+          <a href="./tools/uuid-generator/" class="tool-tile" data-category="dev" data-slug="uuid-generator">
+            <div class="tile-badge">ID</div>
+            <div class="tile-body">
+              <h3>مولد معرّفات UUID</h3>
+              <p>أنشئ معرّفات فريدة UUID v4 جاهزة للنسخ دفعة واحدة.</p>
+            </div>
+          </a>
+          <a href="./tools/jwt-decoder/" class="tool-tile" data-category="dev" data-slug="jwt-decoder">
+            <div class="tile-badge">JWT</div>
+            <div class="tile-body">
+              <h3>فك رموز JWT</h3>
+              <p>افحص محتوى وتاريخ انتهاء رموز JWT محلياً بأمان.</p>
+            </div>
+          </a>
+          <a href="./tools/number-base-converter/" class="tool-tile" data-category="dev" data-slug="number-base-converter">
+            <div class="tile-badge">HEX</div>
+            <div class="tile-body">
+              <h3>محول الأنظمة العددية</h3>
+              <p>حوّل الأرقام بين النظام الثنائي والعشري والست عشري.</p>
+            </div>
+          </a>
+          <a href="./tools/percentage-calculator/" class="tool-tile" data-category="calc" data-slug="percentage-calculator">
+            <div class="tile-badge">%</div>
+            <div class="tile-body">
+              <h3>حاسبة النسبة المئوية</h3>
+              <p>احسب نسب الزيادة والخصم والنسبة بين أي رقمين بدقة.</p>
+            </div>
+          </a>
+          <a href="./tools/discount-calculator/" class="tool-tile" data-category="calc" data-slug="discount-calculator">
+            <div class="tile-badge">TAG</div>
+            <div class="tile-body">
+              <h3>حاسبة الخصم والتخفيضات</h3>
+              <p>احسب السعر النهائي ومقدار التوفير بعد نسبة الخصم.</p>
+            </div>
+          </a>
+          <a href="./tools/sales-tax-calculator/" class="tool-tile" data-category="calc" data-slug="sales-tax-calculator">
+            <div class="tile-badge">TAX</div>
+            <div class="tile-body">
+              <h3>حاسبة ضريبة القيمة المضافة</h3>
+              <p>أضف أو استخرج ضريبة القيمة المضافة 15% من أي مبلغ.</p>
+            </div>
+          </a>
+          <a href="./tools/loan-calculator/" class="tool-tile" data-category="calc" data-slug="loan-calculator">
+            <div class="tile-badge">LOAN</div>
+            <div class="tile-body">
+              <h3>حاسبة القروض والأقساط</h3>
+              <p>احسب القسط الشهري وإجمالي الفوائد لأي قرض.</p>
+            </div>
+          </a>
+          <a href="./tools/compound-interest-calculator/" class="tool-tile" data-category="calc" data-slug="compound-interest-calculator">
+            <div class="tile-badge">ROI</div>
+            <div class="tile-body">
+              <h3>حاسبة الفائدة المركبة</h3>
+              <p>احسب نمو استثماراتك ومدخراتك بمرور السنوات.</p>
+            </div>
+          </a>
+          <a href="./tools/tip-calculator/" class="tool-tile" data-category="calc" data-slug="tip-calculator">
+            <div class="tile-badge">TIP</div>
+            <div class="tile-body">
+              <h3>حاسبة تقسيم الفاتورة</h3>
+              <p>احسب الإكرامية وقسّم الفاتورة بالتساوي بين الأشخاص.</p>
+            </div>
+          </a>
+          <a href="./tools/scientific-calculator/" class="tool-tile" data-category="calc" data-slug="scientific-calculator">
+            <div class="tile-badge">SIN</div>
+            <div class="tile-body">
+              <h3>الآلة الحاسبة العلمية</h3>
+              <p>حاسبة علمية متكاملة للدوال المثلثية واللوغاريتمات.</p>
+            </div>
+          </a>
+          <a href="./tools/fraction-calculator/" class="tool-tile" data-category="calc" data-slug="fraction-calculator">
+            <div class="tile-badge">1/2</div>
+            <div class="tile-body">
+              <h3>حاسبة الكسور</h3>
+              <p>اجمع واطرح وبسّط الكسور الرياضية مع عرض الخطوات.</p>
+            </div>
+          </a>
+          <a href="./tools/statistics-calculator/" class="tool-tile" data-category="calc" data-slug="statistics-calculator">
+            <div class="tile-badge">AVG</div>
+            <div class="tile-body">
+              <h3>حاسبة الإحصاء</h3>
+              <p>احسب المتوسط والوسيط والمنوال والانحراف المعياري لمجموعة أرقام.</p>
+            </div>
+          </a>
+          <a href="./tools/unit-converter/" class="tool-tile" data-category="calc" data-slug="unit-converter">
+            <div class="tile-badge">UNIT</div>
+            <div class="tile-body">
+              <h3>محوّل الوحدات الشامل</h3>
+              <p>حوّل بين وحدات الطول والوزن والحرارة والمساحة والسرعة.</p>
+            </div>
+          </a>
+          <a href="./tools/bmi-calculator/" class="tool-tile" data-category="calc" data-slug="bmi-calculator">
+            <div class="tile-badge">BMI</div>
+            <div class="tile-body">
+              <h3>حاسبة كتلة الجسم BMI</h3>
+              <p>احسب مؤشر كتلة الجسم والوزن المثالي بالنظام المتري.</p>
+            </div>
+          </a>
+          <a href="./tools/business-days/index.html" class="tool-tile" data-category="time" data-slug="business-days">
+            <div class="tile-badge">BIZ</div>
+            <div class="tile-body">
+              <h3>حاسبة أيام العمل</h3>
+              <p>احسب 5 أو 10 أو 30 يوم عمل مع استبعاد عطلة نهاية الأسبوع.</p>
+            </div>
+          </a>
+          <a href="./tools/date-calculator/index.html" class="tool-tile" data-category="time" data-slug="date-calculator">
+            <div class="tile-badge">DATE</div>
+            <div class="tile-body">
+              <h3>حاسبة التاريخ والفرق بين تاريخين</h3>
+              <p>احسب عدد الأيام والأسابيع بين تاريخين أو أضف أياماً لتاريخ.</p>
+            </div>
+          </a>
+          <a href="./tools/age-calculator/" class="tool-tile" data-category="time" data-slug="age-calculator">
+            <div class="tile-badge">AGE</div>
+            <div class="tile-body">
+              <h3>حاسبة العمر بدقة</h3>
+              <p>احسب عمرك بالسنوات والأشهر والأيام وموعد عيد ميلادك القادم.</p>
+            </div>
+          </a>
+          <a href="./tools/days-until/" class="tool-tile" data-category="time" data-slug="days-until">
+            <div class="tile-badge">CNT</div>
+            <div class="tile-body">
+              <h3>العد التنازلي للأيام</h3>
+              <p>اعرف كم يوماً متبقياً على أي موعد أو مناسبة قادمة.</p>
+            </div>
+          </a>
+          <a href="./tools/time-zone-converter/" class="tool-tile" data-category="time" data-slug="time-zone-converter">
+            <div class="tile-badge">TZ</div>
+            <div class="tile-body">
+              <h3>محول المناطق الزمنية</h3>
+              <p>قارن الأوقات بين مدن العالم لتحديد مواعيد الاجتماعات.</p>
+            </div>
+          </a>
+          <a href="./tools/timestamp-converter/" class="tool-tile" data-category="time" data-slug="timestamp-converter">
+            <div class="tile-badge">UNIX</div>
+            <div class="tile-body">
+              <h3>محول الطابع الزمني Unix</h3>
+              <p>حوّل التوقيت الرقمي Epoch إلى تاريخ ووقت مقروء.</p>
+            </div>
+          </a>
+          <a href="./tools/stopwatch-timer/" class="tool-tile" data-category="time" data-slug="stopwatch-timer">
+            <div class="tile-badge">TIME</div>
+            <div class="tile-body">
+              <h3>ساعة إيقاف ومؤقت</h3>
+              <p>ساعة إيقاف دقيقة ومؤقت تنازلي للمذاكرة والعمل.</p>
+            </div>
+          </a>
+          <a href="./tools/checklist/index.html" class="tool-tile" data-category="productivity" data-slug="checklist">
+            <div class="tile-badge">CHK</div>
+            <div class="tile-body">
+              <h3>صانع قوائم المهام</h3>
+              <p>أنشئ قوائم مهام تفاعلية قابلة للحفظ والطباعة فوراً.</p>
+            </div>
+          </a>
+          <a href="./tools/password-generator/" class="tool-tile" data-category="productivity" data-slug="password-generator">
+            <div class="tile-badge">PWD</div>
+            <div class="tile-body">
+              <h3>مولد كلمات مرور قوية</h3>
+              <p>أنشئ كلمات مرور عشوائية وآمنة محلياً لحماية حساباتك.</p>
+            </div>
+          </a>
+          <a href="./tools/password-strength/" class="tool-tile" data-category="productivity" data-slug="password-strength">
+            <div class="tile-badge">CHK</div>
+            <div class="tile-body">
+              <h3>فاحص قوة كلمة المرور</h3>
+              <p>اختبر قوة كلمة مرورك ومقاومتها للتخمين دون إرسالها لأي خادم.</p>
+            </div>
+          </a>
+          <a href="./tools/random-number-generator/" class="tool-tile" data-category="productivity" data-slug="random-number-generator">
+            <div class="tile-badge">RNG</div>
+            <div class="tile-body">
+              <h3>مولد الأرقام العشوائية</h3>
+              <p>اختر أرقاماً عشوائية غير متحيزة ضمن أي نطاق تحدده.</p>
+            </div>
+          </a>
+          <a href="./tools/random-picker/" class="tool-tile" data-category="productivity" data-slug="random-picker">
+            <div class="tile-badge">PICK</div>
+            <div class="tile-body">
+              <h3>السحب العشوائي للأسماء</h3>
+              <p>اختر فائزاً أو اسماً عشوائياً بنزاهة من أي قائمة.</p>
+            </div>
+          </a>
+          <a href="./tools/color-converter/" class="tool-tile" data-category="design" data-slug="color-converter">
+            <div class="tile-badge">HEX</div>
+            <div class="tile-body">
+              <h3>محول أكواد الألوان</h3>
+              <p>حوّل الألوان بين HEX وRGB وHSL مع معاينة فورية.</p>
+            </div>
+          </a>
+          <a href="./tools/contrast-checker/" class="tool-tile" data-category="design" data-slug="contrast-checker">
+            <div class="tile-badge">WCAG</div>
+            <div class="tile-body">
+              <h3>فاحص تباين الألوان WCAG</h3>
+              <p>تأكد من وضوح قراءة النصوص وتوافقها مع معايير الوصول.</p>
+            </div>
+          </a>
+          <a href="./tools/palette-generator/" class="tool-tile" data-category="design" data-slug="palette-generator">
+            <div class="tile-badge">PAL</div>
+            <div class="tile-body">
+              <h3>مولد لوحات الألوان</h3>
+              <p>ابتكر تدرجات ولوحات ألوان متناسقة لمواقعك وتصاميمك.</p>
+            </div>
+          </a>
+          <a href="./tools/gradient-generator/" class="tool-tile" data-category="design" data-slug="gradient-generator">
+            <div class="tile-badge">GRAD</div>
+            <div class="tile-body">
+              <h3>مولد تدرجات CSS</h3>
+              <p>صمّم تدرجات لونية احترافية وانسخ كود CSS جاهزاً.</p>
+            </div>
+          </a>
+          <a href="./tools/box-shadow-generator/" class="tool-tile" data-category="design" data-slug="box-shadow-generator">
+            <div class="tile-badge">SHAD</div>
+            <div class="tile-body">
+              <h3>مولد ظلال CSS</h3>
+              <p>اضبط الظلال الناعمة لبطاقات موقعك وانسخ كود CSS مباشرة.</p>
+            </div>
+          </a>
+          <a href="./whatsapp-chat-analyzer/" class="tool-tile" data-category="productivity" data-slug="whatsapp-chat-analyzer">
+            <div class="tile-badge">CHAT</div>
+            <div class="tile-body">
+              <h3>محلل محادثات واتساب</h3>
+              <p>حلّل إحصائيات محادثاتك المصدرة محلياً داخل متصفحك بخصوصية تامة.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          لم يتم العثور على أداة مطابقة لبحثك. جرّب كلمة مثل <strong>PDF</strong> أو <strong>صور</strong> أو <strong>تاريخ</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <h2>مصمّم حول طريقة عملك اليومية</h2>
+          <p>تجربة نظيفة وسريعة تضاهي البرامج المكتبية دون تحميل أو اشتراكات.</p>
+        </div>
+        <div class="showcase-list">
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="../assets/img/feature-any-device.webp" alt="عمل أدوات QuickToolls على اللابتوب والجوال بسلاسة" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">على كل الأجهزة</span>
+              <h3>يعمل على أي جهاز وأي متصفح</h3>
+              <p>ابدأ عملك على الكمبيوتر أو أنجز مهمتك السريعة من الجوال فوراً. الواجهة متجاوبة بالكامل وتدعم اللغة العربية من اليمين إلى اليسار بدقة تامة.</p>
+              <ul class="check-list">
+                <li>متوافق مع Windows وmacOS وiPhone وAndroid</li>
+                <li>لا يحتاج تثبيت برامج أو إنشاء حساب</li>
+                <li>دعم كامل للعربية والإنجليزية والإسبانية</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-row reverse">
+            <div class="showcase-media">
+              <img src="../assets/img/feature-privacy.webp" alt="مخطط الأمان المحلي ومعالجة الملفات داخل ذاكرة المتصفح بدون رفع" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">خصوصية مضمونة</span>
+              <h3>ملفاتك لا تغادر جهازك أبداً</h3>
+              <p>على عكس المواقع التي ترفع مستنداتك الخاصة إلى خوادم خارجية، تعمل أدوات QuickToolls بالكامل داخل ذاكرة متصفحك عبر JavaScript، ما يحمي العقود والهويات والأكواد السرية.</p>
+              <ul class="check-list">
+                <li>صفر كيلوبايت مرفوعة لأي سيرفر</li>
+                <li>آمن للمستندات الرسمية والملفات السرية</li>
+                <li>تصدير فوري بدون انتظار طوابير الخوادم</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-row">
+            <div class="showcase-media">
+              <img src="../assets/img/feature-all-in-one.webp" alt="دليل شامل يضم 83 أداة متصفح و51 حاسبة عقارية" width="640" height="440" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <span class="showcase-kicker">مجموعة متكاملة</span>
+              <h3>83 أداة يومية + 51 حاسبة عقارية في منصة واحدة</h3>
+              <p>بدلاً من التنقل بين عشرات المواقع المزدحمة، تجد كل أدوات الـ PDF والصور والنصوص والبرمجة والتواريخ تحت سقف واحد بتصميم موحد ومريح للعين.</p>
+              <p><a href="../real-estate-tools/index.html" class="btn btn-outline btn-sm">استعرض حاسبات العقار (45) &larr;</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>أنجز مهمتك في 3 خطوات بسيطة</h2>
+          <p>بساطة ووضوح من اللحظة الأولى حتى تنزيل النتيجة.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <img src="../assets/img/step-1-select.webp" alt="الخطوة الأولى: اختيار الأداة أو سحب الملف" width="380" height="180" loading="lazy">
+            <h3>1. اختر الأداة أو اسحب ملفك</h3>
+            <p>حدّد أي أداة من الأدوات الـ 83 أو أسقط ملف PDF أو صورة مباشرة في مساحة العمل.</p>
+          </div>
+          <div class="step-card">
+            <img src="../assets/img/step-2-process.webp" alt="الخطوة الثانية: معالجة فورية محلياً" width="380" height="180" loading="lazy">
+            <h3>2. معالجة فورية داخل المتصفح</h3>
+            <p>اضبط الجودة أو التواريخ أو خيارات التنسيق وشاهد النتيجة مباشرة على جهازك.</p>
+          </div>
+          <div class="step-card">
+            <img src="../assets/img/step-3-download.webp" alt="الخطوة الثالثة: تنزيل أو نسخ النتيجة" width="380" height="180" loading="lazy">
+            <h3>3. انسخ أو نزّل النتيجة بنقرة</h3>
+            <p>احفظ ملفك النهائي فوراً بدون علامات مائية وبدون قيود يومية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <h2>أسئلة شائعة</h2>
+          <p>إجابات سريعة حول الخصوصية وطريقة عمل الموقع.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>هل يتم رفع ملفاتي أو صوري إلى خادم خارجي؟</summary>
+            <div class="faq-answer">لا إطلاقاً. تتم جميع العمليات محلياً داخل متصفحك باستخدام JavaScript وCanvas API، وتبقى ملفاتك على جهازك فقط.</div>
+          </details>
+          <details class="faq-item">
+            <summary>هل جميع الأدوات الـ 83 مجانية بدون اشتراك؟</summary>
+            <div class="faq-answer">نعم، جميع الأدوات والحاسبات في quicktoolls.com مجانية بالكامل ولا تتطلب تسجيل حساب أو بطاقة بنكية.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../ar/index.html" class="brand">
+            <img src="../assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 أداة متصفح مجانية و51 حاسبة عقارية تعمل محلياً 100% على جهازك بدون رفع ملفاتك لأي خادم.</p>
+        </div>
+        <div class="footer-col">
+          <h4>أدوات PDF والصور</h4>
+          <ul>
+            <li><a href="./tools/image-tool/index.html">استوديو وضغط الصور</a></li>
+            <li><a href="./tools/pdf-merge/index.html">دمج ملفات PDF</a></li>
+            <li><a href="./tools/compress-pdf-to-200kb/index.html">ضغط PDF إلى 200KB</a></li>
+            <li><a href="./tools/png-to-webp/index.html">تحويل PNG إلى WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>النصوص والمطورون</h4>
+          <ul>
+            <li><a href="./tools/word-counter/index.html">عداد الكلمات والحروف</a></li>
+            <li><a href="./tools/text-diff/index.html">مقارنة النصوص</a></li>
+            <li><a href="./tools/json-formatter/index.html">منسّق وفاحص JSON</a></li>
+            <li><a href="./tools/checklist/index.html">صانع قوائم المهام</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الحاسبات والوقت</h4>
+          <ul>
+            <li><a href="./tools/business-days/index.html">حاسبة أيام العمل</a></li>
+            <li><a href="./tools/date-calculator/index.html">حاسبة التاريخ</a></li>
+            <li><a href="../real-estate-tools/index.html">حاسبات العقار (45)</a></li>
+            <li><a href="./articles/index.html">الأدلة والمقالات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الموقع والسياسات</h4>
+          <ul>
+            <li><a href="./pages/about/">من نحن</a></li>
+            <li><a href="./pages/contact/">اتصل بنا</a></li>
+            <li><a href="./pages/privacy/">سياسة الخصوصية</a></li>
+            <li><a href="./pages/terms/">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). جميع الحقوق محفوظة.</span>
+        <span>جميع الأدوات تعمل محلياً 100% داخل متصفحك بدون رفع ملفات.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

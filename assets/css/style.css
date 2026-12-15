@@ -49,9 +49,9 @@
   --container: 1200px;
   --header-h: 72px;
 
-  --font-latin: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-latin: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-arabic: 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-theme="dark"] {
@@ -834,3 +834,21 @@ body.ads-enabled .ad-slot { display: block; }
   .hero-dropzone-card, .workspace-card, .editorial-card { padding: 20px; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* Text Redactor controls — aligned with the shared clean tool-page UI */
+.redactor-field{display:grid;gap:9px;margin:0 0 18px}
+.redactor-label{font-weight:700;color:var(--text)}
+.redactor-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0 20px}
+.redactor-option{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);color:var(--text-secondary);font-weight:600;cursor:pointer}
+.redactor-option input{width:18px;height:18px;margin:0;accent-color:var(--primary);flex:0 0 auto}
+.redactor-status{margin:14px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--primary-soft);color:var(--text);line-height:1.65}
+.redactor-status:empty{display:none}
+.redactor-status.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.redactor-status.success{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+@media(max-width:600px){.redactor-options{grid-template-columns:1fr}.redactor-option{padding:11px 12px}}
+
+.redactor-faq{border:1px solid var(--border);border-radius:14px;background:var(--bg-card);padding:14px 16px;margin:10px 0}
+.redactor-faq summary{font-weight:700;color:var(--text);cursor:pointer}
+.redactor-faq p{margin:12px 0 0;color:var(--text-secondary)}
+.footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:600px){.workspace-card{padding:18px}.footer-bottom nav{width:100%;gap:12px}}

@@ -81,6 +81,7 @@ console.log("[1/6] Registry and content");
 
 const registry = load(ROOT);
 const tools = registry.tools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
+const routeTools = tools.filter((tool) => tool.id !== "whatsapp-chat-analyzer");
 const cats = registry.catInfo;
 const content = registry.content;
 const pages = registry.pages;
@@ -452,7 +453,7 @@ check("Arabic FAQ questions and answers contain no Spanish leftovers", () => {
 
 check("localized SEO introductions use the correct language", () => {
   for (const locale of ["ar", "es"]) {
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const html = read(locale + "/tools/" + tool.id + "/index.html");
       const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
       assert(textOf(intro).length >= 30, locale + " SEO intro missing for " + tool.id);
@@ -471,7 +472,7 @@ check("localized SEO introductions use the correct language", () => {
 });
 check("Arabic tool pages display translated editorial content", () => {
   const missing = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const file = "ar/tools/" + tool.id + "/index.html";
     assert(exists(file), "missing Arabic route: " + file);
     const html = read(file);
@@ -481,7 +482,7 @@ check("Arabic tool pages display translated editorial content", () => {
     if (translated && translated.who && !html.includes(escapeHtml(translated.who))) missing.push(tool.id + ": audience");
   }
   assert(missing.length === 0, missing.slice(0, 12).join("; "));
-  return tools.length + " localized detail pages";
+  return routeTools.length + " localized detail pages";
 });
 
 check("related tool links point to real tools", () => {
@@ -531,80 +532,68 @@ check("localized output shares vendor engines without duplicating them", () => {
   return generatedLocales.length + " locale trees omit duplicated vendor engines and use shared root assets";
 });
 
-check("home page exists with every tool card", () => {
-  assert(exists("index.html"), "index.html is missing — run node build.js first");
-  const html = read("index.html");
-  const directoryStart = html.indexOf('id="tool-grid"');
-  const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
-  const cards = (html.slice(directoryStart, directoryEnd).match(/data-tool-card/g) || []).length;
-  assert(cards === tools.length, cards + " directory cards instead of " + tools.length);
-  assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
-  return cards + " cards";
-});
-
-check("home page includes useful internal links and CollectionPage schema", () => {
-  const html = read("index.html");
-  assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
-  assert(html.includes('class="grid popular-tool-grid"'), "popular tools must render as visual tool cards");
-  const popularStart = html.indexOf('class="grid popular-tool-grid"');
-  const popularEnd = html.indexOf("</section>", popularStart);
-  assert(popularStart >= 0 && popularEnd > popularStart, "popular tool card grid is missing");
-  const popularMarkup = html.slice(popularStart, popularEnd);
-  assert((popularMarkup.match(/class="card-art"/g) || []).length === 7, "popular tools must each have a thumbnail");
-  assert(html.includes('aria-label="Popular tools"') || html.includes('class="grid popular-tool-grid"'), "popular tools internal-link section is missing");
-  assert(html.includes('href="categories/"'), "all-categories internal link is missing");
-  assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
-  assert(html.includes('class="home-category-links"'), "homepage category links need a spaced, wrapping container");
-  for (const id of ["word-counter", "json-formatter", "image-tool", "avif-to-jpg", "pdf-merge"]) {
-    assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
-  }
-  for (const locale of ["ar", "es"]) {
-    const page = read(locale + "/index.html");
-    assert(/<nav class="grid popular-tool-grid" aria-label="[^"]+">/.test(page), locale + " popular tool cards are missing");
-    assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
-    assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
-  }
-  return "popular tools, category links, localized SEO copy and CollectionPage schema";
-});
-
-check("tool cards include premium category illustrations", () => {
-  const html = read("index.html");
-  assert(html.includes('class="card-art"'), "tool illustration panel is missing");
-  assert(html.includes('class="art-label"'), "category label is missing from tool illustrations");
-  const cards = (html.match(/data-tool-card/g) || []).length;
-  const illustrations = (html.match(/class="(?:[^"]+ )?card-art(?: [^"]+)?"/g) || []).length;
-  assert(illustrations === cards, illustrations + " illustrations for " + cards + " tool cards");
-  return cards + " illustrated tool cards";
-});
-
-check("tool cards use localized accessible SVG icons and consistent names", () => {
-  const metadata = require("../tool-translations.js");
+check("new template homepage renders all 83 static tool cards", () => {
+  assert(exists("index.html"), "index.html is missing");
   for (const locale of ["en", "ar", "es"]) {
     const file = locale === "en" ? "index.html" : locale + "/index.html";
     const html = read(file);
-    assert(html.includes('<html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), file + " has the wrong language direction");
-    const directoryStart = html.indexOf('id="tool-grid"');
-    const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
-    const directoryHtml = html.slice(directoryStart, directoryEnd);
-    const cards = directoryHtml.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
-    assert(cards.length === tools.length, locale + " has " + cards.length + " directory cards instead of " + tools.length);
-    for (const tool of tools) {
-      const card = cards.find(item => item.includes('data-id="' + tool.id + '"'));
-      assert(card, locale + " is missing card for " + tool.id);
-      const expected = locale === "en" ? tool.name : metadata[locale].tools[tool.id] && metadata[locale].tools[tool.id][0];
-      assert(expected, locale + " is missing a translated title for " + tool.id);
-      const escaped = escapeHtml(expected);
-      assert(card.includes('role="img" aria-label="' + escaped + '"'), locale + " card icon has no translated accessible label for " + tool.id);
-      assert(card.includes("<title>" + escaped + "</title>"), locale + " card SVG title is inconsistent for " + tool.id);
-      assert(card.includes(">" + escaped + "</a>"), locale + " card title differs from metadata for " + tool.id);
+    const cards = (html.match(/class="tool-tile"/g) || []).length;
+    assert(cards === 83, file + " has " + cards + " tool cards instead of 83");
+    assert(html.includes('id="toolSearch"'), file + " search input is missing");
+    assert(html.includes('id="all-tools"'), file + " tool directory anchor is missing");
+  }
+  return "83 static tool cards × 3 locales";
+});
+
+check("new template homepages include useful internal links and localized sections", () => {
+  for (const locale of ["en", "ar", "es"]) {
+    const file = locale === "en" ? "index.html" : locale + "/index.html";
+    const html = read(file);
+    assert(html.includes('"@type": "WebSite"'), file + " WebSite schema is missing");
+    assert(html.includes('id="all-tools"'), file + " tool directory is missing");
+    assert(html.includes('class="site-footer"'), file + " footer is missing");
+    assert(html.includes("real-estate-tools/index.html"), file + " real estate internal link is missing");
+    assert(html.includes("articles/index.html"), file + " guides internal link is missing");
+    assert(html.includes('hreflang="x-default"'), file + " x-default alternate is missing");
+  }
+  return "localized homepages, navigation and structured data";
+});
+
+check("new template tool cards include category badges", () => {
+  for (const locale of ["en", "ar", "es"]) {
+    const html = read(locale === "en" ? "index.html" : locale + "/index.html");
+    const cards = (html.match(/class="tool-tile"/g) || []).length;
+    const badges = (html.match(/class="tile-badge"/g) || []).length;
+    assert(cards === 83 && badges === cards, locale + " card badges do not match tool cards");
+  }
+  return "83 category badges per language";
+});
+
+check("new template tool cards use the correct localized names and descriptions", () => {
+  const catalog = JSON.parse(read("data/tools-catalog.json"));
+  for (const locale of ["en", "ar", "es"]) {
+    const html = read(locale === "en" ? "index.html" : locale + "/index.html");
+    const cards = [...html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert(cards.length === catalog.tools.length, locale + " has " + cards.length + " cards for " + catalog.tools.length + " catalog tools");
+    for (const item of catalog.tools) {
+      const card = cards.find(match => match[1] === item.slug);
+      assert(card, locale + " is missing " + item.slug);
+      const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
+      const validRoute = item.slug === "whatsapp-chat-analyzer"
+        ? href === "./whatsapp-chat-analyzer/"
+        : ["./tools/" + item.slug + "/", "./tools/" + item.slug + "/index.html"].includes(href);
+      assert(validRoute, locale + " has an incorrect route for " + item.slug + ": " + href);
+      const visible = textOf(card[2]);
+      assert(visible.includes(item[locale].title), locale + " title mismatch for " + item.slug);
+      assert(visible.includes(item[locale].desc), locale + " description mismatch for " + item.slug);
     }
   }
-  return tools.length + " tools × 3 locales with consistent accessible icon names";
+  return catalog.tools.length + " catalog tools × 3 locales";
 });
 
 check("every tool page has specific metadata, unpadded copy and useful FAQs", () => {
   for (const locale of ["en", "ar", "es"]) {
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
       const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
@@ -623,7 +612,7 @@ check("every tool page has specific metadata, unpadded copy and useful FAQs", ()
       assert((faq.match(/<details>/g) || []).length >= 1, locale + " missing task-specific FAQ for " + tool.id);
     }
   }
-  return tools.length + " tools × 3 languages; title, description, copy and FAQ validated";
+  return routeTools.length + " standard tools × 3 languages; title, description, copy and FAQ validated";
 });
 check("tool search targets and page metadata are distinct", () => {
   const primaryTargets = new Map();
@@ -636,7 +625,7 @@ check("tool search targets and page metadata are distinct", () => {
   for (const locale of ["en", "ar", "es"]) {
     const titles = new Map();
     const descriptions = new Map();
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
       const title = ((html.split("<title>")[1] || "").split("</title>")[0] || "").replace(/&amp;/g, "&").trim().toLowerCase();
@@ -649,13 +638,39 @@ check("tool search targets and page metadata are distinct", () => {
       descriptions.set(description, tool.id);
     }
   }
-  return primaryTargets.size + " unique primary search phrases and unique titles/descriptions across " + (tools.length * 3) + " tool pages";
+  return primaryTargets.size + " unique primary search phrases; unique titles/descriptions across " + (routeTools.length * 3) + " standard tool pages";
 });
 
 check("every tool page exists", () => {
-  const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
+  const missing = routeTools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
   assert(missing.length === 0, "missing: " + missing.map((tool) => tool.id).join(", "));
-  return tools.length + " pages";
+  for (const locale of ["", "ar/", "es/"]) assert(exists(locale + "whatsapp-chat-analyzer/index.html"), "missing standalone WhatsApp Analyzer route: " + locale);
+  return routeTools.length + " standard pages + 3 standalone WhatsApp routes";
+});
+
+check("localized Text Redactor pages are preserved by the locale build", () => {
+  const builder = read("scripts/build-locales.js");
+  assert(builder.includes('relative === "text-redactor"'), "locale copy does not protect the custom Text Redactor directory");
+  for (const [locale, file, phrase] of [
+    ["ar", "ar/tools/text-redactor/index.html", "إخفاء البيانات"],
+    ["es", "es/tools/text-redactor/index.html", "Ocultar datos"]
+  ]) {
+    const html = read(file);
+    assert(html.includes('<html lang="' + locale + '"'), file + " has wrong language");
+    assert(html.includes(phrase), file + " lost its translated content");
+    assert(html.includes('hreflang="' + locale + '"'), file + " is missing its locale alternate");
+  }
+  for (const [locale, file] of [["en", "tools/text-redactor/index.html"], ["ar", "ar/tools/text-redactor/index.html"], ["es", "es/tools/text-redactor/index.html"]]) {
+    const html = read(file);
+    const prefix = locale === "en" ? "" : locale + "/";
+    const canonical = "https://quicktoolls.com/" + prefix + "tools/text-redactor/";
+    assert(html.includes('<link rel="canonical" href="' + canonical + '">'), file + " has wrong canonical");
+    for (const alternate of ["en", "ar", "es"]) {
+      const altPrefix = alternate === "en" ? "" : alternate + "/";
+      assert(html.includes('hreflang="' + alternate + '" href="https://quicktoolls.com/' + altPrefix + 'tools/text-redactor/"'), file + " is missing " + alternate + " alternate");
+    }
+  }
+  return "custom Arabic and Spanish pages protected; EN/AR/ES canonicals verified";
 });
 
 check("every category page exists", () => {
@@ -755,14 +770,19 @@ check("sitemap and robots are consistent", () => {
   const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
   const realEstateUrls = locs.filter(loc => loc.includes("/real-estate-tools/")).length;
   const standaloneAnalyzerUrls = locs.filter(loc => /^\/(?:es\/|ar\/)?whatsapp-chat-analyzer\/$/.test(new URL(loc).pathname));
-  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 3; // EN, ES and AR standalone analyzer routes
+  const expectedWithLocales = (expected - 1) * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 6; // 3 standalone WhatsApp routes + 3 Text Redactor routes
   assert(standaloneAnalyzerUrls.length === 3, "expected EN, ES and AR standalone WhatsApp analyzer URLs, found " + standaloneAnalyzerUrls.length);
+  for (const route of ["/tools/text-redactor/","/ar/tools/text-redactor/","/es/tools/text-redactor/"]) assert(locs.some(loc => new URL(loc).pathname === route), "sitemap misses Text Redactor route " + route);
   assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
   assert(locs.length === expectedWithLocales, locs.length + " URLs instead of " + expectedWithLocales);
   assert(!locs.some(loc => /\/(?:fr|de|ja|pt|hi|ru|tr|ko|zh|id|bn|ur)\//.test(new URL(loc).pathname)), "retired language URLs must not appear in sitemap");
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
   for (const tool of tools) {
+    if (tool.id === "whatsapp-chat-analyzer") {
+      for (const prefix of ["", "ar/", "es/"]) assert(locs.some(loc => loc.endsWith("/" + prefix + "whatsapp-chat-analyzer/")), "sitemap misses standalone WhatsApp Analyzer route " + prefix);
+      continue;
+    }
     assert(locs.some((loc) => loc.endsWith("/articles/" + tool.id + "/")) || ["pdf-merge","pdf-to-jpg","images-to-pdf","compress-image-to-50kb","compress-image-to-100kb","png-to-webp","qr-code-generator","json-formatter","whatsapp-chat-analyzer"].includes(tool.id), "sitemap misses guide for " + tool.id);
     for (const locale of ["ar","es"]) {
       const guideSlug = ({ "pdf-merge":"merge-pdf-files-in-order", "pdf-to-jpg":"convert-pdf-pages-to-jpg", "images-to-pdf":"turn-images-into-one-pdf", "compress-image-to-50kb":"make-image-50kb", "compress-image-to-100kb":"reduce-photo-to-100kb", "png-to-webp":"png-vs-webp-convert", "qr-code-generator":"create-qr-code-that-scans", "json-formatter":"fix-common-json-errors" })[tool.id] || tool.id;
@@ -851,7 +871,7 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
   const problems = [];
   for (const locale of ["ar", "es"]) {
     const catalog = contentTranslations[locale] || {};
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const entry = catalog[tool.id];
       const html = read(locale + "/tools/" + tool.id + "/index.html");
       if (!entry || !Array.isArray(entry.faq) || entry.faq.length < content[tool.id].faq.length) {
@@ -983,7 +1003,10 @@ console.log("\n[3/6] HTML and SEO");
 
 const htmlPages = [
   { file: "index.html", label: "home", canonical: true },
-  ...tools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
+  { file: "tools/text-redactor/index.html", label: "text-redactor", canonical: true },
+  { file: "ar/tools/text-redactor/index.html", label: "ar:text-redactor", canonical: true },
+  { file: "es/tools/text-redactor/index.html", label: "es:text-redactor", canonical: true },
+  ...routeTools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
   ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
   { file: "categories/index.html", label: "categories", canonical: true },
   ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true })),
@@ -1029,28 +1052,28 @@ check("structured data is valid JSON-LD", () => {
   return blocks + " blocks";
 });
 
-check("English and Arabic homepage titles and descriptions target relevant searches", () => {
-  const cases = [
-    ["index.html", "en"],
-    ["ar/index.html", "ar"]
-  ];
-  const problems = [];
-  for (const [file, locale] of cases) {
-    const html = read(file);
-    if (locale === "en") {
-      const title = textOf((html.match(/<title>(.*?)<\/title>/) || [, ""])[1]);
-      const desc = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
-      if (!/Free Online Tools.*Text.*PDF.*Images.*Quicktoolls/.test(title) || /[\u0600-\u06FF]/.test(title)) problems.push(file + ": English title");
-      if (!desc.startsWith(tools.length + " free online tools for text, images, PDFs and calculations.") || desc.length > 158) problems.push(file + ": task-focused English description");
-    } else {
-      const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
-      const expectedDescription = QT_LOCALES[locale].homeDesc.replace(/[0-9]+/, String(tools.length));
-      if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
-      if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
-    }
+check("standalone WhatsApp Analyzer pages keep localized metadata and structured data", () => {
+  for (const [locale, prefix] of [["en", ""], ["ar", "ar/"], ["es", "es/"]]) {
+    const html = read(prefix + "whatsapp-chat-analyzer/index.html");
+    assert(html.includes('<html lang="' + locale + '"'), prefix + " WhatsApp page has wrong language");
+    assert((html.match(/<h1\b/g) || []).length === 1, prefix + " WhatsApp page must have one H1");
+    assert(html.includes('rel="canonical"'), prefix + " WhatsApp page has no canonical");
+    assert(html.includes('"@type": "WebApplication"') || html.includes('"@type":"WebApplication"'), prefix + " WhatsApp page has no WebApplication schema");
+    assert(html.includes('"@type": "FAQPage"') || html.includes('"@type":"FAQPage"'), prefix + " WhatsApp page has no FAQ schema");
   }
-  assert(problems.length === 0, problems.join(", "));
-  return "homepage title and meta description localized";
+  return "EN, AR and ES standalone pages checked";
+});
+
+check("all three homepage titles and descriptions are localized and descriptive", () => {
+  for (const [file, locale] of [["index.html","en"],["ar/index.html","ar"],["es/index.html","es"]]) {
+    const html = read(file);
+    const title = textOf((html.match(/<title>([\s\S]*?)<\/title>/) || [, ""])[1]);
+    const description = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    assert(title.includes("QuickToolls") && title.length >= 30 && title.length <= 90, file + " has a weak or overlong title");
+    assert(description.length >= 70 && description.length <= 180, file + " has a weak or overlong description");
+    assert(html.includes('<html lang="' + locale + '"'), file + " has wrong language");
+  }
+  return "EN, AR and ES metadata checked";
 });
 
 check("English category pages have localized titles and unique descriptions", () => {
@@ -1131,7 +1154,7 @@ check("Arabic and Spanish category pages have unique localized editorial content
 check("Arabic structured data follows visible names and category counts", () => {
   const files = ["ar/index.html", "ar/categories/index.html"]
     .concat(catKeys.map(key => "ar/categories/" + key + "/index.html"))
-    .concat(tools.map(tool => "ar/tools/" + tool.id + "/index.html"));
+    .concat(routeTools.map(tool => "ar/tools/" + tool.id + "/index.html"));
   const forbidden = ["PDF Tools", "Home", "Categories", "Merge PDF Files", "Use "];
   const problems = [];
   for (const file of files) {
@@ -1253,7 +1276,7 @@ check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update d
 check("Arabic tool pages use localized names and descriptions", () => {
   const catalog = (translations.ar && translations.ar.tools) || {};
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const entry = catalog[tool.id];
     const html = read("ar/tools/" + tool.id + "/index.html");
     if (!entry || html.indexOf(entry[0]) === -1) problems.push(tool.id + ": name missing");
@@ -1261,13 +1284,13 @@ check("Arabic tool pages use localized names and descriptions", () => {
     if (html.indexOf("tool-translations.js") === -1) problems.push(tool.id + ": translation script missing");
   }
   assert(problems.length === 0, problems.slice(0, 8).join("; "));
-  return tools.length + " localized tool pages";
+  return routeTools.length + " localized tool pages";
 });
 
 check("Arabic SEO metadata and structured data match every translated tool", () => {
   const catalog = (translations.ar && translations.ar.tools) || {};
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const entry = catalog[tool.id];
     const html = read("ar/tools/" + tool.id + "/index.html");
     if (!entry) {
@@ -1284,7 +1307,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
     if (!app || app.inLanguage !== "ar" || app.name !== textOf(h1) || !/[\u0600-\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema does not match the visible Arabic heading " + JSON.stringify(app));
   }
   assert(problems.length === 0, problems.slice(0, 10).join("; "));
-  return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
+  return routeTools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
 check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
@@ -1292,7 +1315,7 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const route = "tools/" + tool.id + "/";
     for (const locale of ["en","ar","es"]) {
       const prefix = locale === "en" ? "" : locale + "/";
@@ -1309,6 +1332,18 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
       const defaultExpected = 'hreflang="x-default" href="' + base + "/" + route + '"';
       if (!html.includes(defaultExpected)) problems.push(file + ": x-default mismatch");
     }
+  }
+  for (const locale of ["en", "ar", "es"]) {
+    const prefix = locale === "en" ? "" : locale + "/";
+    const file = prefix + "whatsapp-chat-analyzer/index.html";
+    const html = read(file);
+    const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html);
+    if (!canonical || canonical[1] !== base + "/" + prefix + "whatsapp-chat-analyzer/") problems.push(file + ": standalone canonical mismatch");
+    for (const alternate of ["en", "ar", "es"]) {
+      const altPrefix = alternate === "en" ? "" : alternate + "/";
+      if (!html.includes('hreflang="' + alternate + '" href="' + base + "/" + altPrefix + "whatsapp-chat-analyzer/" + '"')) problems.push(file + ": missing " + alternate + " alternate");
+    }
+    if (!html.includes('"@type": "WebApplication"') && !html.includes('"@type":"WebApplication"')) problems.push(file + ": missing WebApplication schema");
   }
   let legacyPages = 0;
   for (const locale of retired) {
@@ -1399,7 +1434,7 @@ check("Hindi translations cover PDF, OCR, HEIC and newer image tool messages", (
 
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const html = read("tools/" + tool.id + "/index.html");
     if (html.indexOf('data-tool="' + tool.id + '"') === -1) problems.push(tool.id + ": missing data-tool");
     if (html.indexOf('"@type":"WebApplication"') === -1) problems.push(tool.id + ": missing WebApplication");
@@ -1410,7 +1445,7 @@ check("tool pages carry the right schema and mount point", () => {
     if (html.indexOf(origin) === -1) problems.push(tool.id + ": does not load " + origin);
   }
   assert(problems.length === 0, problems.slice(0, 8).join("; "));
-  return tools.length + " pages";
+  return routeTools.length + " standard pages";
 });
 
 check("every page declares the CSP and loads only local resources", () => {
@@ -1476,9 +1511,19 @@ check("every internal link resolves to a file", () => {
 
 check("tool cards link to the matching tool pages", () => {
   const html = read("index.html");
-  const missing = tools.filter((tool) => html.indexOf('href="tools/' + tool.id + '/"') === -1);
-  assert(missing.length === 0, "home misses " + missing.map((tool) => tool.id).join(", "));
-  return tools.length + " links";
+  const catalog = JSON.parse(read("data/tools-catalog.json"));
+  const cards = Array.from(html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>/g));
+  const missing = catalog.tools.filter((tool) => {
+    const card = cards.find((match) => match[1] === tool.slug);
+    if (!card) return true;
+    const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
+    return tool.slug === "whatsapp-chat-analyzer"
+      ? href !== "./whatsapp-chat-analyzer/"
+      : !["./tools/" + tool.slug + "/", "./tools/" + tool.slug + "/index.html"].includes(href);
+  });
+  assert(missing.length === 0, "home has missing or incorrect tool routes: " + missing.map((tool) => tool.slug).join(", "));
+  assert(cards.length === catalog.tools.length, "home card count does not match the 83-entry homepage catalog");
+  return cards.length + " links, including Text Redactor and standalone WhatsApp Analyzer";
 });
 
 /* ------------------------------------------------------------------ *
@@ -1487,7 +1532,7 @@ check("tool cards link to the matching tool pages", () => {
 console.log("\n[5/6] Security and privacy");
 
 check("no network calls in the runtime", () => {
-  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js", "assets/js/text-redactor.js"];
   const problems = [];
   for (const file of files) {
     const code = read(file);
@@ -1517,11 +1562,12 @@ check("the 404 page is noindex and CSP protected", () => {
   return "noindex + CSP";
 });
 
-check("homepage keeps Studio in navigation without a duplicate button below search", () => {
+check("new template navigation links to guides and company information", () => {
   const html = read("index.html");
-  assert(html.includes('href="pages/studio/">Studio</a>'), "Studio navigation link missing");
-  assert(!html.includes("hero-studio-cta"), "duplicate Studio button remains below search");
-  return "single Studio entry in navigation";
+  for (const href of ['./articles/index.html','./about.html','./contact.html','./privacy.html','./terms.html']) {
+    assert(html.includes('href="' + href + '"'), "homepage navigation/footer link missing: " + href);
+  }
+  return "guides, company and policy links present";
 });
 
 check("Quicktoolls Studio page and runtime are generated", () => {
