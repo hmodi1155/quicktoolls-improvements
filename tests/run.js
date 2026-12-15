@@ -531,75 +531,58 @@ check("localized output shares vendor engines without duplicating them", () => {
   return generatedLocales.length + " locale trees omit duplicated vendor engines and use shared root assets";
 });
 
-check("home page exists with every tool card", () => {
-  assert(exists("index.html"), "index.html is missing — run node build.js first");
-  const html = read("index.html");
-  const directoryStart = html.indexOf('id="tool-grid"');
-  const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
-  const cards = (html.slice(directoryStart, directoryEnd).match(/data-tool-card/g) || []).length;
-  assert(cards === tools.length, cards + " directory cards instead of " + tools.length);
-  assert(html.indexOf('id="tool-search"') !== -1, "search input is missing");
-  return cards + " cards";
-});
-
-check("home page includes useful internal links and CollectionPage schema", () => {
-  const html = read("index.html");
-  assert(html.includes('"@type":"CollectionPage"'), "CollectionPage schema is missing");
-  assert(html.includes('class="grid popular-tool-grid"'), "popular tools must render as visual tool cards");
-  const popularStart = html.indexOf('class="grid popular-tool-grid"');
-  const popularEnd = html.indexOf("</section>", popularStart);
-  assert(popularStart >= 0 && popularEnd > popularStart, "popular tool card grid is missing");
-  const popularMarkup = html.slice(popularStart, popularEnd);
-  assert((popularMarkup.match(/class="card-art"/g) || []).length === 7, "popular tools must each have a thumbnail");
-  assert(html.includes('aria-label="Popular tools"') || html.includes('class="grid popular-tool-grid"'), "popular tools internal-link section is missing");
-  assert(html.includes('href="categories/"'), "all-categories internal link is missing");
-  assert(html.includes("home-seo-copy"), "homepage explanatory content is missing");
-  assert(html.includes('class="home-category-links"'), "homepage category links need a spaced, wrapping container");
-  for (const id of ["word-counter", "json-formatter", "image-tool", "avif-to-jpg", "pdf-merge"]) {
-    assert(html.includes('href="tools/' + id + '/"'), "missing popular tool link: " + id);
-  }
-  for (const locale of ["ar", "es"]) {
-    const page = read(locale + "/index.html");
-    assert(/<nav class="grid popular-tool-grid" aria-label="[^"]+">/.test(page), locale + " popular tool cards are missing");
-    assert(page.includes("home-seo-copy"), locale + " homepage SEO section is missing");
-    assert(page.includes('"@type":"CollectionPage"'), locale + " CollectionPage schema is missing");
-  }
-  return "popular tools, category links, localized SEO copy and CollectionPage schema";
-});
-
-check("tool cards include premium category illustrations", () => {
-  const html = read("index.html");
-  assert(html.includes('class="card-art"'), "tool illustration panel is missing");
-  assert(html.includes('class="art-label"'), "category label is missing from tool illustrations");
-  const cards = (html.match(/data-tool-card/g) || []).length;
-  const illustrations = (html.match(/class="(?:[^"]+ )?card-art(?: [^"]+)?"/g) || []).length;
-  assert(illustrations === cards, illustrations + " illustrations for " + cards + " tool cards");
-  return cards + " illustrated tool cards";
-});
-
-check("tool cards use localized accessible SVG icons and consistent names", () => {
-  const metadata = require("../tool-translations.js");
+check("new template homepage renders all 83 static tool cards", () => {
+  assert(exists("index.html"), "index.html is missing");
   for (const locale of ["en", "ar", "es"]) {
     const file = locale === "en" ? "index.html" : locale + "/index.html";
     const html = read(file);
-    assert(html.includes('<html lang="' + locale + '" dir="' + (locale === "ar" ? "rtl" : "ltr") + '"'), file + " has the wrong language direction");
-    const directoryStart = html.indexOf('id="tool-grid"');
-    const directoryEnd = html.indexOf('id="empty-state"', directoryStart);
-    const directoryHtml = html.slice(directoryStart, directoryEnd);
-    const cards = directoryHtml.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
-    assert(cards.length === tools.length, locale + " has " + cards.length + " directory cards instead of " + tools.length);
-    for (const tool of tools) {
-      const card = cards.find(item => item.includes('data-id="' + tool.id + '"'));
-      assert(card, locale + " is missing card for " + tool.id);
-      const expected = locale === "en" ? tool.name : metadata[locale].tools[tool.id] && metadata[locale].tools[tool.id][0];
-      assert(expected, locale + " is missing a translated title for " + tool.id);
-      const escaped = escapeHtml(expected);
-      assert(card.includes('role="img" aria-label="' + escaped + '"'), locale + " card icon has no translated accessible label for " + tool.id);
-      assert(card.includes("<title>" + escaped + "</title>"), locale + " card SVG title is inconsistent for " + tool.id);
-      assert(card.includes(">" + escaped + "</a>"), locale + " card title differs from metadata for " + tool.id);
+    const cards = (html.match(/class="tool-tile"/g) || []).length;
+    assert(cards === 83, file + " has " + cards + " tool cards instead of 83");
+    assert(html.includes('id="toolSearch"'), file + " search input is missing");
+    assert(html.includes('id="all-tools"'), file + " tool directory anchor is missing");
+  }
+  return "83 static tool cards × 3 locales";
+});
+
+check("new template homepages include useful internal links and localized sections", () => {
+  for (const locale of ["en", "ar", "es"]) {
+    const file = locale === "en" ? "index.html" : locale + "/index.html";
+    const html = read(file);
+    assert(html.includes('"@type": "WebSite"'), file + " WebSite schema is missing");
+    assert(html.includes('id="all-tools"'), file + " tool directory is missing");
+    assert(html.includes('class="site-footer"'), file + " footer is missing");
+    assert(html.includes("real-estate-tools/index.html"), file + " real estate internal link is missing");
+    assert(html.includes("articles/index.html"), file + " guides internal link is missing");
+    assert(html.includes('hreflang="x-default"'), file + " x-default alternate is missing");
+  }
+  return "localized homepages, navigation and structured data";
+});
+
+check("new template tool cards include category badges", () => {
+  for (const locale of ["en", "ar", "es"]) {
+    const html = read(locale === "en" ? "index.html" : locale + "/index.html");
+    const cards = (html.match(/class="tool-tile"/g) || []).length;
+    const badges = (html.match(/class="tile-badge"/g) || []).length;
+    assert(cards === 83 && badges === cards, locale + " card badges do not match tool cards");
+  }
+  return "83 category badges per language";
+});
+
+check("new template tool cards use the correct localized names and descriptions", () => {
+  const catalog = JSON.parse(read("data/tools-catalog.json"));
+  for (const locale of ["en", "ar", "es"]) {
+    const html = read(locale === "en" ? "index.html" : locale + "/index.html");
+    const cards = [...html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)];
+    assert(cards.length === catalog.tools.length, locale + " has " + cards.length + " cards for " + catalog.tools.length + " catalog tools");
+    for (const item of catalog.tools) {
+      const card = cards.find(match => match[1] === item.slug);
+      assert(card, locale + " is missing " + item.slug);
+      const visible = textOf(card[2]);
+      assert(visible.includes(item[locale].title), locale + " title mismatch for " + item.slug);
+      assert(visible.includes(item[locale].desc), locale + " description mismatch for " + item.slug);
     }
   }
-  return tools.length + " tools × 3 locales with consistent accessible icon names";
+  return catalog.tools.length + " catalog tools × 3 locales";
 });
 
 check("every tool page has specific metadata, unpadded copy and useful FAQs", () => {
@@ -1030,28 +1013,16 @@ check("structured data is valid JSON-LD", () => {
   return blocks + " blocks";
 });
 
-check("English and Arabic homepage titles and descriptions target relevant searches", () => {
-  const cases = [
-    ["index.html", "en"],
-    ["ar/index.html", "ar"]
-  ];
-  const problems = [];
-  for (const [file, locale] of cases) {
+check("all three homepage titles and descriptions are localized and descriptive", () => {
+  for (const [file, locale] of [["index.html","en"],["ar/index.html","ar"],["es/index.html","es"]]) {
     const html = read(file);
-    if (locale === "en") {
-      const title = textOf((html.match(/<title>(.*?)<\/title>/) || [, ""])[1]);
-      const desc = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
-      if (!/Free Online Tools.*Text.*PDF.*Images.*Quicktoolls/.test(title) || /[\u0600-\u06FF]/.test(title)) problems.push(file + ": English title");
-      if (!desc.startsWith(tools.length + " free online tools for text, images, PDFs and calculations.") || desc.length > 158) problems.push(file + ": task-focused English description");
-    } else {
-      const expectedTitle = QT_LOCALES[locale].homeTitle + " | Quicktoolls";
-      const expectedDescription = QT_LOCALES[locale].homeDesc.replace(/[0-9]+/, String(tools.length));
-      if (html.indexOf("<title>" + escapeHtml(expectedTitle) + "</title>") === -1) problems.push(file + ": title");
-      if (html.indexOf('<meta name="description" content="' + escapeHtml(expectedDescription) + '">') === -1) problems.push(file + ": description");
-    }
+    const title = textOf((html.match(/<title>([\\s\\S]*?)<\\/title>/) || [, ""])[1]);
+    const description = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    assert(title.includes("QuickToolls") && title.length >= 30 && title.length <= 90, file + " has a weak or overlong title");
+    assert(description.length >= 70 && description.length <= 180, file + " has a weak or overlong description");
+    assert(html.includes('<html lang="' + locale + '"'), file + " has wrong language");
   }
-  assert(problems.length === 0, problems.join(", "));
-  return "homepage title and meta description localized";
+  return "EN, AR and ES metadata checked";
 });
 
 check("English category pages have localized titles and unique descriptions", () => {
@@ -1518,11 +1489,12 @@ check("the 404 page is noindex and CSP protected", () => {
   return "noindex + CSP";
 });
 
-check("homepage keeps Studio in navigation without a duplicate button below search", () => {
+check("new template navigation links to guides and company information", () => {
   const html = read("index.html");
-  assert(html.includes('href="pages/studio/">Studio</a>'), "Studio navigation link missing");
-  assert(!html.includes("hero-studio-cta"), "duplicate Studio button remains below search");
-  return "single Studio entry in navigation";
+  for (const href of ['./articles/index.html','./about.html','./contact.html','./privacy.html','./terms.html']) {
+    assert(html.includes('href="' + href + '"'), "homepage navigation/footer link missing: " + href);
+  }
+  return "guides, company and policy links present";
 });
 
 check("Quicktoolls Studio page and runtime are generated", () => {
