@@ -967,6 +967,9 @@ console.log("\n[3/6] HTML and SEO");
 
 const htmlPages = [
   { file: "index.html", label: "home", canonical: true },
+  { file: "tools/text-redactor/index.html", label: "text-redactor", canonical: true },
+  { file: "ar/tools/text-redactor/index.html", label: "ar:text-redactor", canonical: true },
+  { file: "es/tools/text-redactor/index.html", label: "es:text-redactor", canonical: true },
   ...tools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
   ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
   { file: "categories/index.html", label: "categories", canonical: true },
