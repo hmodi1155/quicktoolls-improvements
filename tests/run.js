@@ -578,6 +578,11 @@ check("new template tool cards use the correct localized names and descriptions"
     for (const item of catalog.tools) {
       const card = cards.find(match => match[1] === item.slug);
       assert(card, locale + " is missing " + item.slug);
+      const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
+      const validRoute = item.slug === "whatsapp-chat-analyzer"
+        ? href === "./whatsapp-chat-analyzer/"
+        : ["./tools/" + item.slug + "/", "./tools/" + item.slug + "/index.html"].includes(href);
+      assert(validRoute, locale + " has an incorrect route for " + item.slug + ": " + href);
       const visible = textOf(card[2]);
       assert(visible.includes(item[locale].title), locale + " title mismatch for " + item.slug);
       assert(visible.includes(item[locale].desc), locale + " description mismatch for " + item.slug);
