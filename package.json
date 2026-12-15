@@ -1,0 +1,18 @@
+{
+  "name": "quicktools",
+  "version": "3.0.0",
+  "private": true,
+  "description": "82 free, private, browser-based tools built as static HTML for GitHub Pages.",
+  "scripts": {
+    "build": "node build.js && node scripts/build-locales.js && node scripts/build-articles.js && node scripts/build-magazine.js && node scripts/build-real-estate.js && node scripts/retire-locales.js && node scripts/ads-gate.js",
+    "test": "node tests/run.js",
+    "test:fast": "node tests/run.js --no-browser",
+    "test:seo": "node tests/seo-locales.js && node tests/seo-articles.js && node tests/seo.js",
+    "test:deploy": "node tests/deploy.js",
+    "serve": "node tests/server.js",
+    "audit:seo": "node scripts/adsense-seo-audit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

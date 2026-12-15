@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuickTools interaction tests</title>
+<style>
+  body { font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 0; padding: 20px; background: #fff; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 14px; }
+  h1.pass { color: #047857; }
+  h1.fail { color: #b91c1c; }
+  table { border-collapse: collapse; width: 100%; max-width: 1100px; }
+  th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  td.pass { color: #047857; font-weight: 700; }
+  td.fail { color: #b91c1c; font-weight: 700; }
+  iframe { position: absolute; left: -12000px; top: 0; width: 1100px; height: 800px; border: 0; }
+</style>
+</head>
+<body>
+<h1 id="summary">Running…</h1>
+<table>
+  <thead><tr><th>#</th><th>Tool</th><th>Result</th><th>Detail</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div id="frames"></div>
+<script>
+(function () {
+  "use strict";
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function load(id) {
+    return new Promise(function (resolve, reject) {
+      var frame = document.createElement("iframe");
+      frame.src = "../tools/" + id + "/index.html?interaction=" + Date.now();
+      frame.addEventListener("load", function () {
+        setTimeout(function () { resolve(frame); }, 120);
+      });
+      frame.addEventListener("error", function () { reject(new Error("iframe failed to load")); });
+      document.getElementById("frames").appendChild(frame);
+    });
+  }
+
+  var TESTS = [
+    {
+      id: "word-counter",
+      run: async function (doc, win) {
+        var area = doc.querySelector("textarea");
+        if (!area) throw new Error("no textarea");
+        area.value = "Hello world. This is a simple test.";
+        area.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(150);
+        var values = Array.prototype.map.call(doc.querySelectorAll(".stat-value"), function (node) { return node.textContent.trim(); });
+        if (values[0] !== "7") throw new Error("word count is " + values[0] + ", expected 7");
+        if (!(parseInt(values[1], 10) > 30)) throw new Error("character count did not update");
+        return values[0] + " words, " + values[1] + " characters";
+      }
+    },
+    {
+      id: "base64",
+      run: async function (doc, win) {
+        var input = doc.querySelector("#field-1");
+        var output = doc.querySelector("#field-2");
+        if (!input || !output) throw new Error("input or output missing");
+        input.value = "Hello";
+        input.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(150);
+        if (output.value !== "SGVsbG8=") throw new Error("encoded to \"" + output.value + "\" instead of SGVsbG8=");
+        return "Hello → SGVsbG8=";
+      }
+    },
+    {
+      id: "percentage-calculator",
+      run: async function (doc, win) {
+        var a = doc.querySelector("#field-1");
+        var b = doc.querySelector("#field-2");
+        if (!a || !b) throw new Error("inputs missing");
+        a.value = "25";
+        a.dispatchEvent(new win.Event("input", { bubbles: true }));
+        b.value = "200";
+        b.dispatchEvent(new win.Event("input", { bubbles: true }));
+        await wait(150);
+        var result = doc.querySelector(".calc-card .result");
+        if (!result || result.textContent.indexOf("50") === -1) throw new Error("result is \"" + (result ? result.textContent : "") + "\", expected 50");
+        return "25% of 200 = " + result.textContent.trim();
+      }
+    },
+    {
+      id: "json-formatter",
+      run: async function (doc, win) {
+        var area = doc.querySelector("#field-1");
+        if (!area) throw new Error("no JSON textarea");
+        area.value = '{"b":2,"a":1}';
+        area.dispatchEvent(new win.Event("input", { bubbles: true }));
+        var button = Array.prototype.filter.call(doc.querySelectorAll("button"), function (node) {
+          return node.textContent.trim() === "Format";
+        })[0];
+        if (!button) throw new Error("Format button missing");
+        button.click();
+        await wait(200);
+        var out = doc.querySelector(".out");
+        if (!out) throw new Error("output area missing");
+        if (out.classList.contains("er")) throw new Error("formatter reported: " + out.textContent.trim());
+        if (out.textContent.indexOf('"a"') === -1) throw new Error("formatted JSON not shown");
+        return "formatted " + out.textContent.length + " characters";
+      }
+    },
+    {
+      id: "qr-code-generator",
+      run: async function (doc) {
+        var primary = doc.querySelector('[aria-label="Main QR value"]');
+        if (!primary || primary.value !== "https://example.com") {
+          throw new Error("default website URL was not kept");
+        }
+        var status = doc.querySelector(".out");
+        for (var attempt = 0; attempt < 20 && (!status || status.textContent.indexOf("QR code ready") === -1); attempt += 1) {
+          await wait(150);
+        }
+        var canvas = doc.querySelector("canvas.qr-canvas");
+        if (!canvas) throw new Error("QR canvas missing");
+        if (!status || status.textContent.indexOf("QR code ready") === -1) {
+          throw new Error("QR generation did not finish: " + (status ? status.textContent : "no status"));
+        }
+        if (!(canvas.width > 100 && canvas.height > 100)) throw new Error("QR canvas is " + canvas.width + "×" + canvas.height);
+        return "default URL generated a " + canvas.width + "×" + canvas.height + " QR canvas";
+      }
+    },
+    {
+      id: "avif-to-jpg",
+      run: async function (doc, win) {
+        var input = doc.querySelector('input[type="file"]');
+        if (!input) throw new Error("AVIF file input missing");
+        var encoded = "AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAVwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAEAAAABAAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAX21kYXQSAAoJGAz/2iAhoNCAMkgUx4eGZQIIIJ5VAAAAxJ2wTE+hB4yXembVaXQeukzuPLw3YzVGHCpGvNMZ2N4CL94Fa4vH6wmcXrvX/s+L32sDJLgFoLiKTxg=";
+        var binary = win.atob(encoded);
+        var bytes = new win.Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        var file = new win.File([bytes], "qt-fixture.avif", { type: "image/avif" });
+        var transfer = new win.DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        input.dispatchEvent(new win.Event("change", { bubbles: true }));
+        var status = doc.querySelector(".out");
+        for (var attempt = 0; attempt < 20 && (!status || status.textContent.indexOf("16 × 16") === -1); attempt += 1) {
+          await wait(100);
+        }
+        if (!status || status.textContent.indexOf("16 × 16") === -1) {
+          throw new Error("AVIF did not decode: " + (status ? status.textContent.trim() : "no status"));
+        }
+        var convert = Array.prototype.filter.call(doc.querySelectorAll("button"), function (node) {
+          return node.textContent.trim() === "Convert to JPG";
+        })[0];
+        if (!convert) throw new Error("Convert to JPG button missing");
+        convert.click();
+        var preview = null;
+        for (var check = 0; check < 30; check += 1) {
+          await wait(100);
+          preview = doc.querySelector(".preview");
+          if (preview && preview.naturalWidth === 16) break;
+        }
+        if (!preview || preview.naturalWidth !== 16) throw new Error("JPG preview was not generated");
+        var download = Array.prototype.filter.call(doc.querySelectorAll("button"), function (node) {
+          return node.textContent.trim() === "Download JPG";
+        })[0];
+        if (!download) throw new Error("JPG download button missing");
+        return "16×16 AVIF decoded and converted to JPG";
+      }
+    }
+  ];
+
+  function record(index, id, ok, detail) {
+    var row = document.createElement("tr");
+    var cells = [String(index + 1), id, ok ? "PASS" : "FAIL", detail];
+    cells.forEach(function (value, cellIndex) {
+      var cell = document.createElement(cellIndex === 2 ? "td" : "td");
+      if (cellIndex === 2) cell.className = ok ? "pass" : "fail";
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+    document.getElementById("rows").appendChild(row);
+  }
+
+  (async function () {
+    var failures = 0;
+    for (var i = 0; i < TESTS.length; i += 1) {
+      var test = TESTS[i];
+      var frame = null;
+      try {
+        frame = await load(test.id);
+        var doc = frame.contentDocument;
+        if (!doc) throw new Error("cannot access the iframe document");
+        var detail = await test.run(doc, frame.contentWindow);
+        record(i, test.id, true, detail);
+      } catch (err) {
+        failures += 1;
+        record(i, test.id, false, err && err.message ? err.message : String(err));
+      } finally {
+        if (frame) frame.remove();
+      }
+    }
+    var summary = document.getElementById("summary");
+    summary.textContent = (failures ? "FAILED " : "PASS ") + (TESTS.length - failures) + " / " + TESTS.length;
+    summary.className = failures ? "fail" : "pass";
+    document.title = summary.textContent;
+  })();
+})();
+</script>
+</body>
+</html>

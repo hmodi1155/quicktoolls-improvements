@@ -1,0 +1,500 @@
+{
+  "categories": [
+    {
+      "id": "mortgage",
+      "code": "A",
+      "name": "Mortgage & Home Buying",
+      "short": "Mortgage & Buying",
+      "description": "Estimate monthly PITI payments, home affordability, amortization schedules, refinance savings, and FHA, VA, and USDA loan structures."
+    },
+    {
+      "id": "costs",
+      "code": "B",
+      "name": "Homeownership Costs",
+      "short": "Ownership Costs",
+      "description": "Budget for US property taxes, homeowners insurance, PMI removal timelines, closing costs, HOA dues, maintenance reserves, and escrow deposits."
+    }
+  ],
+  "tools": [
+    {
+      "id": "mortgage-calculator",
+      "cat": "mortgage",
+      "badge": "PITI",
+      "name": "Mortgage Calculator",
+      "seoTitle": "US Mortgage Calculator (PITI, PMI & HOA) | Quicktoolls",
+      "seoDesc": "Estimate your monthly US mortgage payment including principal, interest, property tax, homeowners insurance, PMI, and HOA dues. Free and instant.",
+      "cardDesc": "Estimate total monthly mortgage payments with principal, interest, property tax, homeowners insurance, PMI, and HOA.",
+      "kw": "mortgage calculator, us mortgage payment, piti calculator, home loan payment, 30 year mortgage",
+      "intro": "Buying a home in the United States involves more than just the mortgage loan payment. Lenders and household budgets typically look at PITI—Principal, Interest, Taxes, and Insurance—along with Private Mortgage Insurance (PMI) and Homeowners Association (HOA) dues when applicable.",
+      "how": "The calculator computes your fixed monthly Principal & Interest using the standard amortization formula M = P × [r(1+r)^n] / [(1+r)^n − 1], where P is the loan amount after your down payment, r is the monthly interest rate (annual rate divided by 12), and n is the total number of monthly payments. It then adds 1/12 of your entered annual property tax and homeowners insurance, monthly HOA dues, and estimated PMI if your Loan-to-Value (LTV) exceeds 80%.",
+      "assumptions": [
+        "Assumes a fixed-rate, fully amortizing US residential mortgage with monthly compounding.",
+        "Applies your entered PMI rate only when the down payment is below 20% (LTV above 80%).",
+        "Uses the exact property tax, insurance, and HOA figures you enter because local rates vary widely across US counties."
+      ],
+      "example": "On a $425,000 home with 20% down ($85,000), a $340,000 loan at 6.5% over 30 years has a monthly Principal & Interest payment of $2,149.03. Adding $4,675/year in property taxes ($389.58/mo) and $1,800/year in homeowners insurance ($150.00/mo) brings the estimated total monthly payment to $2,688.61 with $0 PMI.",
+      "related": ["home-affordability-calculator", "mortgage-amortization-calculator", "down-payment-calculator", "closing-costs-calculator"],
+      "faq": [
+        ["What does PITI stand for in a US mortgage?", "PITI stands for Principal, Interest, Taxes, and Insurance. It represents the four core components of a typical monthly mortgage payment collected by US loan servicers."],
+        ["When is Private Mortgage Insurance (PMI) added?", "On conventional US mortgages, PMI is generally required when your down payment is less than 20% of the home's purchase price (meaning your Loan-to-Value ratio is above 80%)."],
+        ["Why do property taxes and insurance vary so much by location?", "Property taxes are set locally by US counties, municipalities, and school districts, while homeowners insurance reflects regional weather risks, replacement costs, and state regulations."]
+      ]
+    },
+    {
+      "id": "home-affordability-calculator",
+      "cat": "mortgage",
+      "badge": "DTI",
+      "name": "Home Affordability Calculator",
+      "seoTitle": "Home Affordability Calculator (28/36 DTI) | Quicktoolls",
+      "seoDesc": "Estimate how much house you can afford in the US based on annual income, monthly debts, down payment, interest rate, and custom DTI ratios.",
+      "cardDesc": "Estimate your target home price using gross income, monthly debts, down payment, and US front-end/back-end DTI guidelines.",
+      "kw": "home affordability calculator, how much house can i afford, dti calculator, 28 36 rule mortgage",
+      "intro": "Before shopping for homes or requesting a lender pre-approval, understanding how your income, existing monthly debts, and down payment translate into a realistic purchase price helps narrow your search and avoid overextending your budget.",
+      "how": "This calculator applies your chosen front-end Debt-to-Income (DTI) limit to gross monthly income and your back-end DTI limit to gross monthly income minus existing debt payments (auto loans, student loans, credit cards). It uses the lower of the two housing budgets and solves for the maximum home price whose combined monthly P&I, property tax, insurance, HOA, and estimated PMI fit within that budget.",
+      "assumptions": [
+        "Defaults to the traditional US 28% front-end / 36% back-end DTI guideline, both editable to match your personal comfort level or loan program.",
+        "Estimates conventional PMI at 0.65% annually if your down payment is below 20% of the resulting home price.",
+        "Does not account for federal/state income tax brackets, closing costs, or post-closing cash reserve requirements."
+      ],
+      "example": "A household earning $110,000/year ($9,166.67/mo) with $550/mo in existing debts and $60,000 for a down payment has a 28% front-end limit of $2,566.67/mo and a 36% back-end housing limit of $2,750.00/mo. At 6.5% over 30 years with a 1.15% tax rate and $1,800/yr insurance, the binding 28% limit supports an estimated home price near $360,000.",
+      "related": ["mortgage-calculator", "down-payment-calculator", "total-cost-of-homeownership-calculator", "rent-vs-buy-calculator"],
+      "faq": [
+        ["What is the 28/36 rule in US real estate?", "The 28/36 rule is a widely used lending benchmark suggesting housing expenses should not exceed 28% of gross monthly income, and total monthly debt obligations (housing plus other debts) should not exceed 36%."],
+        ["Can lenders approve a higher DTI than 36%?", "Yes, depending on the loan program (such as FHA, VA, or automated conventional underwriting), credit score, and cash reserves, some lenders allow back-end DTI ratios above 43%–50%, though borrowing at the maximum may strain your monthly budget."],
+        ["Does this affordability estimate include closing costs?", "No. Your available down payment input should reflect cash dedicated to the down payment after setting aside separate funds for closing costs and an emergency reserve."]
+      ]
+    },
+    {
+      "id": "monthly-mortgage-payment-calculator",
+      "cat": "mortgage",
+      "badge": "MO$",
+      "name": "Monthly Mortgage Payment Calculator",
+      "seoTitle": "Monthly Mortgage Payment Calculator | Quicktoolls",
+      "seoDesc": "Calculate your monthly mortgage payment from loan amount, interest rate, loan term, property tax, insurance, PMI, and HOA fees with Month-1 breakdown.",
+      "cardDesc": "Compute monthly P&I and full housing payment directly from your loan amount, rate, term, and monthly escrow items.",
+      "kw": "monthly mortgage payment calculator, mortgage payment breakdown, principal and interest payment",
+      "intro": "When you already know your target loan amount—such as after receiving a Loan Estimate or comparing refinance quotes—a direct monthly payment calculator lets you test interest rates, loan terms, and monthly escrow costs side by side.",
+      "how": "Monthly Principal & Interest is calculated from your loan amount, annual interest rate, and repayment term in years. First-month interest equals the loan balance multiplied by the monthly rate (APR ÷ 12), and first-month principal is the remainder of the P&I payment. Your entered monthly property tax, insurance, PMI, and HOA fees are added for the full monthly payment.",
+      "assumptions": [
+        "Assumes fixed monthly payments over the entire loan term.",
+        "Assumes property taxes, homeowners insurance, PMI, and HOA dues are entered as monthly figures.",
+        "Bi-weekly equivalent displays half of one monthly P&I payment for reference."
+      ],
+      "example": "A $340,000 loan at 6.375% for 30 years produces a monthly P&I payment of $2,121.16 ($1,806.25 interest and $314.91 principal in Month 1). Adding $360 tax and $150 insurance yields an estimated $2,631.16 total monthly payment.",
+      "related": ["mortgage-calculator", "mortgage-amortization-calculator", "escrow-calculator", "extra-mortgage-payment-calculator"],
+      "faq": [
+        ["Why is most of my early mortgage payment going to interest?", "Because interest is calculated each month on your remaining unpaid loan balance. Early in a 30-year mortgage the balance is highest, so interest takes up the largest share until principal gradually shrinks."],
+        ["How much does a 15-year vs. 30-year term change the payment?", "A 15-year mortgage has a higher monthly P&I payment because you repay the principal in half the time, but it dramatically reduces total lifetime interest paid."],
+        ["Are HOA dues included in my mortgage lender's escrow payment?", "Usually no. HOA dues are typically paid directly to your homeowners association, though lenders still count them when calculating your Debt-to-Income ratio."]
+      ]
+    },
+    {
+      "id": "mortgage-amortization-calculator",
+      "cat": "mortgage",
+      "badge": "AMORT",
+      "name": "Mortgage Amortization Calculator",
+      "seoTitle": "Mortgage Amortization Calculator & Schedule | Quicktoolls",
+      "seoDesc": "Generate a full annual and monthly US mortgage amortization schedule with remaining balance chart and optional extra monthly principal payments.",
+      "cardDesc": "Explore year-by-year and month-by-month principal, interest, and loan balance schedules with optional extra payments.",
+      "kw": "mortgage amortization calculator, amortization schedule, loan payoff table, principal vs interest chart",
+      "intro": "An amortization schedule shows exactly how every mortgage payment reduces your loan balance over time. Reviewing the schedule reveals how slowly equity builds in early years and how quickly extra principal payments can cut lifetime interest.",
+      "how": "Each month, interest is calculated by multiplying the remaining loan balance by the monthly interest rate (annual rate ÷ 12). The scheduled P&I payment minus that month's interest reduces your principal, plus any optional extra monthly payment you enter. The calculator aggregates results into both an annual summary and a full month-by-month table.",
+      "assumptions": [
+        "Assumes fixed interest rate and consistent monthly payments.",
+        "Applies optional extra monthly payments directly to loan principal starting in Month 1.",
+        "Does not include escrow items (taxes/insurance) since those do not amortize loan principal."
+      ],
+      "example": "On a $360,000 30-year loan at 6.5%, scheduled P&I is $2,275.44/month with $459,159 in total interest. Adding $200/month in extra principal cuts the payoff time by more than 5 years and saves over $93,000 in estimated interest.",
+      "related": ["extra-mortgage-payment-calculator", "mortgage-calculator", "mortgage-refinance-calculator", "home-equity-calculator"],
+      "faq": [
+        ["What is mortgage amortization?", "Amortization is the process of paying off a loan over time through regular payments that cover both accrued interest and a progressively larger portion of the principal balance."],
+        ["Can I view both annual and monthly amortization tables?", "Yes. Use the Annual Summary and Monthly Schedule buttons below the chart to switch between a compact yearly view and every individual monthly payment."],
+        ["When does principal overtake interest on a 30-year mortgage?", "At typical 6%–7% interest rates, the monthly principal portion usually surpasses the monthly interest portion around Year 19 to Year 20 unless you make extra principal payments."]
+      ]
+    },
+    {
+      "id": "down-payment-calculator",
+      "cat": "mortgage",
+      "badge": "DOWN",
+      "name": "Down Payment Calculator",
+      "seoTitle": "Down Payment Calculator & Cash to Close | Quicktoolls",
+      "seoDesc": "Calculate your US home down payment, closing costs, total cash to close, Loan-to-Value ratio, and monthly savings timeline across 3% to 20% tiers.",
+      "cardDesc": "Plan your down payment, estimated buyer closing costs, LTV ratio, and how many months it will take to reach your goal.",
+      "kw": "down payment calculator, house down payment, cash to close calculator, 20 percent down payment",
+      "intro": "Saving for a US home purchase means planning for both the down payment and buyer closing costs. Comparing common down payment percentages—from 3% conventional or 3.5% FHA up to 20% to avoid PMI—helps you balance upfront cash with monthly affordability.",
+      "how": "The calculator multiplies your target home price by your chosen down payment percentage and adds estimated buyer closing costs (percentage of home price) to determine Total Cash to Close. It subtracts your current home savings and divides the remaining gap by your monthly savings contribution to estimate months to goal.",
+      "assumptions": [
+        "Savings timeline assumes steady monthly contributions without compounding investment interest or tax effects.",
+        "Closing cost percentage is user-editable; US buyer closing costs frequently range from 2% to 5% depending on state transfer taxes and lender fees.",
+        "Conventional loans below 20% down generally require PMI; FHA/VA/USDA programs follow separate rules."
+      ],
+      "example": "For a $400,000 home with 10% down ($40,000) and estimated 3% closing costs ($12,000), total cash needed at closing is $52,000. With $25,000 already saved and $1,200/month in new savings, the remaining $27,000 gap takes approximately 23 months (1 yr 11 mos).",
+      "related": ["closing-costs-calculator", "pmi-calculator", "fha-loan-calculator", "home-affordability-calculator"],
+      "faq": [
+        ["Do I need 20% down to buy a house in the United States?", "No. Many conventional programs allow 3% to 5% down for qualified buyers, FHA loans allow 3.5% down, and eligible VA or USDA borrowers may qualify for 0% down."],
+        ["What is the difference between down payment and cash to close?", "Your down payment is the upfront equity you put toward the purchase price. Cash to close includes your down payment plus lender fees, title insurance, prepaid taxes/insurance, and other closing costs."],
+        ["Should I drain all my savings for a larger down payment?", "Most financial planners recommend keeping a separate emergency fund and home-repair reserve after closing rather than putting every dollar into the down payment."]
+      ]
+    },
+    {
+      "id": "mortgage-refinance-calculator",
+      "cat": "mortgage",
+      "badge": "REFI",
+      "name": "Mortgage Refinance Calculator",
+      "seoTitle": "Mortgage Refinance Calculator & Break-Even | Quicktoolls",
+      "seoDesc": "Compare your current US mortgage against a refinance offer to estimate monthly savings, break-even months, and lifetime interest difference.",
+      "cardDesc": "Compare current vs. new mortgage payments, closing-cost break-even timeline, and total lifetime cost savings.",
+      "kw": "mortgage refinance calculator, refinance break even calculator, should i refinance my mortgage",
+      "intro": "Refinancing a mortgage can lower your monthly payment, reduce your interest rate, or shorten your payoff timeline—but closing costs mean it only pays off if you keep the new loan past the break-even point.",
+      "how": "The calculator computes your remaining monthly P&I and total remaining payments on your existing balance, then compares them against the new loan balance (including rolled-in closing costs if selected), new interest rate, and new term. Break-even months equal refinance closing costs divided by monthly payment savings.",
+      "assumptions": [
+        "Compares Principal & Interest payments only, assuming property taxes and homeowners insurance stay unchanged.",
+        "If you roll closing costs into the loan, your new principal increases and accrues interest over the new term.",
+        "Does not include potential tax-deduction changes or cash-out equity withdrawals."
+      ],
+      "example": "Refinancing a $310,000 balance from 7.25% (26 years left, $2,211.79/mo) to 5.875% for 30 years ($1,833.76/mo) with $5,500 in closing costs saves $378.03/month, reaching break-even in about 15 months.",
+      "related": ["mortgage-points-calculator", "mortgage-calculator", "extra-mortgage-payment-calculator", "closing-costs-calculator"],
+      "faq": [
+        ["What is the refinance break-even point?", "The break-even point is the number of months it takes for your cumulative monthly payment savings to recover your upfront refinance closing costs."],
+        ["Why might lifetime interest increase even when my monthly payment drops?", "If you already paid 6 or 10 years on your old mortgage and restart a brand-new 30-year term, stretching repayment over more years can increase total interest paid unless you keep a shorter term or pay extra principal."],
+        ["What does rolling closing costs into a refinance mean?", "Rolling closing costs in adds lender and title fees to your new loan principal instead of paying cash at closing, which increases your loan balance and monthly payment slightly."]
+      ]
+    },
+    {
+      "id": "fha-loan-calculator",
+      "cat": "mortgage",
+      "badge": "FHA",
+      "name": "FHA Loan Calculator",
+      "seoTitle": "FHA Loan Calculator (Upfront & Annual MIP) | Quicktoolls",
+      "seoDesc": "Estimate your monthly FHA mortgage payment including 3.5% down payment, Upfront MIP (1.75%), Annual MIP, property taxes, insurance, and HOA.",
+      "cardDesc": "Calculate FHA monthly payments with Upfront MIP financing, Annual MIP schedules, property taxes, and insurance.",
+      "kw": "fha loan calculator, fha mortgage calculator, fha mip calculator, 3.5 percent down fha",
+      "intro": "Federal Housing Administration (FHA) loans are popular among US first-time homebuyers because they offer flexible credit guidelines and down payments as low as 3.5%. Unlike conventional mortgages, FHA loans include two forms of Mortgage Insurance Premium (MIP): an Upfront MIP and an Annual MIP paid monthly.",
+      "how": "Starting from your home price and down payment, the calculator determines the base FHA loan amount, computes Upfront MIP (default 1.75%, editable, and optionally financed into the loan), calculates monthly P&I on the financed amount, and adds monthly Annual MIP (base loan × annual MIP rate ÷ 12) plus taxes, insurance, and HOA.",
+      "assumptions": [
+        "Reflects standard FHA structure: 3.5% minimum down (typically 580+ credit score) or 10% down (500–579 credit score), subject to lender overlays.",
+        "Upfront MIP (default 1.75%) and Annual MIP (default 0.55%) are user-editable because HUD MIP rates depend on loan term, LTV, and loan amount.",
+        "FHA MIP generally lasts 11 years when down payment is 10% or more, or the full life of the loan when down payment is under 10%."
+      ],
+      "example": "On a $350,000 home with 3.5% down ($12,250), the base FHA loan is $337,750. Financing the 1.75% Upfront MIP ($5,911) brings total financed loan to $343,661. At 6.25% for 30 years, P&I is $2,115.98/mo plus $154.80/mo Annual MIP (at 0.55%), plus your local taxes and insurance.",
+      "related": ["va-loan-calculator", "usda-loan-calculator", "mortgage-calculator", "down-payment-calculator"],
+      "faq": [
+        ["What are the two types of FHA mortgage insurance?", "FHA loans charge an Upfront Mortgage Insurance Premium (UFMIP, commonly 1.75% of the base loan and usually rolled into the loan) plus an Annual MIP split into monthly installments."],
+        ["Can FHA MIP be removed at 20% equity like conventional PMI?", "Not automatically for loans with less than 10% down—under current HUD rules, MIP stays for the life of the loan unless you refinance into a conventional mortgage. With 10%+ down, MIP ends after 11 years."],
+        ["Do FHA loans have maximum loan limits?", "Yes. FHA loan limits are updated annually by HUD and vary by US county based on local median home prices."]
+      ]
+    },
+    {
+      "id": "va-loan-calculator",
+      "cat": "mortgage",
+      "badge": "VA",
+      "name": "VA Loan Calculator",
+      "seoTitle": "VA Loan Calculator (0% Down & Funding Fee) | Quicktoolls",
+      "seoDesc": "Estimate your monthly VA mortgage payment with 0% down option, VA Funding Fee tiers, exemption toggle, zero monthly PMI, taxes, and insurance.",
+      "cardDesc": "Calculate VA-backed home loan payments with Funding Fee tiers, disability exemption support, and $0 monthly PMI.",
+      "kw": "va loan calculator, va mortgage calculator, va funding fee calculator, 0 down va home loan",
+      "intro": "VA-backed home loans—guaranteed by the U.S. Department of Veterans Affairs—help eligible service members, veterans, and surviving spouses purchase primary residences with up to 100% financing (0% down) and no monthly private mortgage insurance (PMI).",
+      "how": "The calculator computes your base loan amount after any down payment, applies the VA Funding Fee rate based on your usage tier and down payment (or 0% if exempt, fully editable), optionally finances the fee into the loan, and adds monthly P&I, property taxes, homeowners insurance, and HOA dues.",
+      "assumptions": [
+        "Reflects typical VA Funding Fee tiers (2.15% first use at 0% down, 3.30% subsequent use at 0% down, 1.50% at 5%–9.99% down, 1.25% at 10%+ down, 0% if exempt); editable to match current VA tables.",
+        "Assumes $0 monthly PMI, a core benefit of VA-backed mortgages.",
+        "Requires VA eligibility (Certificate of Eligibility) and primary residence occupancy."
+      ],
+      "example": "On a $420,000 home with 0% down and first-time VA use (2.15% Funding Fee = $9,030 financed), the total loan is $429,030. At 6.0% for 30 years, monthly P&I is $2,572.25 with $0 monthly PMI, plus property taxes and homeowners insurance.",
+      "related": ["fha-loan-calculator", "usda-loan-calculator", "mortgage-calculator", "closing-costs-calculator"],
+      "faq": [
+        ["Who is exempt from paying the VA Funding Fee?", "Veterans receiving VA compensation for a service-connected disability, eligible surviving spouses, and active-duty Purple Heart recipients are generally exempt from the VA Funding Fee."],
+        ["Do VA loans require monthly mortgage insurance (PMI)?", "No. Even with 0% down payment, VA loans never charge monthly PMI, which can save borrowers hundreds of dollars per month compared to conventional or FHA loans."],
+        ["Can I finance the VA Funding Fee instead of paying it at closing?", "Yes. Most VA borrowers choose to roll the Funding Fee into their loan balance, though you can also pay it upfront at closing or negotiate seller concessions toward closing costs."]
+      ]
+    },
+    {
+      "id": "usda-loan-calculator",
+      "cat": "mortgage",
+      "badge": "USDA",
+      "name": "USDA Loan Calculator",
+      "seoTitle": "USDA Loan Calculator (0% Down & Guarantee Fees) | Quicktoolls",
+      "seoDesc": "Estimate your monthly USDA rural housing loan payment including 0% down, 1.0% Upfront Guarantee Fee, 0.35% Annual Fee, taxes, and insurance.",
+      "cardDesc": "Estimate USDA Rural Development mortgage payments with Upfront and Annual Guarantee Fees, taxes, and insurance.",
+      "kw": "usda loan calculator, usda mortgage calculator, rural development loan, usda guarantee fee",
+      "intro": "USDA Single Family Housing Guaranteed Loans support low-to-moderate-income homebuyers purchasing primary residences in eligible rural and suburban US areas, offering 0% down payment financing with lower ongoing guarantee fees than typical FHA MIP.",
+      "how": "Your base loan equals the purchase price minus any down payment. The calculator applies the Upfront Guarantee Fee (default 1.0%, editable, financeable into the loan), calculates monthly P&I on the total loan, and estimates Year-1 monthly Annual Guarantee Fee (total loan × 0.35% ÷ 12) alongside property taxes, insurance, and HOA.",
+      "assumptions": [
+        "Uses common USDA Guaranteed Loan fee benchmarks (1.0% upfront, 0.35% annual), both editable if USDA updates fee schedules.",
+        "Year-1 monthly guarantee fee is displayed; in practice, USDA recalculates the 0.35% annual fee each year based on the average unpaid principal balance, so it declines slightly over time.",
+        "Subject to USDA property geographic eligibility maps, county household income caps, and primary residence requirements."
+      ],
+      "example": "On a $285,000 rural home with 0% down, financing the 1.0% Upfront Guarantee Fee ($2,850) creates a $287,850 loan. At 6.125% for 30 years, monthly P&I is $1,749.01 plus roughly $83.96/mo in Year-1 guarantee fees, plus local taxes and insurance.",
+      "related": ["fha-loan-calculator", "va-loan-calculator", "mortgage-calculator", "home-affordability-calculator"],
+      "faq": [
+        ["What properties qualify for a USDA mortgage?", "The property must be located in a USDA-designated rural or eligible suburban area (verified on the official USDA eligibility map) and be used as your primary residence."],
+        ["Are there income limits for USDA loans?", "Yes. Adjusted household income generally cannot exceed 115% of the local area median income (AMI), adjusted for household size and county."],
+        ["Does the USDA annual guarantee fee ever go away?", "The annual guarantee fee continues for the life of the USDA loan, though the dollar amount decreases gradually each year as your principal balance declines."]
+      ]
+    },
+    {
+      "id": "fixed-vs-adjustable-mortgage-calculator",
+      "cat": "mortgage",
+      "badge": "ARM",
+      "name": "Fixed vs. Adjustable Mortgage Calculator",
+      "seoTitle": "Fixed vs. Adjustable (ARM) Mortgage Calculator | Quicktoolls",
+      "seoDesc": "Compare a fixed-rate US mortgage against a 5/1 or 7/1 ARM using intro period, expected adjustments, annual caps, and worst-case lifetime caps.",
+      "cardDesc": "Compare fixed-rate stability against adjustable-rate (ARM) intro savings, projected adjustments, and worst-case capped payments.",
+      "kw": "fixed vs adjustable mortgage calculator, arm vs fixed calculator, 5/1 arm calculator, adjustable rate mortgage",
+      "intro": "Adjustable-Rate Mortgages (ARMs)—such as 5/1 or 7/1 ARMs—often advertise lower introductory interest rates than 30-year fixed loans, but payments can rise after the fixed period ends. Modeling both expected rate paths and worst-case cap scenarios helps quantify the trade-off.",
+      "how": "The calculator computes a constant monthly P&I payment for the fixed loan and simulates the ARM year-by-year: holding your initial rate through the intro period, then re-amortizing the remaining balance each year subject to your periodic adjustment cap and lifetime rate ceiling—producing both a Projected ARM scenario and a Worst-Case Capped ARM scenario.",
+      "assumptions": [
+        "Assumes annual rate adjustments after the introductory fixed period (e.g., 5/1 or 7/1 ARM structure).",
+        "Applies both your periodic annual cap and lifetime cap above the initial rate.",
+        "Compares Principal & Interest payments only; taxes, insurance, and refinancing costs are excluded."
+      ],
+      "example": "On a $400,000 30-year loan, a 6.625% fixed rate costs $2,561.24/mo. A 5/1 ARM starting at 5.75% costs $2,334.29/mo during Years 1–5—saving $226.95/mo initially—but if rates rise to the lifetime cap (10.75%), the ARM payment could climb above $3,500/mo.",
+      "related": ["mortgage-calculator", "mortgage-refinance-calculator", "mortgage-points-calculator", "mortgage-amortization-calculator"],
+      "faq": [
+        ["What do the numbers in a 5/1 or 7/1 ARM mean?", "The first number is the introductory fixed-rate period in years (5 or 7 years). The second number indicates how often the rate can adjust afterward (1 means once per year; a 5/6 ARM adjusts every 6 months)."],
+        ["What are ARM rate caps?", "ARM caps limit how much your interest rate can increase at the first adjustment, each subsequent adjustment (periodic cap), and over the entire life of the loan (lifetime cap)."],
+        ["When might an ARM make sense for a US buyer?", "An ARM can save money if you are confident you will sell or pay off the home before or shortly after the introductory fixed period ends—provided you can still afford the payment if market conditions prevent refinancing."]
+      ]
+    },
+    {
+      "id": "mortgage-points-calculator",
+      "cat": "mortgage",
+      "badge": "PTS",
+      "name": "Mortgage Points Calculator",
+      "seoTitle": "Mortgage Points Calculator (Buy-Down Break-Even) | Quicktoolls",
+      "seoDesc": "Calculate whether paying discount points to lower your US mortgage interest rate pays off before you sell or refinance.",
+      "cardDesc": "Evaluate the upfront cost of mortgage discount points, monthly savings, break-even months, and net return over your stay.",
+      "kw": "mortgage points calculator, discount points break even, buy down mortgage rate calculator",
+      "intro": "Mortgage discount points are optional upfront fees paid to your lender at closing to permanently buy down your interest rate. One point equals 1% of the loan amount, and whether buying points makes sense depends on how long you expect to keep the mortgage.",
+      "how": "The calculator multiplies your loan amount by the discount points percentage to find upfront cost, reduces your base interest rate by (points × rate reduction per point), compares base vs. reduced monthly P&I payments, and divides upfront cost by monthly savings to compute the break-even period and net gain over your planned holding period.",
+      "assumptions": [
+        "Assumes 1 discount point = 1% of the mortgage loan amount.",
+        "Rate reduction per point varies by lender and market pricing (commonly 0.125% to 0.25% per point; editable).",
+        "Does not include opportunity cost of investing the upfront cash or individual mortgage-interest tax deductibility."
+      ],
+      "example": "On a $375,000 30-year loan at 6.75%, paying 1.5 points ($5,625) to reduce the rate by 0.375% (to 6.375%) lowers the monthly payment by $91.90. Break-even occurs at 62 months (5 yrs 2 mos), yielding net savings of $2,095 over a 7-year stay.",
+      "related": ["mortgage-refinance-calculator", "mortgage-calculator", "closing-costs-calculator", "fixed-vs-adjustable-mortgage-calculator"],
+      "faq": [
+        ["How much does one mortgage point cost?", "One discount point always costs 1% of your loan amount—for example, $3,000 on a $300,000 mortgage or $4,000 on a $400,000 mortgage."],
+        ["What happens if I refinance before my points break-even date?", "If you sell the home or refinance into a new loan before reaching the break-even month, you lose the unrecovered portion of the upfront points fee."],
+        ["Can the seller pay for my mortgage discount points?", "Yes. Subject to loan-program seller-concession limits, buyers sometimes negotiate seller credits at closing to fund a permanent or temporary rate buydown."]
+      ]
+    },
+    {
+      "id": "extra-mortgage-payment-calculator",
+      "cat": "mortgage",
+      "badge": "EXTRA",
+      "name": "Extra Mortgage Payment Calculator",
+      "seoTitle": "Extra Mortgage Payment Calculator (Payoff Savings) | Quicktoolls",
+      "seoDesc": "See how extra monthly, annual, or one-time principal payments shorten your US mortgage payoff timeline and save thousands in interest.",
+      "cardDesc": "Calculate exact interest saved and years cut off your mortgage from extra monthly, annual, or lump-sum payments.",
+      "kw": "extra mortgage payment calculator, mortgage payoff calculator, early mortgage payoff savings",
+      "intro": "Adding even a modest extra principal payment each month—or applying an annual tax refund or bonus toward your mortgage—directly lowers the unpaid balance that accrues interest, creating compounding savings over the life of the loan.",
+      "how": "The calculator runs two complete month-by-month amortization simulations side by side: one with standard scheduled P&I payments, and a second applying your extra monthly payment, annual lump sum (every 12th month), and one-time payment (Month 1) straight to principal. It then compares total interest paid and payoff duration.",
+      "assumptions": [
+        "Assumes your lender applies extra payments immediately to loan principal (not advancing future due dates).",
+        "Assumes no prepayment penalty on your mortgage (most standard US conforming mortgages have no prepayment penalty).",
+        "Leaves your required monthly payment unchanged while shortening total loan duration."
+      ],
+      "example": "On a $350,000 30-year mortgage at 6.5% ($2,212.24/mo), paying an extra $250/month plus $1,000 every year pays off the loan roughly 7 years and 8 months early and saves over $135,000 in estimated interest.",
+      "related": ["mortgage-amortization-calculator", "mortgage-calculator", "mortgage-refinance-calculator", "home-equity-calculator"],
+      "faq": [
+        ["How do I make sure extra payments go toward principal?", "When making an extra payment through your US mortgage servicer's portal, explicitly specify 'principal-only curtailment' so the servicer does not hold the funds toward next month's regular payment."],
+        ["Is paying off a mortgage early always the best financial move?", "Paying extra principal guarantees a return equal to your mortgage interest rate, but you should also weigh high-interest debt, emergency cash reserves, and potential retirement investment returns."],
+        ["Does making one extra monthly payment per year really cut years off a 30-year loan?", "Yes. Adding one extra P&I payment each year (similar to a bi-weekly payment schedule) typically trims 4 to 6 years off a 30-year fixed mortgage depending on the interest rate."]
+      ]
+    },
+    {
+      "id": "property-tax-calculator",
+      "cat": "costs",
+      "badge": "TAX",
+      "name": "Property Tax Calculator",
+      "seoTitle": "US Property Tax Calculator (Rate & Millage) | Quicktoolls",
+      "seoDesc": "Estimate annual and monthly US property taxes using your home value, county assessment ratio, homestead exemptions, and local property tax rate.",
+      "cardDesc": "Estimate annual and monthly property tax bills from home value, local tax rate, assessment ratio, and exemptions.",
+      "kw": "property tax calculator, us real estate tax calculator, millage rate calculator, homestead exemption",
+      "intro": "Property taxes are one of the largest ongoing expenses of US homeownership and vary dramatically by state, county, city, and school district. Because there is no single national property tax rate, entering your local county tax rate and exemptions yields the clearest estimate.",
+      "how": "The calculator multiplies your entered property market value by your local assessment ratio to find Assessed Value, subtracts any Homestead or other assessed-value exemptions to find Taxable Value, and multiplies Taxable Value by your entered annual property tax rate (%). It also converts the rate into mills ($1 per $1,000 of taxable value) and divides annual tax by 12 for monthly escrow planning.",
+      "assumptions": [
+        "Requires you to enter your applicable county/municipal property tax rate because local rates range from under 0.3% to over 2.5% across US jurisdictions.",
+        "Supports fractional assessment ratios (for states that tax a percentage of market value) and dollar homestead exemptions.",
+        "Does not model state-specific annual assessment caps (such as California Prop 13 or Texas homestead caps) or special parcel assessments."
+      ],
+      "example": "A $400,000 home assessed at 100% with a $25,000 homestead exemption has a taxable value of $375,000. At a 1.15% local tax rate (11.5 mills), estimated annual property tax is $4,312.50, or $359.38/month (an effective tax rate of 1.08% on market value).",
+      "related": ["annual-property-tax-to-monthly-cost-calculator", "escrow-calculator", "mortgage-calculator", "total-cost-of-homeownership-calculator"],
+      "faq": [
+        ["What is a millage rate in US property taxes?", "One mill equals $1 of tax for every $1,000 of taxable assessed value—which is equivalent to 0.1%. A 1.25% tax rate equals 12.5 mills."],
+        ["What is a homestead exemption?", "Many US states and counties offer a homestead exemption that reduces the taxable assessed value of your primary residence, lowering your annual property tax bill."],
+        ["Does my property tax change after I buy a house?", "In many US counties, a home sale triggers reassessment closer to the new purchase price, meaning the seller's historical tax bill may be lower than what you will pay as the new owner."]
+      ]
+    },
+    {
+      "id": "homeowners-insurance-calculator",
+      "cat": "costs",
+      "badge": "INS",
+      "name": "Homeowners Insurance Calculator",
+      "seoTitle": "Homeowners Insurance Calculator | Quicktoolls",
+      "seoDesc": "Estimate annual and monthly US homeowners insurance costs using dwelling coverage, local rates, discounts and optional flood or wind riders.",
+      "cardDesc": "Estimate annual and monthly homeowners insurance costs using dwelling replacement value, local rates, riders, and discounts.",
+      "kw": "homeowners insurance calculator, home insurance cost estimate, dwelling coverage calculator",
+      "intro": "Homeowners insurance protects your home's structure and personal belongings against covered perils—and mortgage lenders require proof of coverage before closing. Premiums are based primarily on dwelling rebuild cost (not land value) and local hazard exposure.",
+      "how": "The calculator divides your entered dwelling replacement coverage by 1,000 and multiplies by your local annual rate per $1,000 of coverage, applies any multi-policy or security discount percentage, and adds optional annual riders (such as separate flood, windstorm, or earthquake policies) to produce estimated annual and monthly escrow costs.",
+      "assumptions": [
+        "Uses dwelling replacement cost rather than market value (which includes land).",
+        "Allows you to enter a local rate per $1,000 because US premiums vary dramatically between low-risk inland areas and hurricane, hail, or wildfire regions.",
+        "Standard HO-3 policies typically exclude flood and earthquake damage, which require separate endorsements or policies."
+      ],
+      "example": "A home with $375,000 in dwelling replacement coverage at an entered rate of $4.50 per $1,000 has a base premium of $1,687.50/year. Applying a 10% bundle discount ($168.75) yields $1,518.75/year, or $126.56/month in escrow.",
+      "related": ["escrow-calculator", "mortgage-calculator", "total-cost-of-homeownership-calculator", "closing-costs-calculator"],
+      "faq": [
+        ["Should I insure my home for its purchase price or replacement cost?", "Insure the structure for its rebuilding (replacement) cost, not market value. Land does not burn down, while construction costs can exceed or fall below purchase prices depending on location."],
+        ["Does standard homeowners insurance cover flooding?", "No. Standard US homeowners insurance policies exclude flood damage. Flood coverage must be purchased separately through the National Flood Insurance Program (NFIP) or a private flood insurer."],
+        ["How can homeowners reduce their annual premium?", "Common strategies include comparing quotes across multiple insurers, bundling home and auto policies, raising the deductible, updating aging roofs, and adding monitored smoke or leak alarms."]
+      ]
+    },
+    {
+      "id": "pmi-calculator",
+      "cat": "costs",
+      "badge": "PMI",
+      "name": "PMI Calculator",
+      "seoTitle": "PMI Calculator (Cost & 80% LTV Removal Timeline) | Quicktoolls",
+      "seoDesc": "Estimate monthly Private Mortgage Insurance (PMI), total PMI paid, and how many months until your US conventional loan reaches 80% and 78% LTV.",
+      "cardDesc": "Estimate monthly PMI cost, total PMI paid, and exact months until 80% requested and 78% automatic removal.",
+      "kw": "pmi calculator, private mortgage insurance calculator, when does pmi drop off, 80 percent ltv",
+      "intro": "Private Mortgage Insurance (PMI) protects the lender—not the borrower—when a conventional US homebuyer puts down less than 20%. Knowing both the monthly PMI cost and how long it will take to reach 80% Loan-to-Value helps you decide whether to buy now or save more.",
+      "how": "If your Loan-to-Value exceeds 80%, monthly PMI equals (Loan Amount × Annual PMI Rate) ÷ 12. The calculator then simulates your mortgage amortization schedule month-by-month (assuming original home value) to identify the exact month your balance reaches 80% LTV (when you can typically request cancellation) and 78% LTV (automatic federal termination).",
+      "assumptions": [
+        "Applies to standard US conventional mortgages governed by the federal Homeowners Protection Act (HPA).",
+        "Assumes constant property value; home appreciation or extra principal payments can allow earlier removal via a lender-approved appraisal.",
+        "Annual PMI rate is user-editable because real quotes depend heavily on credit score, LTV tier, and borrower count."
+      ],
+      "example": "On a $400,000 home with 10% down ($360,000 loan, 90% LTV) at 6.5% over 30 years and a 0.75% annual PMI rate, monthly PMI is $225.00. Through regular scheduled payments alone, the loan reaches 80% LTV ($320,000) in about 7 years and 7 months, totaling roughly $20,475 in PMI.",
+      "related": ["down-payment-calculator", "mortgage-calculator", "fha-loan-calculator", "extra-mortgage-payment-calculator"],
+      "faq": [
+        ["When does PMI automatically end on a conventional US mortgage?", "Under the federal Homeowners Protection Act (HPA), servicers must automatically terminate borrower-paid PMI when your loan balance is scheduled to reach 78% of the original purchase price (or appraised value at origination), provided you are current on payments."],
+        ["Can I remove PMI sooner than 78% LTV?", "Yes. You can generally request PMI cancellation in writing once your balance reaches 80% of the original value—or earlier through extra principal payments or a new appraisal confirming market appreciation, subject to lender seasoning rules."],
+        ["Is PMI the same as FHA MIP?", "No. PMI applies to conventional loans and can be canceled at 20% equity, whereas FHA loans use Mortgage Insurance Premium (MIP), which typically lasts for the entire loan term if you put less than 10% down."]
+      ]
+    },
+    {
+      "id": "closing-costs-calculator",
+      "cat": "costs",
+      "badge": "CLOSE",
+      "name": "Closing Costs Calculator",
+      "seoTitle": "US Closing Costs Calculator (Buyer & Seller) | Quicktoolls",
+      "seoDesc": "Itemize US real estate closing costs for home buyers and sellers, including lender fees, title insurance, prepaids, transfer taxes, and credits.",
+      "cardDesc": "Itemize buyer or seller closing costs including origination fees, title, prepaids, transfer taxes, and concessions.",
+      "kw": "closing costs calculator, home buyer closing costs, seller closing costs, cash to close estimate",
+      "intro": "Real estate closing costs cover the legal, lending, title, tax, and settlement charges needed to transfer property ownership in the United States. Buyers often budget 2%–5% of the purchase price, while sellers typically pay agent commissions plus 1%–3% in title and transfer fees.",
+      "how": "Switch between Home Buyer and Home Seller modes to itemize each cost category. For buyers, the calculator sums lender origination fees (% of loan), appraisal/inspection, title/settlement, prepaids/escrow, and recording/transfer taxes, subtracts any seller concessions, and adds your down payment for Total Cash to Close. For sellers, it totals commission, title, transfer taxes, and credits.",
+      "assumptions": [
+        "Every line item is customizable because transfer taxes, attorney requirements, and title-fee customs (who pays owner's title policy) vary by US state and county.",
+        "Buyer closing costs exclude moving expenses and post-closing repairs.",
+        "Seller mode estimates closing expenses prior to mortgage payoff; use the Home Sale Net Proceeds Calculator to include loan payoffs."
+      ],
+      "example": "Buying a $425,000 home with 15% down ($63,750), 1% lender origination ($3,613), $1,200 appraisal/inspection, $2,800 title/settlement, $3,400 prepaids, and $1,500 transfer/recording fees results in $12,513 in closing costs (2.94% of price) and $76,263 total cash to close.",
+      "related": ["down-payment-calculator", "home-sale-net-proceeds-calculator", "escrow-calculator", "real-estate-commission-calculator"],
+      "faq": [
+        ["How much are typical buyer closing costs in the US?", "Buyer closing costs commonly range from 2% to 5% of the home's purchase price, depending on loan type, state transfer taxes, title insurance rates, and prepaid tax/insurance escrow requirements."],
+        ["Can a home seller help pay buyer closing costs?", "Yes. Buyers can negotiate seller concessions (credits) in the purchase contract to offset closing costs, up to maximum percentage caps set by conventional, FHA, VA, or USDA loan guidelines."],
+        ["When will I know my exact closing costs?", "Under federal TRID rules, your lender must provide a Loan Estimate within 3 business days of application and a final Closing Disclosure at least 3 business days before closing."]
+      ]
+    },
+    {
+      "id": "home-maintenance-cost-calculator",
+      "cat": "costs",
+      "badge": "MAINT",
+      "name": "Home Maintenance Cost Calculator",
+      "seoTitle": "Home Maintenance Cost Calculator (1% & Sq Ft Rules) | Quicktoolls",
+      "seoDesc": "Estimate annual and monthly US home maintenance and CapEx reserves using both the 1%–4% home value rule and square-footage benchmarks.",
+      "cardDesc": "Plan annual and monthly home upkeep budgets comparing the % of home value rule, $/sq ft rule, and CapEx reserves.",
+      "kw": "home maintenance cost calculator, 1 percent rule home maintenance, annual home repair budget",
+      "intro": "Unlike renting, homeowners are responsible for every plumbing leak, HVAC service, exterior repaint, and roof replacement. Setting aside a dedicated monthly maintenance reserve prevents routine upkeep and major capital repairs from turning into high-interest debt.",
+      "how": "This tool compares two widely used US home-budgeting benchmarks: the Percentage-of-Value Rule (typically 1% for newer homes up to 2%–4% for older homes) and the Square-Foot Rule (annual dollars per square foot), then adds your optional monthly major CapEx reserve to project annual, monthly, 5-year, and 10-year totals.",
+      "assumptions": [
+        "Maintenance spending is uneven in real life—some years cost very little while a roof or HVAC replacement can cost $10,000–$25,000+ at once.",
+        "Both benchmark percentages and $/sq ft rates are user-editable to reflect home age, climate, and local labor costs.",
+        "Excludes elective cosmetic upgrades or remodeling projects."
+      ],
+      "example": "For a $400,000, 2,100 sq ft home using a 1.5% annual maintenance guideline ($6,000/yr) plus a $150/mo CapEx reserve ($1,800/yr), the combined target budget is $7,800/year ($650/month), or $39,000 over 5 years.",
+      "related": ["total-cost-of-homeownership-calculator", "hoa-fees-calculator", "rental-property-expense-calculator", "rent-vs-buy-calculator"],
+      "faq": [
+        ["What is the 1% rule for home maintenance?", "The 1% rule suggests budgeting at least 1% of your home's value each year for maintenance and repairs—for example, $4,000/year on a $400,000 home—increasing toward 2%–3%+ for older properties."],
+        ["What is the difference between routine maintenance and CapEx?", "Routine maintenance covers ongoing upkeep like HVAC tune-ups, gutter cleaning, and minor repairs. Capital Expenditures (CapEx) are big-ticket replacements such as a roof, furnace, siding, or water heater."],
+        ["Does the square-foot rule work better in high-cost markets?", "In very expensive land markets where home values reflect land rather than building size, comparing the square-foot benchmark alongside the % of value rule helps avoid over- or under-budgeting."]
+      ]
+    },
+    {
+      "id": "hoa-fees-calculator",
+      "cat": "costs",
+      "badge": "HOA",
+      "name": "HOA Fees Calculator",
+      "seoTitle": "HOA Fees Calculator (Multi-Year & Net Cost) | Quicktoolls",
+      "seoDesc": "Project long-term Homeowners Association (HOA) dues with annual rate increases, special assessments, and offsets for included utilities.",
+      "cardDesc": "Calculate multi-year HOA dues with annual compounding increases, special assessments, and net cost after included utilities.",
+      "kw": "hoa fees calculator, homeowners association cost, condo fee projection, special assessment",
+      "intro": "Condos, townhomes, and planned single-family communities across the US charge monthly HOA dues that never go away—even after your mortgage is paid off—and tend to increase over time as insurance, labor, and reserve funding costs rise.",
+      "how": "Starting from your current monthly HOA dues, the calculator compounds dues annually by your expected annual increase rate across your planned ownership horizon, adds estimated special assessments, and also computes a Net HOA Cost by subtracting the monthly value of utilities or services included in the fee.",
+      "assumptions": [
+        "Compounds monthly HOA dues once per year at your entered increase percentage.",
+        "Assumes special assessments are entered as a total dollar estimate over the ownership period.",
+        "Utilities offset (e.g., water, trash, cable, or master exterior insurance) is held constant in today's dollars."
+      ],
+      "example": "Monthly HOA dues of $325 rising 4% per year reach $462.58/month by Year 10 and total $46,824 over 10 years. Adding a $1,500 special assessment brings gross outlay to $48,324; if $75/month of water and trash is included, estimated net HOA cost is $39,324.",
+      "related": ["total-cost-of-homeownership-calculator", "mortgage-calculator", "home-maintenance-cost-calculator", "rent-vs-buy-calculator"],
+      "faq": [
+        ["How much do US HOA fees typically increase each year?", "Many HOAs raise dues 3% to 6% annually to keep pace with inflation, master-policy insurance premiums, and reserve-study requirements, though increases can be higher after major repairs."],
+        ["What is an HOA special assessment?", "A special assessment is an extra one-time or installment fee levied on owners when the association's reserve fund is insufficient to cover major repairs like roofing, paving, or structural work."],
+        ["Do HOA fees affect mortgage qualification?", "Yes. Mortgage lenders include your full monthly HOA dues in your Debt-to-Income (DTI) ratio, which directly reduces the maximum loan amount you can qualify for."]
+      ]
+    },
+    {
+      "id": "total-cost-of-homeownership-calculator",
+      "cat": "costs",
+      "badge": "TCO",
+      "name": "Total Cost of Homeownership Calculator",
+      "seoTitle": "Total Cost of Homeownership Calculator | Quicktoolls",
+      "seoDesc": "Calculate the true monthly, annual, and multi-year cost of owning a US home including mortgage P&I, tax, insurance, PMI, HOA, maintenance, and utilities.",
+      "cardDesc": "See your complete monthly and multi-year cost of owning a home beyond the mortgage payment.",
+      "kw": "total cost of homeownership calculator, true cost of owning a house, monthly homeownership budget",
+      "intro": "Focusing only on a monthly mortgage quote can underestimate the true cash required to own and operate a US home by 30% to 50%. Combining mortgage payments with taxes, insurance, PMI, HOA dues, maintenance, and utilities gives you an honest household budget.",
+      "how": "The calculator computes your monthly Principal & Interest from home price, down payment, interest rate, and loan term, then adds monthly equivalents of annual property tax, homeowners insurance, annual maintenance, plus monthly PMI, HOA dues, and utilities to report monthly, annual, daily, and multi-year totals.",
+      "assumptions": [
+        "Projects multi-year total outlay using constant current-year figures for clear budgeting (actual taxes, insurance, and utilities may rise with inflation).",
+        "Does not offset total cash outlay with home equity build-up or potential appreciation.",
+        "All non-mortgage cost inputs are user-controlled to match your local US area."
+      ],
+      "example": "Owning a $425,000 home (15% down, 6.5% 30-yr mortgage) with $2,283.35/mo P&I plus $391.67 tax, $154.17 insurance, $180 PMI, $75 HOA, $354.17 maintenance, and $280 utilities totals $3,718.35/month ($44,620/year)—with 38.6% coming from non-mortgage costs.",
+      "related": ["mortgage-calculator", "home-maintenance-cost-calculator", "rent-vs-buy-calculator", "home-affordability-calculator"],
+      "faq": [
+        ["Why is total cost of homeownership higher than my mortgage payment?", "Your mortgage lender payment usually covers Principal, Interest, Taxes, and Insurance (PITI), but homeowners also pay directly for maintenance, utilities, HOA fees, lawn care, and major replacements."],
+        ["How much should I budget for non-mortgage ownership costs?", "Across the US, non-mortgage ownership costs commonly add 25% to 50% on top of the Principal & Interest payment, depending heavily on local property taxes, climate/utilities, and home age."],
+        ["Does this calculator count my mortgage principal as an expense?", "It tracks total monthly cash outflow so you can plan your household budget. Keep in mind that the principal portion builds home equity rather than being a pure sunk cost."]
+      ]
+    },
+    {
+      "id": "escrow-calculator",
+      "cat": "costs",
+      "badge": "ESCR",
+      "name": "Escrow Calculator",
+      "seoTitle": "Mortgage Escrow Calculator (Monthly & Closing) | Quicktoolls",
+      "seoDesc": "Estimate your monthly mortgage escrow deposit, RESPA 2-month cushion, and initial upfront escrow reserves collected at closing.",
+      "cardDesc": "Calculate monthly tax and insurance escrow payments, RESPA reserve cushions, and upfront closing escrow deposits.",
+      "kw": "escrow calculator, mortgage escrow payment, respa escrow cushion, closing escrow reserves",
+      "intro": "Most US mortgage lenders maintain an escrow (impound) account, collecting 1/12 of your estimated annual property taxes and homeowners insurance each month so the servicer can pay bills on your behalf when due.",
+      "how": "The calculator totals your annual property tax, homeowners insurance, optional flood/hazard insurance, and optional escrowed PMI/MIP, divides by 12 for your monthly escrow deposit, and estimates your initial closing escrow reserve by combining prepaid months collected at closing plus your lender's RESPA cushion (capped at 2 months).",
+      "assumptions": [
+        "Follows the federal Real Estate Settlement Procedures Act (RESPA) cap of at most 2 months (1/6 of annual disbursements) for the lender's escrow cushion.",
+        "Actual closing-day escrow funding depends on your closing date relative to local county tax due dates.",
+        "Servicers perform an annual escrow analysis and may adjust monthly payments if taxes or insurance premiums change."
+      ],
+      "example": "With $4,800/yr property tax and $1,800/yr homeowners insurance ($6,600 total), monthly escrow is $550.00 ($400 tax + $150 insurance). With a 2-month RESPA cushion ($1,100) plus 3 months prepaid tax ($1,200) and 2 months prepaid insurance ($300), estimated initial escrow deposit is $2,600.",
+      "related": ["property-tax-calculator", "homeowners-insurance-calculator", "closing-costs-calculator", "mortgage-calculator"],
+      "faq": [
+        ["What is the maximum escrow cushion allowed under federal law?", "Under RESPA (12 CFR § 1024.17), mortgage servicers may maintain a maximum cushion equal to one-sixth (2 months) of estimated total annual escrow disbursements, unless state law or the mortgage document specifies a lower cap."],
+        ["Why did my monthly mortgage payment go up if I have a fixed-rate loan?", "Even on a fixed-rate mortgage where Principal & Interest never change, increases in county property taxes or homeowners insurance premiums cause your monthly escrow portion to rise."],
+        ["Can I waive an escrow account on a US mortgage?", "Some conventional lenders allow an escrow waiver if you put 20% or more down (sometimes for a small fee), while FHA, VA, and USDA loans typically require an escrow account."]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Local build tooling (never part of the site)
+.qt-node/
+node_modules/
+
+# Delivery archives
+*.zip
+
+# Test output
+tests/artifacts/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.log

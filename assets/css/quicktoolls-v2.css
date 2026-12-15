@@ -1,0 +1,204 @@
+/* Quicktoolls V2 visual layer
+   Adapted from the approved new-template design system.
+   Intentionally targets the existing static-site components; no markup,
+   tool logic, URLs, metadata, or navigation behaviour is replaced. */
+
+:root {
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, .10);
+  --accent: #06b6d4;
+  --success: #059669;
+  --success-soft: rgba(16, 185, 129, .12);
+  --danger: #e11d48;
+  --danger-soft: rgba(244, 63, 94, .11);
+  --warning: #d97706;
+  --warning-soft: rgba(245, 158, 11, .13);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, .05);
+  --shadow-md: 0 12px 30px -6px rgba(15, 23, 42, .09);
+  --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, .16);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --header: 70px;
+  --max: 1200px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #090d16;
+  --bg-soft: #1e293b;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --text: #f8fafc;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --primary: #60a5fa;
+  --primary-600: #93c5fd;
+  --primary-soft: rgba(59, 130, 246, .16);
+  --accent: #22d3ee;
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, .16);
+  --danger: #fb7185;
+  --danger-soft: rgba(244, 63, 94, .16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, .18);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .35);
+  --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, .65);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  text-rendering: optimizeLegibility;
+}
+header.site {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border-bottom-color: var(--border);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, .025);
+}
+.nav { gap: 16px; }
+.logo { font-size: 1.2rem; }
+.logo-mark {
+  background: linear-gradient(135deg, #6366f1, #2563eb 58%, #06b6d4);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, .22);
+}
+.nav-links a {
+  border-radius: 10px;
+  transition: color .15s ease, background .15s ease;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.icon-btn {
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.hero {
+  border-bottom: 1px solid var(--border);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 36%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 36%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.hero::before {
+  top: -300px;
+  background:
+    radial-gradient(closest-side, rgba(99, 102, 241, .16), transparent 72%),
+    radial-gradient(closest-side at 68% 40%, rgba(6, 182, 212, .12), transparent 70%);
+}
+[data-theme="dark"] .hero::before {
+  background:
+    radial-gradient(closest-side, rgba(99, 102, 241, .20), transparent 72%),
+    radial-gradient(closest-side at 68% 40%, rgba(34, 211, 238, .10), transparent 70%);
+}
+.hero h1 { letter-spacing: -.04em; }
+.grad {
+  background: linear-gradient(135deg, #6366f1, var(--primary), #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.badge {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.badge .dot {
+  background: var(--success);
+  box-shadow: 0 0 0 4px var(--success-soft);
+}
+.search input {
+  border-radius: 15px;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.search input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft), var(--shadow-md);
+}
+.search-submit, .btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.search-submit:hover, .btn.primary:hover { background: var(--primary-600); }
+.chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
+}
+.chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, .20);
+}
+.grid { gap: 18px; }
+.card {
+  padding: 21px;
+  gap: 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+.card .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  border-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.card .title { font-size: 1.02rem; }
+.cat-card, .articles-promo-card, .re-home-promo-card, .tool-panel, .studio-panel {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cat-card {
+  padding: 22px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.section-head h2, .page-head h1 { letter-spacing: -.03em; }
+.page-head { padding-top: clamp(30px, 4vw, 48px); }
+.tool-panel { background: var(--surface); }
+input, select, textarea, .field input, .field select, .field textarea {
+  border-color: var(--border-strong);
+}
+:focus-visible {
+  outline-color: var(--primary);
+  outline-offset: 3px;
+}
+::selection { background: var(--primary); color: #fff; }
+
+@media (max-width: 760px) {
+  :root { --header: 62px; }
+  .nav { min-height: var(--header); gap: 10px; }
+  .logo { font-size: 1.08rem; }
+  .logo-mark { width: 32px; height: 32px; }
+  .hero { background-size: 36px 36px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 13px; }
+  .card { padding: 18px; }
+}

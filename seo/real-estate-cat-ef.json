@@ -1,0 +1,332 @@
+{
+  "categories": [
+    {
+      "id": "selling",
+      "code": "E",
+      "name": "Selling & Property Valuation",
+      "short": "Selling & Valuation",
+      "description": "Estimate home sale net proceeds, negotiable real estate commissions, tappable home equity, capital gains taxes, price per sq ft, and appreciation."
+    },
+    {
+      "id": "converters",
+      "code": "F",
+      "name": "Property Converters",
+      "short": "Area & Converters",
+      "description": "Convert US square feet, acres, and square meters, calculate rectangular or irregular lot sizes, measure room-by-room GLA, and split annual property tax."
+    }
+  ],
+  "tools": [
+    {
+      "id": "home-sale-net-proceeds-calculator",
+      "cat": "selling",
+      "badge": "NET$",
+      "name": "Home Sale Net Proceeds Calculator",
+      "seoTitle": "Home Sale Net Proceeds Calculator (Seller Sheet) | Quicktoolls",
+      "seoDesc": "Estimate how much cash you will walk away with after selling your US home—deducting mortgage payoffs, agent commissions, closing fees, repairs, and credits.",
+      "cardDesc": "Build a US seller net sheet estimating cash at closing after payoffs, commissions, closing fees, repairs, and credits.",
+      "kw": "home sale net proceeds calculator, seller net sheet, how much will i make selling my house",
+      "intro": "Before listing your home or accepting an offer, building an estimated Seller Net Sheet shows how much cash will actually reach your bank account on closing day after mortgage payoffs, commissions, transfer taxes, and buyer credits.",
+      "how": "Starting from your expected sale price, the calculator subtracts primary and secondary mortgage/HELOC payoffs, total agent commission (% of sale price), seller closing and transfer costs (% of sale price), pre-sale repairs/staging, buyer concessions, and prorated tax/HOA settlements to compute estimated net cash proceeds.",
+      "assumptions": [
+        "Net proceeds are calculated prior to any applicable federal or state capital gains taxes (use our Capital Gains Tax Estimator for tax planning).",
+        "Mortgage payoff balance should ideally reflect a lender payoff statement including accrued daily interest through closing day.",
+        "Transfer tax rates, title customs, and commission structures vary by US state and are fully editable."
+      ],
+      "example": "Selling a home for $475,000 with a $265,000 mortgage payoff, 5.5% commission ($26,125), 1.5% seller closing costs ($7,125), $3,500 prep/staging, $2,500 buyer credit, and $800 prorated adjustments leaves an estimated $169,950 in net proceeds (35.8% of sale price).",
+      "related": ["real-estate-commission-calculator", "capital-gains-tax-estimator", "home-equity-calculator", "closing-costs-calculator"],
+      "faq": [
+        ["What is a Seller Net Sheet?", "A Seller Net Sheet is an itemized estimate of the cash a home seller will receive at closing after subtracting existing loan payoffs, brokerage commissions, title/settlement fees, transfer taxes, and negotiated credits."],
+        ["Why is my mortgage payoff slightly higher than my monthly statement balance?", "Because mortgage interest is paid in arrears, a formal payoff quote includes accrued daily (per diem) interest from your last payment date up to closing day, plus any small recording/release fees."],
+        ["Are real estate commissions always deducted from seller proceeds?", "Commissions are negotiable and depend on your listing agreement and purchase contract—sellers may negotiate listing fees and decide whether to offer compensation or concessions toward a buyer's broker."]
+      ]
+    },
+    {
+      "id": "real-estate-commission-calculator",
+      "cat": "selling",
+      "badge": "COMM",
+      "name": "Real Estate Commission Calculator",
+      "seoTitle": "Real Estate Commission Calculator (Side Split) | Quicktoolls",
+      "seoDesc": "Calculate US real estate agent commissions, listing vs. buyer brokerage splits, and compare total costs across 3.5% to 6.0% negotiable rates.",
+      "cardDesc": "Estimate total real estate commission, listing/buyer side split, and compare negotiable rates from 3.5% to 6.0%.",
+      "kw": "real estate commission calculator, realtor fee calculator, listing agent commission split",
+      "intro": "In the United States, real estate brokerage commissions are fully negotiable by law—there is no standard or mandatory percentage. Modeling different commission rates and side splits helps sellers and buyers understand exact dollar costs before signing representation agreements.",
+      "how": "The calculator multiplies your property sale price by your entered total commission rate (%), splits the gross commission between the listing brokerage and buyer's brokerage according to your entered split %, adds any optional flat broker transaction fee, and displays a quick comparison table from 3.5% to 6.0%.",
+      "assumptions": [
+        "US real estate commissions are not set by law and are always negotiable between clients and brokerages.",
+        "Displays net sale price after commission only—excludes mortgage payoffs, title fees, and transfer taxes.",
+        "Individual agents typically split their brokerage's share with their sponsoring broker under private agreements."
+      ],
+      "example": "On a $450,000 home sale at a 5.5% total commission ($24,750) split 50/50, each brokerage side receives $12,375 and the sale price net of commission is $425,250. Negotiating the rate to 4.5% saves $4,500.",
+      "related": ["home-sale-net-proceeds-calculator", "closing-costs-calculator", "house-flipping-profit-calculator", "capital-gains-tax-estimator"],
+      "faq": [
+        ["Is there a standard real estate commission rate in the US?", "No. Under federal antitrust law, real estate commissions are completely negotiable and never fixed by law or industry associations. Sellers and buyers can negotiate percentage rates, tiered fees, or flat-fee services."],
+        ["Who pays the buyer's agent commission?", "It depends on the negotiated purchase agreement and buyer representation contract. Buyers may pay their broker directly, or request that the seller pay buyer-broker compensation or provide a closing credit as part of the offer."],
+        ["When is real estate commission paid?", "Brokerage commissions are normally paid out of settlement funds at closing—not upfront—once the property transfer successfully records."]
+      ]
+    },
+    {
+      "id": "home-equity-calculator",
+      "cat": "selling",
+      "badge": "EQTY",
+      "name": "Home Equity Calculator",
+      "seoTitle": "Home Equity Calculator (Total & Tappable CLTV) | Quicktoolls",
+      "seoDesc": "Calculate your total US home equity, equity percentage, Combined LTV (CLTV), and estimated borrowable equity for a HELOC or cash-out refinance.",
+      "cardDesc": "Calculate total home equity, Combined LTV ratio, and estimated tappable equity at an 80%–85% lender CLTV limit.",
+      "kw": "home equity calculator, heloc tappable equity, combined ltv calculator, house equity percentage",
+      "intro": "Home equity is the portion of your property you truly own free and clear—growing each time you pay down mortgage principal or your local market appreciates. Knowing both total equity and tappable equity helps with refinancing, HELOC planning, and net-worth tracking.",
+      "how": "Total Home Equity equals Current Estimated Home Value minus Primary Mortgage Balance minus any Second Mortgage/HELOC liens. Tappable Equity equals (Home Value × Lender Max Combined LTV %) minus Total Existing Mortgage Debt, floored at $0.",
+      "assumptions": [
+        "Most US HELOC and cash-out refinance lenders require you to retain 15%–20% equity (80%–85% maximum CLTV); this cap is user-editable.",
+        "Home value is an estimate—lenders require a formal appraisal or automated valuation before approving home equity credit.",
+        "Does not account for closing costs associated with opening a HELOC, home equity loan, or cash-out refinance."
+      ],
+      "example": "On a $500,000 home with a $285,000 primary mortgage and a $15,000 HELOC ($300,000 total debt, 60% CLTV), Total Home Equity is $200,000 (40%). At an 80% maximum CLTV ($400,000 max total debt), estimated tappable equity is $100,000.",
+      "related": ["home-sale-net-proceeds-calculator", "mortgage-refinance-calculator", "home-appreciation-calculator", "pmi-calculator"],
+      "faq": [
+        ["What is the difference between total equity and tappable equity?", "Total equity is your home's value minus all mortgages. Tappable equity is the smaller portion lenders typically let you borrow against—usually up to 80% or 85% Combined Loan-to-Value (CLTV)."],
+        ["What does CLTV stand for?", "CLTV stands for Combined Loan-to-Value—the sum of all loans secured by the property (first mortgage plus any second mortgage or HELOC) divided by the property's appraised value."],
+        ["How can I build home equity faster?", "You build equity by making extra principal payments on your mortgage, shortening your loan term, maintaining your home well, and completing high-ROI property improvements."]
+      ]
+    },
+    {
+      "id": "capital-gains-tax-estimator",
+      "cat": "selling",
+      "badge": "CGT",
+      "name": "Capital Gains Tax Estimator",
+      "seoTitle": "Real Estate Capital Gains Tax Estimator (US) | Quicktoolls",
+      "seoDesc": "Estimate US federal and state capital gains tax on a home or rental sale, including IRS Section 121 ($250k/$500k) exclusion, improvements, and recapture.",
+      "cardDesc": "Estimate adjusted basis, IRS Section 121 primary residence exclusion, depreciation recapture, and federal/state taxes.",
+      "kw": "capital gains tax estimator real estate, home sale tax calculator, section 121 exclusion, 250k 500k home sale",
+      "intro": "Selling a primary residence or investment property in the United States can trigger federal and state capital gains taxes—though many homeowners owe $0 in federal tax thanks to the IRS Section 121 primary residence exclusion.",
+      "how": "The estimator computes Adjusted Cost Basis (Original Purchase Price + Documented Capital Improvements − Prior Depreciation Claimed) and Net Sale Amount (Sale Price − Buying/Selling Costs) to find Total Realized Gain. It separates unrecaptured depreciation (taxed up to 25% federally), applies the optional $250,000 Single / $500,000 Married Section 121 exclusion, and applies your selected federal LTCG bracket, optional 3.8% NIIT, and your entered state tax rate.",
+      "assumptions": [
+        "Federal and state capital gains tax rules differ significantly across the United States—some states have no income tax, while others tax capital gains as ordinary income or have different exclusion rules.",
+        "Assumes long-term ownership (held more than 1 year); short-term gains (≤1 year) are generally taxed at ordinary federal income tax brackets.",
+        "Section 121 eligibility generally requires owning and living in the home as your primary residence for at least 2 of the last 5 years prior to sale (special rules apply for partial exclusions and non-qualified rental use)."
+      ],
+      "example": "Married filers selling a primary residence for $650,000 originally purchased for $320,000 with $35,000 in improvements and $38,000 in selling costs realize a $257,000 gain. Because that falls below the $500,000 Married Section 121 exclusion, estimated federal and state capital gains tax is $0.",
+      "related": ["home-sale-net-proceeds-calculator", "home-appreciation-calculator", "real-estate-commission-calculator", "rental-property-roi-calculator"],
+      "faq": [
+        ["How does the IRS Section 121 home sale exclusion work?", "Under IRC Section 121, if you owned and lived in a home as your primary residence for at least 2 of the 5 years before selling, single filers can generally exclude up to $250,000 of capital gain—and married couples filing jointly up to $500,000—from federal capital gains tax."],
+        ["Do state capital gains tax rules match federal rules?", "Not always. Some states have no state income tax (like Texas and Florida), while other states tax capital gains at ordinary state income rates or apply state-specific adjustments. Always verify your state's rules with a tax professional."],
+        ["What improvements increase my home's adjusted cost basis?", "Documented capital improvements that add value or prolong the home's life—such as a room addition, new roof, kitchen remodel, or central HVAC installation—increase your cost basis and reduce taxable gain, whereas routine repairs like painting generally do not."]
+      ]
+    },
+    {
+      "id": "home-appreciation-calculator",
+      "cat": "selling",
+      "badge": "APPR",
+      "name": "Home Appreciation Calculator",
+      "seoTitle": "Home Appreciation Calculator (Future Value) | Quicktoolls",
+      "seoDesc": "Project future US home value, total dollar gain, cumulative growth percentage, and a year-by-year compounding appreciation schedule.",
+      "cardDesc": "Forecast future home value with compound annual appreciation, growth chart, and year-by-year schedule.",
+      "kw": "home appreciation calculator, future home value calculator, real estate appreciation forecast",
+      "intro": "Over long holding periods, steady annual appreciation compounds significantly—turning moderate yearly percentage increases into substantial long-term equity. Modeling conservative, average, and optimistic appreciation rates helps frame realistic expectations.",
+      "how": "Future Home Value uses standard annual compounding: FV = Current Value × (1 + r)^t, where r is your entered annual appreciation rate and t is the number of years. The calculator outputs total dollar gain, cumulative percentage growth, average annual gain, a growth curve chart, and a year-by-year schedule.",
+      "assumptions": [
+        "Assumes a steady compound annual growth rate; real US housing markets move in cycles and vary sharply by metro and neighborhood.",
+        "Allows negative growth rates so you can stress-test a market downturn scenario.",
+        "Represents nominal future value before inflation, property upkeep, or selling expenses."
+      ],
+      "example": "A $400,000 home appreciating at 3.8% annually reaches an estimated $580,810 after 10 years—a cumulative gain of $180,810 (+45.2%), averaging $18,081 per year.",
+      "related": ["property-value-growth-calculator", "home-equity-calculator", "rent-vs-buy-calculator", "capital-gains-tax-estimator"],
+      "faq": [
+        ["What has historical US home appreciation averaged?", "Long-term national US home price indexes have historically averaged roughly 3% to 5% per year over multi-decade periods, though individual decades and local cities vary dramatically."],
+        ["Is home appreciation guaranteed?", "No. Local job markets, interest rates, housing supply, and economic recessions can cause home values to flatten or decline over shorter horizons."],
+        ["Does appreciation factor in inflation?", "This calculator shows nominal future dollars. To see your projected home value adjusted for inflation in today's purchasing power, use our Property Value Growth Calculator."]
+      ]
+    },
+    {
+      "id": "price-per-square-foot-calculator",
+      "cat": "selling",
+      "badge": "$/SF",
+      "name": "Price Per Square Foot Calculator",
+      "seoTitle": "Price Per Square Foot Calculator (Comps & $/m²) | Quicktoolls",
+      "seoDesc": "Calculate US price per square foot ($/sq ft), compare against neighborhood comps, convert to $/sq meter, or estimate home price from target $/sq ft.",
+      "cardDesc": "Compute price per square foot, compare to neighborhood comps, or estimate property price from target $/sq ft.",
+      "kw": "price per square foot calculator, cost per sq ft house, real estate comps calculator",
+      "intro": "Price per square foot ($/sq ft) is one of the fastest ways US homebuyers, sellers, and agents compare similar properties within the same neighborhood—normalizing listing prices across different home sizes.",
+      "how": "In Find Price Per Sq Ft mode, the calculator divides Property Price by Living Area (sq ft), converts to $/sq meter and cost per 100 sq ft, and compares your result against an optional neighborhood average $/sq ft. In Estimate Home Price mode, it multiplies Living Area by a comparable $/sq ft.",
+      "assumptions": [
+        "Uses heated, above-grade Gross Living Area (GLA), which excludes garages, unfinished basements, and open decks.",
+        "Price per square foot is a comparative screening metric—not an official home appraisal.",
+        "Smaller homes often sell at a higher $/sq ft than larger homes in the same neighborhood because fixed costs (land, kitchen, roof) are spread over fewer square feet."
+      ],
+      "example": "A 2,150 sq ft home listed at $465,000 equals $216.28/sq ft ($2,328.02/m²)—which is 1.7% below an entered neighborhood average of $220/sq ft (an implied value of $473,000).",
+      "related": ["property-area-calculator", "square-feet-to-square-meters-converter", "home-appreciation-calculator", "home-sale-net-proceeds-calculator"],
+      "faq": [
+        ["Why do smaller houses often have a higher price per square foot?", "Land value, kitchens, bathrooms, and utility hookups represent a large fixed cost. Dividing those fixed costs by fewer square feet naturally produces a higher $/sq ft than a much larger house on a similar lot."],
+        ["Are finished basements or garages included in price per square foot?", "Standard US appraisal and MLS conventions calculate $/sq ft using above-grade Gross Living Area (GLA) only. Garages and below-grade basements are valued separately."],
+        ["Can price per square foot alone determine a home's market value?", "No. Two homes with identical square footage on the same street can sell for very different $/sq ft based on lot size, condition, remodel quality, layout, views, and school boundaries."]
+      ]
+    },
+    {
+      "id": "property-value-growth-calculator",
+      "cat": "selling",
+      "badge": "GROW",
+      "name": "Property Value Growth Calculator",
+      "seoTitle": "Property Value Growth Calculator (Nominal vs. Real) | Quicktoolls",
+      "seoDesc": "Model US property value growth including value-add renovations, compound annual growth rate (CAGR), and inflation-adjusted real purchasing power.",
+      "cardDesc": "Project nominal and inflation-adjusted real property value with value-add renovation lift and effective CAGR.",
+      "kw": "property value growth calculator, real vs nominal home value, cagr real estate, renovation value lift",
+      "intro": "Long-term property wealth depends on both market growth and value-add improvements—and adjusting future prices for inflation reveals how much true purchasing power your property is gaining over time.",
+      "how": "The calculator adds your optional Year-1 value-add renovation lift to the starting property value, compounds annually at your entered market growth rate over your holding period for Projected Nominal Value, and discounts that figure by your entered annual inflation rate to compute Inflation-Adjusted Real Value and effective CAGR over total capital basis.",
+      "assumptions": [
+        "Assumes value-add renovation equity lift occurs in Year 1 and compounds with the property afterward.",
+        "Real value expresses future worth in today's purchasing power using Real Value = Nominal Value ÷ (1 + inflation)^years.",
+        "Effective CAGR compares projected nominal ending value against your total capital basis (initial value + out-of-pocket renovation cost)."
+      ],
+      "example": "A $380,000 home improved with a $20,000 remodel adding $25,000 in immediate value ($405,000 base) growing 4.0%/yr reaches $599,500 nominal in 10 years—or $468,328 in today's inflation-adjusted dollars at 2.5% annual inflation (4.13% effective CAGR).",
+      "related": ["home-appreciation-calculator", "real-estate-investment-analyzer", "home-equity-calculator", "brrrr-calculator"],
+      "faq": [
+        ["Why compare nominal vs. inflation-adjusted real property value?", "If a home grows 3% per year during 3% annual inflation, its dollar price rises—but its real purchasing power stays flat. Comparing nominal and real value reveals true wealth creation above inflation."],
+        ["Do renovations always return 100% of their cost in market value?", "Not always. Cosmetic kitchens, baths, curb appeal, and functional square footage tend to recapture a higher share of cost than over-customized luxury upgrades; enter conservative estimates for value added."],
+        ["What is CAGR in real estate?", "Compound Annual Growth Rate (CAGR) is the smoothed annual percentage rate required for an investment to grow from its starting capital basis to its ending value over a multi-year period."]
+      ]
+    },
+    {
+      "id": "square-feet-to-square-meters-converter",
+      "cat": "converters",
+      "badge": "SF↔M²",
+      "name": "Square Feet to Square Meters Converter",
+      "seoTitle": "Square Feet to Square Meters Converter (sq ft ↔ m²) | Quicktoolls",
+      "seoDesc": "Convert US square feet to square meters (and m² back to sq ft) using the exact international factor, plus square yards, acres, and US home size table.",
+      "cardDesc": "Convert square feet to square meters and vice versa with exact factors, square yards, acres, and home size chart.",
+      "kw": "square feet to square meters converter, sq ft to sq m, sqft to m2 real estate, home area converter",
+      "intro": "US real estate listings report home and apartment floor areas in square feet (sq ft), while international buyers, architects, and global listings use square meters (m²). Instant bidirectional conversion eliminates rounding errors.",
+      "how": "Uses the exact international foot definition (1 ft = 0.3048 m), where 1 square foot = 0.09290304 square meters and 1 square meter = 10.7639104167 square feet. Also computes equivalent Square Yards (÷ 9), Acres (÷ 43,560), and Hectares (m² ÷ 10,000).",
+      "assumptions": [
+        "Uses exact international standard conversion constants with zero rounding truncation internally.",
+        "Displays clean US-formatted output alongside a reference table of common US home sizes (500 to 5,000 sq ft).",
+        "Switch modes at the top to convert either sq ft → m² or m² → sq ft."
+      ],
+      "example": "A typical 2,000 sq ft US single-family home equals 185.81 square meters (222.22 square yards, or 0.04591 acres). Conversely, a 100 m² apartment equals 1,076.39 sq ft.",
+      "related": ["acres-to-square-feet-converter", "square-feet-to-acres-converter", "property-area-calculator", "price-per-square-foot-calculator"],
+      "faq": [
+        ["How many square feet are in 1 square meter?", "There are approximately 10.7639 square feet in 1 square meter (exact: 1 ÷ 0.09290304)."],
+        ["What is a quick mental shortcut to convert square feet to square meters?", "Divide square feet by 10.76 (or roughly divide by 11 for a quick ballpark estimate—for example, 2,200 sq ft is roughly 204 m²)."],
+        ["Does US real estate measure area in Gross Living Area or total building footprint?", "US residential listings report heated, finished above-grade Gross Living Area (GLA) in square feet, excluding garages and unfinished basements."]
+      ]
+    },
+    {
+      "id": "acres-to-square-feet-converter",
+      "cat": "converters",
+      "badge": "AC→SF",
+      "name": "Acres to Square Feet Converter",
+      "seoTitle": "Acres to Square Feet Converter (1 Acre = 43,560 sq ft) | Quicktoolls",
+      "seoDesc": "Convert land acreage to exact US square feet, square meters, hectares, square yards, square miles, and equivalent square lot dimensions.",
+      "cardDesc": "Convert acres to square feet, square meters, hectares, and equivalent square lot side lengths.",
+      "kw": "acres to square feet converter, how many square feet in an acre, quarter acre in sq ft, land area converter",
+      "intro": "US land parcels, suburban lots, and rural acreage are commonly listed in acres or fractions of an acre (such as 0.25 or 0.5 acres). Converting acreage into square feet helps you visualize building envelopes, fencing lengths, and landscaping area.",
+      "how": "Multiplies your entered acreage by the exact US definition of 43,560 square feet per acre. It also calculates Square Meters, Hectares, Square Yards (4,840 per acre), Square Miles (1/640 per acre), and the side length of an equivalent square lot (√sq ft).",
+      "assumptions": [
+        "Uses the exact definition: 1 acre = 43,560 sq ft = 4,840 sq yd = 1/640 sq mile.",
+        "Equivalent square lot dimensions assume a perfectly square parcel; real parcels can be rectangular or irregular.",
+        "Quick reference table covers common US lot sizes from 0.10 to 10 acres."
+      ],
+      "example": "A standard quarter-acre US suburban lot (0.25 acres) equals exactly 10,890 square feet (1,011.71 m²)—equivalent to a square measuring 104.4 ft × 104.4 ft.",
+      "related": ["square-feet-to-acres-converter", "lot-size-calculator", "square-feet-to-square-meters-converter", "property-area-calculator"],
+      "faq": [
+        ["How many square feet are in 1 acre?", "One acre equals exactly 43,560 square feet (approximately 4,046.86 square meters or 0.4047 hectares)."],
+        ["What are the dimensions of a 1-acre square lot?", "A perfectly square 1-acre lot measures approximately 208.71 feet on each side (208.71 × 208.71 ≈ 43,560 sq ft)."],
+        ["How many acres are in a square mile?", "There are exactly 640 acres in one square mile (a 'section' in the US Public Land Survey System)."]
+      ]
+    },
+    {
+      "id": "square-feet-to-acres-converter",
+      "cat": "converters",
+      "badge": "SF→AC",
+      "name": "Square Feet to Acres Converter",
+      "seoTitle": "Square Feet to Acres Converter (Lot Size) | Quicktoolls",
+      "seoDesc": "Convert US lot square footage into exact acres, hectares, square meters, percent of an acre, and equivalent square lot dimensions.",
+      "cardDesc": "Convert lot area in square feet into acres, hectares, square meters, and common fractional acre benchmarks.",
+      "kw": "square feet to acres converter, sq ft to acres, lot size in acres, 10000 sq ft in acres",
+      "intro": "County assessor records and residential MLS listings frequently display smaller urban and suburban lot sizes in square feet (like 7,500 or 10,890 sq ft). Converting square feet to acres makes comparing suburban and rural properties effortless.",
+      "how": "Divides your entered lot area in square feet by 43,560 to compute exact acres, along with percentage of a full acre, Square Meters, Hectares, Square Yards, and equivalent square lot side lengths.",
+      "assumptions": [
+        "Uses the exact US land measure: 1 acre = 43,560 square feet.",
+        "Shows both 4-decimal and 6-decimal precision for property deeds and tax records.",
+        "Reference table lists popular US residential parcel sizes from 5,000 sq ft up to 2 acres."
+      ],
+      "example": "A 10,890 sq ft residential lot equals exactly 0.2500 acres (one-quarter acre, or 25.00% of an acre). A 7,500 sq ft city lot equals 0.1722 acres.",
+      "related": ["acres-to-square-feet-converter", "lot-size-calculator", "square-feet-to-square-meters-converter", "property-area-calculator"],
+      "faq": [
+        ["How big is a 10,000 square foot lot in acres?", "A 10,000 sq ft lot equals approximately 0.2296 acres—slightly under a quarter acre (which is 10,890 sq ft)."],
+        ["How big is a typical US suburban residential lot?", "Typical US single-family suburban lots commonly range from 5,000 sq ft (~0.115 acres) in newer dense developments to 10,890–21,780 sq ft (1/4 to 1/2 acre) in older suburbs."],
+        ["Is lot square footage the same as home square footage?", "No. Lot size measures the entire parcel of land, whereas home square footage (GLA) measures only the finished living space inside the house."]
+      ]
+    },
+    {
+      "id": "lot-size-calculator",
+      "cat": "converters",
+      "badge": "LOT",
+      "name": "Lot Size Calculator",
+      "seoTitle": "Lot Size Calculator (Width × Depth, Acres & Coverage) | Quicktoolls",
+      "seoDesc": "Calculate US land lot area in square feet and acres from frontage and depth (rectangular or 4-sided irregular lots), plus perimeter and lot coverage %.",
+      "cardDesc": "Compute lot area in sq ft and acres, fencing perimeter, building lot coverage %, and remaining open yard.",
+      "kw": "lot size calculator, land area calculator feet, lot coverage calculator, irregular lot area",
+      "intro": "When property listings or plat maps list parcel dimensions in feet—such as 75 ft × 135 ft—calculating total lot area, acreage, fencing perimeter, and building lot coverage helps with zoning checks and site planning.",
+      "how": "In Rectangular Lot mode, Area = Width × Depth and Perimeter = 2 × (Width + Depth). In 4-Sided Irregular Lot mode, the calculator uses the planning approximation ((Front + Back) ÷ 2) × ((Left + Right) ÷ 2). Adding an optional building footprint computes Lot Coverage % and remaining open yard area.",
+      "assumptions": [
+        "Rectangular mode is exact for 90-degree rectangular lots.",
+        "4-sided irregular mode provides a quick estimate for nearly rectangular/trapezoidal parcels; exact legal area for curved or sharply angled lots requires a licensed land surveyor.",
+        "Zoning lot-coverage rules vary by US municipality (some include driveways, decks, or sheds as impervious cover)."
+      ],
+      "example": "A 75 ft × 135 ft rectangular lot contains 10,125 sq ft (0.2324 acres) with a 420 ft perimeter. A home with a 1,850 sq ft ground-floor footprint represents 18.3% lot coverage, leaving 8,275 sq ft of open yard.",
+      "related": ["square-feet-to-acres-converter", "acres-to-square-feet-converter", "property-area-calculator", "square-feet-to-square-meters-converter"],
+      "faq": [
+        ["What is lot coverage in US residential zoning?", "Lot coverage is the percentage of a land parcel occupied by the ground-floor footprint of buildings (and sometimes accessory structures or paved impervious areas, depending on municipal zoning code)."],
+        ["Does a two-story home double my lot coverage?", "No. Lot coverage is based on the ground-level building footprint—not total multi-story living square footage. A 2,400 sq ft two-story home may only have a 1,200 sq ft footprint."],
+        ["Can I use a lot size calculator for legal property boundaries?", "No. Online calculators are for planning estimates only. Always rely on a recorded plat or a licensed land surveyor for official boundaries, setbacks, and fence placement."]
+      ]
+    },
+    {
+      "id": "property-area-calculator",
+      "cat": "converters",
+      "badge": "AREA",
+      "name": "Property Area Calculator",
+      "seoTitle": "Property Area Calculator (Room-by-Room GLA Sq Ft) | Quicktoolls",
+      "seoDesc": "Add room dimensions in feet to calculate total US Gross Living Area (GLA), auxiliary garage/patio area, and square-meter equivalents.",
+      "cardDesc": "Measure room-by-room floor area in square feet and square meters, separating heated GLA from garage or patio zones.",
+      "kw": "property area calculator, house square footage calculator, room area calculator, gross living area gla",
+      "intro": "Estimating a home's square footage from room dimensions—or separating heated living area from an attached garage, porch, or unfinished basement—is essential for flooring orders, renovation planning, and verifying listing measurements.",
+      "how": "Add or edit any number of rooms or zones with Length (ft) and Width (ft), and toggle the GLA checkbox to classify each space as heated Gross Living Area or auxiliary/non-living space. The calculator sums each room's area (Length × Width) and outputs total GLA, auxiliary area, grand total footprint, and square-meter equivalents.",
+      "assumptions": [
+        "Assumes rectangular room dimensions; split L-shaped rooms into two separate rectangular entries.",
+        "US residential appraisers measure Gross Living Area (GLA) under ANSI Z765 from exterior walls, meaning interior room totals are slightly smaller than official exterior GLA because interior walls and closets are not included unless entered.",
+        "Garages, open patios, and unfinished spaces are tracked separately from GLA when unchecked."
+      ],
+      "example": "Summing five living zones totaling 1,196 sq ft of heated space plus a 22 × 20 ft attached two-car garage (440 sq ft non-living) produces 1,196 sq ft GLA (111.1 m²) and 1,636 sq ft grand total property area.",
+      "related": ["price-per-square-foot-calculator", "square-feet-to-square-meters-converter", "lot-size-calculator", "home-maintenance-cost-calculator"],
+      "faq": [
+        ["What counts toward Gross Living Area (GLA) in the United States?", "Under ANSI Z765 appraisal standards used by Fannie Mae and US appraisers, GLA includes finished, heated, above-grade living spaces with qualifying ceiling heights—excluding garages, porches, and below-grade basements."],
+        ["Why is the sum of room dimensions usually smaller than a home's listed square footage?", "Official home square footage is measured from the outside exterior walls, so it naturally includes wall thicknesses, hallways, closets, and stairwells that room-only measurements often omit."],
+        ["How do I measure an L-shaped room?", "Divide the L-shape into two separate rectangles, measure the length and width of each section, and enter both as separate rows in the calculator."]
+      ]
+    },
+    {
+      "id": "annual-property-tax-to-monthly-cost-calculator",
+      "cat": "converters",
+      "badge": "YR↔MO",
+      "name": "Annual Property Tax to Monthly Cost Calculator",
+      "seoTitle": "Annual Property Tax to Monthly Cost Calculator | Quicktoolls",
+      "seoDesc": "Convert an annual US property tax bill into monthly escrow cost, semi-annual and quarterly installments, daily cost, and effective tax rate.",
+      "cardDesc": "Convert annual property taxes to monthly escrow payments (and vice versa), plus semi-annual, quarterly, and daily costs.",
+      "kw": "annual property tax to monthly cost, monthly property tax converter, property tax escrow split",
+      "intro": "US real estate listings and county tax records almost always quote property taxes as an annual total—making it easy to overlook how much they add to your monthly housing payment. Converting between annual bills and monthly escrow costs takes seconds.",
+      "how": "In Annual → Monthly mode, divides your annual tax bill by 12 for monthly escrow cost, by 2 for semi-annual installments, by 4 for quarterly installments, by 26/52 for bi-weekly/weekly equivalents, and by 365 for daily cost. Entering an optional home value also computes your effective property tax rate (%).",
+      "assumptions": [
+        "Divides annual tax evenly across 12 months, matching standard mortgage escrow collection.",
+        "Actual county billing calendars (annual, semi-annual, or quarterly due dates) vary by US state and county.",
+        "Switch modes at the top to convert a monthly escrow figure back into an annual property tax total."
+      ],
+      "example": "A $5,400 annual property tax bill equals $450.00/month in mortgage escrow, $2,700.00 semi-annually, $1,350.00 quarterly, and $14.79/day. On a $425,000 home, that equals an effective tax rate of 1.27%.",
+      "related": ["property-tax-calculator", "escrow-calculator", "mortgage-calculator", "total-cost-of-homeownership-calculator"],
+      "faq": [
+        ["How do US counties bill property taxes if I don't have an escrow account?", "Depending on the state and county, homeowners without an escrow account usually pay property taxes once per year, twice per year (semi-annually), or four times per year (quarterly) directly to the county treasurer or tax collector."],
+        ["Why is my monthly mortgage escrow slightly higher than annual tax divided by 12?", "Lenders often collect an upfront cushion (up to 2 months under federal RESPA rules) or adjust monthly deposits upward if your county reassesses the property or increases local tax levies."],
+        ["Does the seller's annual property tax bill stay the same after I buy the home?", "Not necessarily. In many US states, a property transfer triggers a reassessment based on the purchase price or removes the prior owner's senior/homestead exemptions, which can significantly raise the annual bill."]
+      ]
+    }
+  ]
+}

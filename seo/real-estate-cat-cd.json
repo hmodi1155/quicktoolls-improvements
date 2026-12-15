@@ -1,0 +1,452 @@
+{
+  "categories": [
+    {
+      "id": "investment",
+      "code": "C",
+      "name": "Real Estate Investment",
+      "short": "Investment",
+      "description": "Underwrite US rental properties, flips, and BRRRR deals with Cap Rate, NOI, Cash-on-Cash Return, DSCR, ROI, and expense analyzers."
+    },
+    {
+      "id": "renting",
+      "code": "D",
+      "name": "Renting Tools",
+      "short": "Renting",
+      "description": "Compare renting vs. buying, budget affordable US monthly rent, estimate security deposits, calculate rent increases, and split prorated rent."
+    }
+  ],
+  "tools": [
+    {
+      "id": "rental-property-roi-calculator",
+      "cat": "investment",
+      "badge": "ROI",
+      "name": "Rental Property ROI Calculator",
+      "seoTitle": "Rental Property ROI Calculator (Year-1 & Cash Flow) | Quicktoolls",
+      "seoDesc": "Calculate US rental property ROI, Cash-on-Cash return, NOI, Cap Rate, principal paydown, and estimated Year-1 appreciation in one view.",
+      "cardDesc": "Measure total Year-1 rental ROI including cash flow, mortgage principal paydown, appreciation, NOI, and Cap Rate.",
+      "kw": "rental property roi calculator, real estate roi calculator, investment property return, landlord roi",
+      "intro": "Rental real estate generates returns from multiple engines at once: monthly cash flow, tenant-funded mortgage principal paydown, and potential long-term appreciation. Measuring both Cash-on-Cash Return and Total Year-1 ROI gives US investors a clearer picture of deal performance.",
+      "how": "The calculator totals your upfront cash invested (down payment, closing costs, and initial rehab), computes Effective Gross Income after vacancy, subtracts operating expenses to find NOI, and deducts annual mortgage P&I for Pre-Tax Cash Flow. It then adds Year-1 principal paydown and optional appreciation to compute Total Year-1 ROI.",
+      "assumptions": [
+        "All return metrics are pre-tax and exclude depreciation deductions, passive-loss limits, and future selling costs.",
+        "Assumes fixed-rate mortgage financing on the purchase price minus down payment.",
+        "Appreciation is optional—set it to 0% to evaluate a deal purely on cash flow and debt paydown."
+      ],
+      "example": "Buying a $320,000 rental with $64,000 down, $8,000 closing, and $10,000 rehab ($82,000 total cash invested) at $2,650/mo rent (6% vacancy), $750/mo operating expenses, and a 7% 30-yr loan yields $1,148/yr in cash flow (1.40% CoC), $2,616 in Year-1 principal paydown, and $9,600 at 3% appreciation (16.30% combined Year-1 ROI).",
+      "related": ["cash-on-cash-return-calculator", "cap-rate-calculator", "rental-cash-flow-calculator", "real-estate-investment-analyzer"],
+      "faq": [
+        ["What is the difference between Rental Property ROI and Cash-on-Cash Return?", "Cash-on-Cash Return looks strictly at annual pre-tax cash flow divided by total cash invested. Total Rental Property ROI also includes equity gained from mortgage principal paydown and estimated appreciation."],
+        ["What is considered a good ROI on a US rental property?", "Target returns depend heavily on market risk and strategy. Cash-flow markets often target 7%–12% Cash-on-Cash, while high-appreciation coastal metros may accept lower Year-1 cash flow in exchange for long-term equity growth."],
+        ["Should I include initial rehab costs in Total Cash Invested?", "Yes. Leaving out closing costs and upfront make-ready repairs artificially inflates your estimated ROI."]
+      ]
+    },
+    {
+      "id": "cap-rate-calculator",
+      "cat": "investment",
+      "badge": "CAP",
+      "name": "Cap Rate Calculator",
+      "seoTitle": "Cap Rate Calculator (NOI & Implied Value) | Quicktoolls",
+      "seoDesc": "Calculate real estate Capitalization Rate (Cap Rate), Net Operating Income (NOI), Operating Expense Ratio, and implied property valuations.",
+      "cardDesc": "Calculate Capitalization Rate (Cap Rate), Net Operating Income, and implied valuations across target cap rates.",
+      "kw": "cap rate calculator, capitalization rate calculator, noi cap rate, commercial real estate cap rate",
+      "intro": "Capitalization Rate (Cap Rate) is the foundational metric US real estate investors use to compare income-producing properties on an unleveraged (all-cash) basis, stripping out differences in mortgage terms.",
+      "how": "Cap Rate equals Annual Net Operating Income (NOI) divided by the Property Purchase Price (or Current Market Value), expressed as a percentage. NOI is computed as Potential Gross Annual Rent minus Vacancy & Credit Loss minus Annual Operating Expenses (excluding debt service).",
+      "assumptions": [
+        "Excludes mortgage payments, income taxes, and depreciation—Cap Rate measures unleveraged property yield.",
+        "Implied valuation table uses Value = NOI ÷ Target Cap Rate to show how market cap rate shifts affect property pricing.",
+        "Assumes entered operating expenses include taxes, insurance, management, repairs, and owner-paid utilities."
+      ],
+      "example": "A $500,000 duplex generating $54,000/yr gross rent with 5% vacancy ($2,700) and $18,500 in operating expenses produces an NOI of $32,800—a 6.56% Cap Rate. At a 6.00% target market cap rate, the implied value would be $546,667.",
+      "related": ["net-operating-income-calculator", "gross-rental-yield-calculator", "cash-on-cash-return-calculator", "dscr-calculator"],
+      "faq": [
+        ["Is a higher Cap Rate always better?", "Not necessarily. Higher cap rates generally signal higher annual income relative to price, but they also often reflect higher risk, older properties, higher tenant turnover, or slower appreciation markets."],
+        ["Why are mortgage payments excluded from Cap Rate?", "Because financing varies by borrower. Excluding debt lets investors compare the intrinsic operating profitability of two properties on equal footing."],
+        ["How is Cap Rate used for single-family rentals vs. multifamily?", "Multifamily and commercial properties are valued directly off NOI and market Cap Rates, whereas single-family homes are primarily valued by comparable sales (comps)—though investors still compute Cap Rate as a yield check."]
+      ]
+    },
+    {
+      "id": "cash-on-cash-return-calculator",
+      "cat": "investment",
+      "badge": "CoC",
+      "name": "Cash-on-Cash Return Calculator",
+      "seoTitle": "Cash-on-Cash Return Calculator (Real Estate) | Quicktoolls",
+      "seoDesc": "Calculate Cash-on-Cash Return, annual and monthly pre-tax cash flow, and cash recovery period for leveraged US rental properties.",
+      "cardDesc": "Measure annual pre-tax cash flow divided by actual out-of-pocket cash invested (down payment, closing, and rehab).",
+      "kw": "cash on cash return calculator, coc return real estate, leveraged rental yield, cash payback period",
+      "intro": "When you finance a US rental property with a mortgage, Cash-on-Cash (CoC) Return measures how hard your actual out-of-pocket dollars are working—comparing annual pre-tax cash flow directly against your total cash invested.",
+      "how": "Cash-on-Cash Return = (Annual Pre-Tax Cash Flow ÷ Total Cash Invested) × 100. Annual Pre-Tax Cash Flow equals Effective Gross Income minus Annual Operating Expenses minus Annual Mortgage Debt Service. Total Cash Invested sums your down payment, closing costs, and upfront rehab budget.",
+      "assumptions": [
+        "Measures first-year pre-tax cash return only; does not include loan principal paydown, appreciation, or tax benefits.",
+        "Assumes all upfront down payment, closing, and renovation expenses are paid out of pocket.",
+        "Cash recovery period assumes constant annual cash flow."
+      ],
+      "example": "Investing $90,000 cash ($70,000 down + $8,500 closing + $11,500 rehab) into a property earning $33,600 gross rent (5% vacancy = $31,920 EGI), $10,200 operating expenses, and $16,200 mortgage debt yields $5,520/yr cash flow—a 6.13% Cash-on-Cash Return.",
+      "related": ["rental-property-roi-calculator", "rental-cash-flow-calculator", "brrrr-calculator", "cap-rate-calculator"],
+      "faq": [
+        ["How does mortgage leverage affect Cash-on-Cash Return?", "If your property's Cap Rate exceeds your mortgage interest/constant rate (positive leverage), borrowing boosts Cash-on-Cash Return. If borrowing costs exceed the Cap Rate (negative leverage), financing reduces CoC."],
+        ["Can Cash-on-Cash Return be negative?", "Yes. If operating expenses plus mortgage payments exceed collected rent, cash flow is negative—meaning you must contribute cash each month to hold the property."],
+        ["What does 'Infinite Cash-on-Cash Return' mean?", "In strategies like BRRRR, if a cash-out refinance returns 100% or more of your initial invested cash while the property still produces positive cash flow, your remaining cash in the deal is $0, yielding an 'infinite' CoC return."]
+      ]
+    },
+    {
+      "id": "rental-cash-flow-calculator",
+      "cat": "investment",
+      "badge": "FLOW",
+      "name": "Rental Cash Flow Calculator",
+      "seoTitle": "Rental Cash Flow Calculator (Monthly & Annual) | Quicktoolls",
+      "seoDesc": "Calculate monthly and annual net cash flow for a US rental property after vacancy, taxes, insurance, management, maintenance, HOA, and mortgage.",
+      "cardDesc": "Break down monthly rental income minus vacancy, operating costs, reserves, and mortgage to see true net cash flow.",
+      "kw": "rental cash flow calculator, monthly rental cash flow, landlord cash flow estimate",
+      "intro": "Positive cash flow is the lifeline of any buy-and-hold rental property. Accurately subtracting not only the mortgage and property taxes—but also realistic reserves for vacancy, property management, repairs, and CapEx—prevents unexpected out-of-pocket losses.",
+      "how": "The calculator adds monthly gross rent and other income (parking, laundry), deducts your vacancy allowance for Effective Monthly Income, subtracts itemized monthly operating costs (tax, insurance, management %, maintenance/CapEx %, HOA/utilities), and subtracts monthly mortgage P&I to show monthly and annual net cash flow.",
+      "assumptions": [
+        "Property management and maintenance/CapEx percentages are applied to Monthly Gross Rent.",
+        "Vacancy reserve percentage is applied to Gross Monthly Income.",
+        "Represents pre-tax cash flow before federal/state income tax or depreciation."
+      ],
+      "example": "A rental collecting $2,400 rent plus $75 other income ($2,475 gross, $2,351.25 after 5% vacancy) with $1,250 mortgage P&I and $907 in taxes, insurance, 8% management, 10% maintenance/CapEx, and HOA nets $194.25/month ($2,331/year) in positive cash flow.",
+      "related": ["rental-property-expense-calculator", "cash-on-cash-return-calculator", "dscr-calculator", "vacancy-rate-calculator"],
+      "faq": [
+        ["Why should self-managing landlords still budget for property management?", "Budgeting 8%–10% for property management protects your investment if you ever relocate, expand your portfolio, or need to hire a manager later."],
+        ["How much monthly cash flow per door do US investors target?", "Many residential investors look for at least $150 to $300+ per unit per month after realistic vacancy and maintenance reserves, though targets vary by purchase price and market appreciation."],
+        ["Is mortgage principal paydown included in cash flow?", "No. Cash flow tracks liquid cash entering or leaving your bank account each month; principal paydown builds illiquid home equity."]
+      ]
+    },
+    {
+      "id": "gross-rental-yield-calculator",
+      "cat": "investment",
+      "badge": "GRY",
+      "name": "Gross Rental Yield Calculator",
+      "seoTitle": "Gross Rental Yield & GRM Calculator | Quicktoolls",
+      "seoDesc": "Calculate Gross Rental Yield, Gross Rent Multiplier (GRM), monthly 1% Rule ratio, and Net Rental Yield for US rental properties.",
+      "cardDesc": "Screen rental listings quickly with Gross Rental Yield, Gross Rent Multiplier (GRM), and 1% Rule check.",
+      "kw": "gross rental yield calculator, grm calculator, gross rent multiplier, 1 percent rule real estate",
+      "intro": "When scanning dozens of US property listings, Gross Rental Yield and Gross Rent Multiplier (GRM) provide fast back-of-the-envelope screening metrics before you spend hours collecting tax bills and insurance quotes.",
+      "how": "Gross Rental Yield = (Annual Gross Rent ÷ Property Purchase Price) × 100. The calculator also computes All-In Gross Yield (including closing and rehab costs), Gross Rent Multiplier (Purchase Price ÷ Annual Gross Rent), the monthly Rent-to-Price ratio (the 1% Rule check), and Net Rental Yield if you enter annual expenses.",
+      "assumptions": [
+        "Gross Rental Yield intentionally excludes vacancy, property taxes, insurance, maintenance, and financing.",
+        "Net Rental Yield uses your optional annual operating expenses against the all-in cost basis.",
+        "Always follow up promising deals with a full Cap Rate and Cash Flow underwriting analysis."
+      ],
+      "example": "A $300,000 property renting for $2,500/month ($30,000/yr) has a 10.00% Gross Rental Yield, a 10.00x Gross Rent Multiplier, and a 0.83% monthly rent-to-price ratio. With $12,000 in closing/rehab and $9,000 in annual expenses, Net Rental Yield is 6.73%.",
+      "related": ["rental-yield-calculator", "cap-rate-calculator", "rental-cash-flow-calculator", "net-operating-income-calculator"],
+      "faq": [
+        ["What is the 1% Rule in US real estate investing?", "The 1% Rule is a rough screening guideline stating that monthly gross rent should be around 1% or more of the total purchase price (e.g., $2,500/mo on a $250,000 home). Today it is harder to find in expensive metros, so investors use full cash-flow underwriting."],
+        ["What is Gross Rent Multiplier (GRM)?", "GRM equals Property Price divided by Annual Gross Rent. It represents how many years of gross rent it would take to equal the purchase price—a lower GRM generally means higher gross income per dollar of price."],
+        ["Why can two properties with the same Gross Rental Yield perform very differently?", "Property taxes, HOA fees, insurance costs, and landlord-paid utilities can vary drastically between two states or neighborhoods, creating very different Net Yields."]
+      ]
+    },
+    {
+      "id": "net-operating-income-calculator",
+      "cat": "investment",
+      "badge": "NOI",
+      "name": "Net Operating Income (NOI) Calculator",
+      "seoTitle": "Net Operating Income (NOI) Calculator | Quicktoolls",
+      "seoDesc": "Calculate annual and monthly Net Operating Income (NOI), Effective Gross Income (EGI), and Operating Expense Ratio for US rental properties.",
+      "cardDesc": "Compute Effective Gross Income, itemized operating expenses, annual/monthly NOI, and Operating Expense Ratio.",
+      "kw": "net operating income calculator, noi calculator real estate, effective gross income, operating expense ratio",
+      "intro": "Net Operating Income (NOI) is the core profitability metric of income-producing real estate—used by appraisers, commercial lenders, and investors to determine Cap Rate, DSCR, and property valuation.",
+      "how": "The calculator adds annual potential gross rent and ancillary property income (parking, laundry, pet fees), subtracts your vacancy and credit loss percentage to get Effective Gross Income (EGI), and deducts itemized operating expenses (property tax, insurance, repairs, management, utilities/HOA) to produce annual and monthly NOI.",
+      "assumptions": [
+        "Follows US real estate appraisal convention: excludes mortgage debt service (principal & interest), income taxes, depreciation, and major non-operating capital expenditures.",
+        "Operating Expense Ratio (OER) is computed as Total Operating Expenses ÷ Effective Gross Income.",
+        "All income and expense figures are entered as annual dollar amounts."
+      ],
+      "example": "A small multifamily generating $60,000 rent + $1,800 laundry/parking ($61,800 PGI) with 6% vacancy ($3,708) yields $58,092 EGI. Subtracting $21,400 in taxes, insurance, maintenance, management, and utilities produces an annual NOI of $36,692 ($3,057.67/mo) and a 36.8% OER.",
+      "related": ["cap-rate-calculator", "dscr-calculator", "rental-property-expense-calculator", "real-estate-investment-analyzer"],
+      "faq": [
+        ["Why is debt service excluded from NOI?", "NOI measures the property's standalone operating earning power before financing choices. That allows lenders and buyers to evaluate the asset itself before applying any specific mortgage."],
+        ["What is a typical Operating Expense Ratio (OER) for US rentals?", "Across US residential and small multifamily properties, OER commonly falls between 35% and 50% of Effective Gross Income depending on property age, tax rates, and whether tenants pay utilities."],
+        ["How does increasing NOI affect commercial property value?", "Because commercial properties are valued via Value = NOI ÷ Cap Rate, every $1,000 increase in annual NOI at a 6.5% cap rate increases implied property value by roughly $15,385."]
+      ]
+    },
+    {
+      "id": "dscr-calculator",
+      "cat": "investment",
+      "badge": "DSCR",
+      "name": "DSCR Calculator",
+      "seoTitle": "DSCR Calculator (Residential PITIA & Commercial NOI) | Quicktoolls",
+      "seoDesc": "Calculate Debt Service Coverage Ratio (DSCR) for US investor mortgages (Rent ÷ PITIA) and commercial loans (NOI ÷ Debt Service) with max debt benchmarks.",
+      "cardDesc": "Compute Debt Service Coverage Ratio in both Residential DSCR (Rent ÷ PITIA) and Commercial (NOI ÷ Debt) modes.",
+      "kw": "dscr calculator, debt service coverage ratio real estate, dscr loan calculator, pitia ratio",
+      "intro": "Debt Service Coverage Ratio (DSCR) measures whether a property's rental income can comfortably pay its mortgage obligations. Specialized US residential DSCR investor loans qualify borrowers primarily on the property's cash flow rather than personal tax returns.",
+      "how": "Choose Residential DSCR mode (Monthly Gross Rent ÷ Monthly PITIA: Principal, Interest, Taxes, Insurance, and HOA) or Commercial DSCR mode (Annual NOI ÷ Annual Debt Service). The calculator also computes the maximum debt obligation supported at common 1.20x and 1.25x lender benchmarks.",
+      "assumptions": [
+        "Residential DSCR lenders generally use the lower of actual lease rent or appraiser market rent (Form 1007) divided by PITIA.",
+        "Commercial lenders typically underwrite using stabilized Net Operating Income (after vacancy and all operating expenses) divided by annual P&I debt service.",
+        "Minimum DSCR requirements (often 1.00x–1.25x+) vary by lender, LTV, and borrower credit score."
+      ],
+      "example": "A rental earning $3,200/month market rent with $1,950 P&I, $350 property tax, $160 insurance, and $50 HOA ($2,510 total PITIA) has a Residential DSCR of 1.27x—exceeding the common 1.25x benchmark with a $690/month cushion.",
+      "related": ["net-operating-income-calculator", "rental-cash-flow-calculator", "cap-rate-calculator", "brrrr-calculator"],
+      "faq": [
+        ["What DSCR ratio do US real estate lenders usually require?", "Many DSCR and commercial lenders look for a minimum ratio of 1.20x to 1.25x (meaning income is 20%–25% higher than debt service), though some non-QM DSCR lenders offer programs down to 1.00x or lower with larger down payments."],
+        ["Why are there two different DSCR formulas?", "Residential 1–4 unit DSCR loan programs typically use Gross Rent ÷ PITIA for speed and simplicity, while commercial 5+ unit and retail lenders calculate full Net Operating Income ÷ Annual Debt Service."],
+        ["How can I improve a property's DSCR before financing?", "You can raise DSCR by increasing the down payment (lowering the loan balance), securing a lower interest rate or longer amortization term, negotiating a lower purchase price, or documenting higher market rent."]
+      ]
+    },
+    {
+      "id": "brrrr-calculator",
+      "cat": "investment",
+      "badge": "BRRRR",
+      "name": "BRRRR Calculator",
+      "seoTitle": "BRRRR Calculator (Refinance, Cash Left & Cash Flow) | Quicktoolls",
+      "seoDesc": "Analyze Buy, Rehab, Rent, Refinance, Repeat (BRRRR) deals: all-in cost, ARV cash-out refinance proceeds, cash left in deal, equity, and post-refi cash flow.",
+      "cardDesc": "Model BRRRR deals from purchase and rehab through ARV refinance, cash recovery, equity capture, and rental cash flow.",
+      "kw": "brrrr calculator, buy rehab rent refinance repeat, arv refinance calculator, real estate brrrr deal",
+      "intro": "The BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) aims to acquire distressed properties below market value, force appreciation through renovations, lease to a tenant, and pull most or all invested capital back out via a cash-out refinance.",
+      "how": "The calculator sums purchase price, purchase closing costs, rehab budget, and holding costs for Total All-In Cost. It multiplies After Repair Value (ARV) by your Refinance LTV (commonly 70%–75%) and subtracts refinance closing costs to determine net refinance proceeds, cash left in the deal, instant equity, and post-refinance monthly cash flow.",
+      "assumptions": [
+        "Assumes the lender appraises the finished home at your entered ARV and approves your entered refinance LTV.",
+        "Does not model lender seasoning periods (many US conventional lenders require 6–12 months before cash-out refinancing off a new appraised value).",
+        "If net refinance proceeds equal or exceed your all-in cost, remaining cash tied up is $0 ('Infinite' Cash-on-Cash return if cash flow is positive)."
+      ],
+      "example": "Purchasing at $180,000 + $5,000 buy closing + $45,000 rehab + $7,500 holding = $237,500 all-in. At a $310,000 ARV and 75% LTV refinance ($232,500 loan minus $5,500 refi closing = $227,000 net), only $10,500 stays in the deal while capturing $77,500 in equity.",
+      "related": ["house-flipping-profit-calculator", "dscr-calculator", "cash-on-cash-return-calculator", "real-estate-investment-analyzer"],
+      "faq": [
+        ["What LTV do lenders allow on a BRRRR cash-out refinance?", "Most US investment-property cash-out refinances cap LTV at 70% to 75% of the new appraised value for single-family rentals, depending on credit score and loan type."],
+        ["What is the biggest risk in a BRRRR project?", "Overestimating the After Repair Value (ARV) or underestimating renovation and holding costs can trap more cash in the deal than planned—or leave the post-refinance mortgage payment too high to cash flow."],
+        ["What is a refinance seasoning period?", "Seasoning is the minimum time a lender requires you to own a property (often 6 months) before letting you refinance based on the newly appraised value instead of your original purchase price."]
+      ]
+    },
+    {
+      "id": "house-flipping-profit-calculator",
+      "cat": "investment",
+      "badge": "FLIP",
+      "name": "House Flipping Profit Calculator",
+      "seoTitle": "House Flipping Profit Calculator (ROI & 70% Rule) | Quicktoolls",
+      "seoDesc": "Estimate US house flipping net profit, project ROI, annualized ROI, profit margin, and 70% Rule Maximum Allowable Offer (MAO).",
+      "cardDesc": "Calculate fix-and-flip profit, holding and selling costs, ROI, and compare your purchase price to the 70% Rule MAO.",
+      "kw": "house flipping profit calculator, fix and flip calculator, 70 percent rule mao, rehab flip roi",
+      "intro": "Successful house flipping depends on disciplined budgeting before you ever submit an offer. Holding costs, financing interest, selling commissions, and seller closing fees frequently consume 10% to 15% of the final resale price.",
+      "how": "The calculator subtracts purchase price, purchase closing costs, renovation budget, total holding costs (months × monthly carrying cost), selling agent commissions, and seller closing costs from your After Repair Value (ARV) to compute pre-tax net profit, project ROI, annualized ROI, profit margin, and the 70% Rule MAO (70% × ARV − Rehab).",
+      "assumptions": [
+        "Net profit is pre-tax; fix-and-flip profits held under 12 months are typically taxed as ordinary income in the US.",
+        "Annualized ROI scales project ROI by (12 ÷ holding months) for easy comparison across timelines.",
+        "70% Rule MAO (70% × ARV − Rehab) is a classic investor heuristic, not a rigid rule—adjust for local market margins."
+      ],
+      "example": "Buying at $215,000 + $6,000 closing + $55,000 rehab + $12,000 holding (5 months) and reselling at $365,000 ARV with 5% commission ($18,250) and 1.5% seller closing ($5,475) leaves an estimated pre-tax profit of $53,275 (18.5% project ROI, 44.4% annualized).",
+      "related": ["brrrr-calculator", "home-sale-net-proceeds-calculator", "closing-costs-calculator", "real-estate-commission-calculator"],
+      "faq": [
+        ["What is the 70% Rule in house flipping?", "The 70% Rule states that an investor should pay no more than 70% of a property's After Repair Value (ARV) minus estimated repair costs—leaving a 30% cushion for holding costs, closing fees, commissions, and profit."],
+        ["What expenses go into monthly holding costs?", "Holding costs include hard-money or bridge loan interest, property taxes, vacant-home builder's risk insurance, utilities, lawn care, and HOA dues during construction and marketing."],
+        ["How much contingency should flippers add to a rehab budget?", "Experienced US flippers typically build a 10% to 20% contingency buffer into renovation budgets to absorb hidden plumbing, electrical, foundation, or permit surprises."]
+      ]
+    },
+    {
+      "id": "real-estate-investment-analyzer",
+      "cat": "investment",
+      "badge": "DEAL",
+      "name": "Real Estate Investment Analyzer",
+      "seoTitle": "Real Estate Investment Analyzer (10-Year Pro Forma) | Quicktoolls",
+      "seoDesc": "Run a full multi-year US rental property pro forma: Year-1 Cap Rate, CoC, DSCR, GRM, plus a year-by-year equity and cumulative cash flow forecast.",
+      "cardDesc": "Complete multi-year rental deal analyzer combining Year-1 metrics with a full equity and cash-flow pro forma table.",
+      "kw": "real estate investment analyzer, rental property pro forma, 10 year real estate projection, deal analyzer",
+      "intro": "Evaluating a long-term rental property requires looking beyond Year 1. As rents grow modestly over time while a fixed-rate mortgage payment stays flat, both annual cash flow and net home equity compound substantially over a 5- to 30-year holding period.",
+      "how": "The analyzer calculates Year-1 NOI, Cap Rate, Cash-on-Cash Return, DSCR, and GRM, then projects property value, remaining mortgage balance, net equity, growing NOI, annual cash flow, and cumulative cash flow across every year of your chosen holding period.",
+      "assumptions": [
+        "Applies constant annual rent growth and property appreciation rates across the holding period; operating expenses scale as your entered percentage of Effective Gross Income.",
+        "Assumes a fixed-rate mortgage where debt service drops to $0 once the loan term concludes.",
+        "Projected Equity equals Projected Property Value minus Remaining Loan Balance (before hypothetical selling costs or taxes)."
+      ],
+      "example": "A $360,000 investment with 25% down ($90,000) + $14,000 closing/rehab ($104,000 cash), $2,950/mo rent growing 3%/yr, 35% expenses, and 3.5% appreciation grows from $90,000 starting equity to over $275,000 in combined equity and cash flow by Year 10.",
+      "related": ["rental-property-roi-calculator", "cap-rate-calculator", "dscr-calculator", "property-value-growth-calculator"],
+      "faq": [
+        ["Why does rental cash flow typically improve over a 10-year hold?", "With a fixed-rate US mortgage, your Principal & Interest payment never increases—even as rents gradually rise with inflation—widening your net operating margin over time."],
+        ["What is an Equity Multiple in real estate investing?", "Equity Multiple equals Total Projected Wealth (ending equity plus cumulative cash flow) divided by Total Initial Cash Invested. A 2.5x multiple means each $1 invested grew into $2.50 before taxes and exit costs."],
+        ["Should I stress-test my deal with lower appreciation and higher vacancy?", "Yes. Running conservative downside inputs (for example, 1%–2% appreciation and 8%–10% vacancy) shows whether the property remains resilient during a slower housing cycle."]
+      ]
+    },
+    {
+      "id": "vacancy-rate-calculator",
+      "cat": "investment",
+      "badge": "VAC%",
+      "name": "Vacancy Rate Calculator",
+      "seoTitle": "Rental Vacancy Rate Calculator (Single & Multi-Unit) | Quicktoolls",
+      "seoDesc": "Calculate rental vacancy rate, occupancy rate, annual lost rent, and recommended monthly vacancy reserves for single homes or multi-unit portfolios.",
+      "cardDesc": "Measure physical vacancy rate, occupancy percentage, lost revenue, and monthly vacancy reserves.",
+      "kw": "vacancy rate calculator, rental occupancy rate, vacancy loss calculator, landlord vacancy reserve",
+      "intro": "Every day a rental property sits empty between tenants costs both lost rent and turnover expenses. Tracking your actual vacancy rate—and budgeting a monthly vacancy reserve—keeps rental projections realistic.",
+      "how": "In Single Property mode, Vacancy Rate = (Vacant Days ÷ 365) × 100. In Multi-Unit Portfolio mode, Vacancy Rate = (Vacant Units ÷ Total Units) × 100. The calculator translates that percentage into annual revenue lost, effective collected income, and the monthly reserve needed to smooth out turnover months.",
+      "assumptions": [
+        "Single-property mode uses a standard 365-day year.",
+        "Multi-unit mode reflects point-in-time physical vacancy assuming equal average rent per unit.",
+        "Excludes direct make-ready turnover costs like cleaning, painting, or leasing commissions."
+      ],
+      "example": "A single-family rental at $2,200/month that sits vacant 21 days per year during tenant turnover has a 5.75% vacancy rate, resulting in $1,519 in annual lost rent—equivalent to setting aside $126.58/month as a vacancy reserve.",
+      "related": ["rental-cash-flow-calculator", "net-operating-income-calculator", "rental-property-expense-calculator", "rental-yield-calculator"],
+      "faq": [
+        ["What is a typical vacancy allowance to use when underwriting a US rental?", "Many US residential landlords budget 5% to 8% for vacancy (roughly 18 to 30 vacant days per year), increasing to 10%+ in seasonal, student, or high-turnover submarkets."],
+        ["What is the difference between physical vacancy and economic vacancy?", "Physical vacancy measures empty units or days. Economic vacancy also captures rent concessions, uncollected bad debt, and units occupied by non-paying staff or below-market leases."],
+        ["How can landlords reduce vacancy loss?", "Pricing rent accurately to local comps, starting renewal outreach 60–90 days before lease expiration, responding promptly to maintenance requests, and scheduling fast make-ready turns all cut vacant days."]
+      ]
+    },
+    {
+      "id": "rental-property-expense-calculator",
+      "cat": "investment",
+      "badge": "OPEX",
+      "name": "Rental Property Expense Calculator",
+      "seoTitle": "Rental Property Expense Calculator (50% Rule Check) | Quicktoolls",
+      "seoDesc": "Itemize monthly and annual US landlord operating expenses—taxes, insurance, management, repairs, CapEx, vacancy, HOA—and compare to the 50% Rule.",
+      "cardDesc": "Itemize all non-mortgage rental operating costs, calculate Operating Expense Ratio, and compare against the 50% Rule.",
+      "kw": "rental property expense calculator, landlord operating expenses, 50 percent rule real estate",
+      "intro": "Underestimating operating expenses is the most common mistake new rental investors make. Listing each recurring expense and reserve category separately ensures your projected NOI holds up in the real world.",
+      "how": "The calculator combines fixed monthly costs (property taxes, landlord insurance, HOA/utilities) with rent-percentage reserves (property management, routine maintenance, CapEx, and vacancy), reports total monthly and annual operating costs, computes your Operating Expense Ratio, and compares the total to the classic 50% Rule benchmark.",
+      "assumptions": [
+        "Excludes mortgage Principal & Interest—operating expenses are deducted before debt service to arrive at NOI.",
+        "Percentage-based reserves (management, repairs, CapEx, vacancy) are calculated from Monthly Gross Rent.",
+        "Actual expense ratios vary based on whether tenants pay utilities, property age, and local tax rates."
+      ],
+      "example": "On a $2,600/month rental with $320 tax, $145 insurance, 8% management ($208), 6% maintenance ($156), 6% CapEx ($156), 5% vacancy ($130), and $110 HOA/utilities, total monthly expenses are $1,225 (47.1% of rent, just below the $1,300 50% Rule benchmark).",
+      "related": ["net-operating-income-calculator", "rental-cash-flow-calculator", "home-maintenance-cost-calculator", "vacancy-rate-calculator"],
+      "faq": [
+        ["What is the 50% Rule in rental real estate?", "The 50% Rule is a quick estimating guideline suggesting that roughly 50% of a rental property's gross income will go toward operating expenses and reserves—excluding the mortgage payment."],
+        ["Why is landlord insurance different from homeowners insurance?", "Rental properties require a landlord policy (typically DP-3) covering the structure, landlord liability, and optional loss-of-rent coverage; tenants insure their own belongings with renters insurance."],
+        ["Are capital expenditures (CapEx) included in operating expenses?", "While accounting NOI formally separates CapEx from operating costs, prudent residential landlords still set aside a monthly CapEx reserve (commonly 5%–10% of rent) so big repairs never wipe out cash flow."]
+      ]
+    },
+    {
+      "id": "rent-vs-buy-calculator",
+      "cat": "renting",
+      "badge": "RvsB",
+      "name": "Rent vs. Buy Calculator",
+      "seoTitle": "US Rent vs. Buy Calculator (Wealth & Break-Even) | Quicktoolls",
+      "seoDesc": "Compare the multi-year net wealth of buying a US home versus renting and investing the upfront down payment and monthly savings.",
+      "cardDesc": "Compare homeowner net equity against a renter's investment portfolio over your planned stay to find the break-even year.",
+      "kw": "rent vs buy calculator, should i rent or buy a house, rent or buy break even calculator",
+      "intro": "Deciding whether to rent or buy in the United States is rarely as simple as comparing a monthly rent check to a monthly mortgage payment. Buying involves upfront closing costs, property taxes, maintenance, and future selling fees—while renting lets you invest the down payment and any monthly savings elsewhere.",
+      "how": "Year by year, the calculator models both paths under equal cash outlays: the buyer pays down payment, ~3% closing costs, mortgage P&I, property taxes, and maintenance/insurance, ending with net home equity after ~6% selling costs; the renter pays growing rent plus ~$25/mo renters insurance and invests the upfront cash plus annual cash-flow differences at your chosen investment return rate.",
+      "assumptions": [
+        "Assumes ~3% buyer closing costs, ~6% future selling costs, and ~$25/mo renters insurance.",
+        "Models opportunity cost by compounding the renter's saved down payment and cash-flow differences at your entered investment return rate.",
+        "Pre-tax comparison: excludes individual mortgage interest/SALT deductions and capital gains taxes on either investments or home sales."
+      ],
+      "example": "Comparing a $420,000 purchase (20% down, 6.5% rate, 3.5% appreciation) against $2,400/month rent (3% annual rent growth, 6% investment return on saved cash) shows how sensitive the winner is to holding period—short stays often favor renting due to transaction costs, while longer stays frequently tip toward buying.",
+      "related": ["home-affordability-calculator", "rent-affordability-calculator", "total-cost-of-homeownership-calculator", "mortgage-calculator"],
+      "faq": [
+        ["Why does staying less than 3–5 years often favor renting?", "Buying and selling a US home typically consumes 8% to 10% of the property's value in combined closing costs and commissions. Over a short stay, home appreciation rarely recovers those transaction costs."],
+        ["What is the opportunity cost of a down payment?", "Cash locked into a down payment and closing costs could otherwise be invested in index funds, Treasury bills, or other assets. Including an expected investment return makes the rent-vs-buy comparison fair."],
+        ["Do tax deductions always make buying cheaper than renting?", "Not always. Because the federal standard deduction is high for many US households, many homeowners do not itemize mortgage interest or property taxes, so relying solely on tax breaks can be misleading."]
+      ]
+    },
+    {
+      "id": "rent-affordability-calculator",
+      "cat": "renting",
+      "badge": "RENT",
+      "name": "Rent Affordability Calculator",
+      "seoTitle": "Rent Affordability Calculator (30% & 40x Rules) | Quicktoolls",
+      "seoDesc": "Calculate how much rent you can afford in the US using the 25%/30%/35% income guidelines, 40x annual income rule, utilities, and monthly debts.",
+      "cardDesc": "Determine affordable US monthly rent using the 30% rule, conservative/stretch tiers, 40x metro rule, and utilities.",
+      "kw": "rent affordability calculator, how much rent can i afford, 30 percent rent rule, 40x rent rule",
+      "intro": "Finding an apartment that fits your income—and satisfies US landlord income-verification rules—starts with knowing your realistic rent ceiling after utilities and monthly debt obligations.",
+      "how": "The calculator converts your annual gross income into monthly income, applies your target rent-to-income percentage (default 30%, editable), shows side-by-side 25% Conservative, 30% Standard, and 35% Stretch tiers, checks the 40x Annual Income Rule used in high-cost US metros, and deducts estimated monthly utilities and debts to show your remaining budget.",
+      "assumptions": [
+        "Calculations are based on gross (pre-tax) income, matching how US landlords and the standard 30% guideline work.",
+        "High-tax states, childcare, student loans, or health insurance premiums may warrant using a more conservative 20%–25% target.",
+        "Utilities input helps you see your rent ceiling if you want total housing (rent + utilities) to stay within your target ratio."
+      ],
+      "example": "With $78,000 annual gross income ($6,500/month), the 30% rule suggests up to $1,950/month total housing ($1,790 rent if budgeting $160/month for utilities). The 40x rule also equals $1,950/month, while a conservative 25% cap is $1,625/month.",
+      "related": ["monthly-rent-calculator", "security-deposit-calculator", "rent-vs-buy-calculator", "rent-increase-calculator"],
+      "faq": [
+        ["What is the 30% rule for rent?", "The 30% rule is a long-standing US housing benchmark recommending that households spend no more than 30% of gross monthly income on rent (or rent plus essential utilities)."],
+        ["What is the 40x rent rule used by landlords?", "In major US metro areas like New York City, landlords often require an applicant's annual gross income to be at least 40 times the monthly rent (equivalent to spending 30% of gross income on rent)."],
+        ["Should I calculate rent affordability from gross or net income?", "Landlords screen using gross (pre-tax) income, but for personal budgeting it is smart to verify that rent plus utilities, debts, and savings also fit comfortably inside your actual take-home pay."]
+      ]
+    },
+    {
+      "id": "security-deposit-calculator",
+      "cat": "renting",
+      "badge": "DEP",
+      "name": "Security Deposit Calculator",
+      "seoTitle": "Security Deposit & Move-In Cost Calculator | Quicktoolls",
+      "seoDesc": "Estimate your US rental security deposit, refundable pet deposit, first/last month's rent, move-in fees, and optional state-mandated deposit interest.",
+      "cardDesc": "Calculate total upfront cash needed to move into a rental plus optional deposit interest estimates.",
+      "kw": "security deposit calculator, apartment move in cost, rental deposit multiplier, landlord deposit",
+      "intro": "Moving into a new US apartment or rental home requires more than just the first month's rent. Adding up the security deposit, optional last month's rent, pet deposits, and application fees prevents last-minute cash surprises on lease-signing day.",
+      "how": "The calculator multiplies your monthly rent by the deposit multiplier (e.g., 1x, 1.5x, or 2x months' rent), adds any refundable pet deposit, non-refundable move-in/application fees, and optional first and last month's rent. If your state or city mandates interest on held security deposits, it also estimates simple annual interest over your lease term.",
+      "assumptions": [
+        "Deposit limits and interest rules vary strictly by US state and city—enter the terms specified in your lease and verify local landlord-tenant statutes.",
+        "Simple interest is used for optional deposit interest estimates.",
+        "Separates refundable deposits from non-refundable move-in fees for clarity."
+      ],
+      "example": "On a $2,100/month lease requiring a 1.5x security deposit ($3,150), a $300 refundable pet deposit, $150 application/move-in fee, and first month's rent ($2,100), total move-in cash needed is $5,700—of which $3,450 is refundable at move-out.",
+      "related": ["rent-affordability-calculator", "monthly-rent-calculator", "rent-increase-calculator", "rent-vs-buy-calculator"],
+      "faq": [
+        ["How much can a landlord legally charge for a security deposit in the US?", "It depends entirely on state and local law. For example, California and New York generally cap most residential security deposits at 1 month's rent, while other states allow 1.5x, 2x, or have no statutory cap."],
+        ["When must a landlord return my security deposit?", "State laws set strict return deadlines—typically between 14 and 60 days after move-out—along with an itemized statement for any lawful deductions beyond normal wear and tear."],
+        ["Do landlords have to pay interest on security deposits?", "Only in certain US states and cities (such as Massachusetts, Connecticut, Illinois/Chicago, New York for larger buildings, and Washington, D.C.). Check local ordinances for current rates."]
+      ]
+    },
+    {
+      "id": "rent-increase-calculator",
+      "cat": "renting",
+      "badge": "INC%",
+      "name": "Rent Increase Calculator",
+      "seoTitle": "Rent Increase Calculator (% & Multi-Year Projection) | Quicktoolls",
+      "seoDesc": "Calculate a new monthly and annual rent after a percentage or fixed dollar increase, plus a multi-year compounding rent schedule.",
+      "cardDesc": "Compute new monthly rent, percentage change, annual impact, and multi-year compounding rent projections.",
+      "kw": "rent increase calculator, percentage rent hike, lease renewal rent calculator, annual rent growth",
+      "intro": "Whether you are a tenant reviewing a lease renewal notice or a landlord planning an annual adjustment, calculating both the monthly dollar change and the multi-year compounding effect makes lease decisions straightforward.",
+      "how": "Switch between Percentage Increase (%) or Fixed Dollar Increase ($) modes. The calculator outputs the new monthly rent, exact dollar and percentage change, extra annual cost, and a compounding year-by-year projection table if similar increases occur annually.",
+      "assumptions": [
+        "Multi-year table assumes the same percentage (or fixed dollar) adjustment repeats once per year.",
+        "Does not verify local rent-control ordinances or statutory notice periods, which vary by US state and city.",
+        "Supports negative values if modeling a rent reduction or concession."
+      ],
+      "example": "A 5% increase on $2,000/month rent raises monthly rent by $100 to $2,100 ($1,200 more per year). If repeated annually for 5 years, compounding brings Year-5 monthly rent to $2,552.56.",
+      "related": ["rent-affordability-calculator", "rent-vs-buy-calculator", "monthly-rent-calculator", "security-deposit-calculator"],
+      "faq": [
+        ["Is there a legal limit on how much rent can increase in the US?", "There is no federal rent-control cap, but states such as California and Oregon and numerous cities (including NYC, San Francisco, and Washington, D.C.) enforce annual rent-increase caps on covered properties."],
+        ["How much advance notice must a landlord give before raising rent?", "Notice periods vary by state and lease length—commonly 30 to 60 days for month-to-month tenancies and sometimes 90 days for larger increases. Rent generally cannot be raised mid-lease unless the lease expressly allows it."],
+        ["Can tenants negotiate a lease renewal rent increase?", "Yes. Providing local comparable listings, highlighting on-time payment history, or offering a longer 15- to 18-month lease term can sometimes lower a renewal increase because turnover is expensive for landlords."]
+      ]
+    },
+    {
+      "id": "rental-yield-calculator",
+      "cat": "renting",
+      "badge": "YLD%",
+      "name": "Rental Yield Calculator",
+      "seoTitle": "Rental Yield Calculator (Gross vs. Net Yield) | Quicktoolls",
+      "seoDesc": "Compare Gross Rental Yield and Net Rental Yield for US rental properties after vacancy, property taxes, insurance, maintenance, management, and HOA.",
+      "cardDesc": "Compare Gross and Net Rental Yield side by side after vacancy, taxes, insurance, management, and HOA costs.",
+      "kw": "rental yield calculator, net rental yield, gross vs net yield, property rental return",
+      "intro": "Comparing Gross Rental Yield against Net Rental Yield reveals how much of a property's headline rent is actually consumed by vacancy, property taxes, insurance, management, and upkeep—often called expense drag.",
+      "how": "Gross Rental Yield divides Annual Gross Rent by Property Value. Net Rental Yield subtracts vacancy and all itemized annual operating costs from Annual Gross Rent to compute NOI, then divides NOI by Total Acquisition Basis (Property Value + Acquisition/Closing Costs).",
+      "assumptions": [
+        "Measures unleveraged property yield (excludes mortgage financing and income taxes).",
+        "Uses Property Value for Gross Yield and Total Acquisition Basis (Value + Acquisition Costs) for Net Yield.",
+        "Expense Drag equals Gross Rental Yield minus Net Rental Yield."
+      ],
+      "example": "A $340,000 property (+ $10,000 closing = $350,000 basis) renting for $2,700/mo ($32,400/yr) has a 9.53% Gross Yield. After 5% vacancy ($1,620) and $10,800 in annual taxes, insurance, maintenance/management, and HOA, NOI is $19,980—producing a 5.71% Net Rental Yield (3.82% expense drag).",
+      "related": ["gross-rental-yield-calculator", "cap-rate-calculator", "net-operating-income-calculator", "rental-property-expense-calculator"],
+      "faq": [
+        ["How is Net Rental Yield different from Cap Rate?", "They are closely related: Cap Rate divides NOI by the property's current market value or purchase price, whereas Net Rental Yield commonly divides NOI by your total acquisition basis (purchase price plus closing and initial prep costs)."],
+        ["Why is expense drag important when comparing US states?", "A property in a high-property-tax state can look attractive on Gross Yield yet produce a lower Net Yield than a slightly lower-rent property in a low-tax jurisdiction."],
+        ["Should I include mortgage payments in Net Rental Yield?", "No. Rental yield evaluates the property's unleveraged income return. To include mortgage payments and down payment leverage, use the Cash-on-Cash Return Calculator."]
+      ]
+    },
+    {
+      "id": "monthly-rent-calculator",
+      "cat": "renting",
+      "badge": "SPLIT",
+      "name": "Monthly Rent Calculator",
+      "seoTitle": "Monthly Rent Calculator (Roommate Split & Prorated) | Quicktoolls",
+      "seoDesc": "Split monthly rent and shared utilities among roommates, calculate prorated first-month rent by exact move-in days, and see daily/weekly/annual equivalents.",
+      "cardDesc": "Split rent and utilities among roommates, compute prorated move-in rent, and convert monthly rent to daily or weekly rates.",
+      "kw": "monthly rent calculator, prorated rent calculator, roommate rent split, daily rent rate",
+      "intro": "Whether you are moving in mid-month and need to verify a landlord's prorated rent invoice, or splitting monthly rent and utilities with roommates, breaking rent down to exact daily and per-person shares avoids math disputes.",
+      "how": "The calculator divides total monthly rent plus shared utilities by the number of people splitting costs, computes the daily rent rate (Monthly Rent ÷ Days in Month) multiplied by days occupied for exact prorated rent, and converts monthly rent into weekly (× 12 ÷ 52), bi-weekly (× 12 ÷ 26), and annual equivalents.",
+      "assumptions": [
+        "Prorated rent uses the exact calendar days in the selected move-in month (28, 29, 30, or 31 days); some US leases specify a flat 30-day banker's month—check your lease terms.",
+        "Roommate split divides total rent and utilities equally; adjust manually if one bedroom is significantly larger.",
+        "Weekly and bi-weekly equivalents are annualized (Monthly Rent × 12 ÷ 52 or 26)."
+      ],
+      "example": "On a $2,400/month apartment with $240 shared utilities split between 2 roommates, each person pays $1,320/month ($1,200 base rent + $120 utilities). Moving in for 18 days of a 30-day month costs $80.00/day, or $1,440 total ($720 per roommate) in prorated rent.",
+      "related": ["rent-affordability-calculator", "security-deposit-calculator", "rent-increase-calculator", "rent-vs-buy-calculator"],
+      "faq": [
+        ["How is prorated rent calculated in the United States?", "Most landlords divide the monthly rent by the actual number of days in that specific month (28, 29, 30, or 31) and multiply by the number of days you occupy the unit—though some leases use a standardized 30-day month."],
+        ["Why isn't weekly rent simply monthly rent divided by 4?", "Because the average calendar month has 4.333 weeks (52 weeks ÷ 12 months), not 4. Multiplying monthly rent by 12 and dividing by 52 gives the true weekly cost."],
+        ["Should shared utilities be prorated the same way as rent?", "Utility companies bill for actual usage or days of active service starting on the date you transfer the account into your name, rather than via lease proration."]
+      ]
+    }
+  ]
+}
