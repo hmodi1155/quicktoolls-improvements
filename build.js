@@ -1247,7 +1247,7 @@ function build(options) {
   if (base) {
     const urls = [
       { loc: abs(""), lastmod: tools.map((tool) => tool.updated || tool.added || BUILD_DATE).sort().pop(), changefreq: "weekly", priority: "1.0" },
-      ...tools.map((tool) => ({
+      ...tools.filter((tool) => tool.id !== "whatsapp-chat-analyzer").map((tool) => ({
         loc: abs("tools/" + tool.id + "/"),
         lastmod: tool.updated || tool.added || BUILD_DATE,
         changefreq: "monthly",
