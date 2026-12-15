@@ -2546,7 +2546,7 @@ for (const locale of QT_LOCALE_ORDER) {
     // These locale article files are editorially translated and committed as the
     // source of truth. Do not replace them with the English source during build;
     // this keeps future builds from silently regressing article copy.
-    if ((preservedTranslatedArticleLocales.has(locale) && rel.includes("articles/") && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "whatsapp-chat-analyzer/index.html" && fs.existsSync(dest))) continue;
+    if ((preservedTranslatedArticleLocales.has(locale) && rel.includes("articles/") && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "whatsapp-chat-analyzer/index.html" && fs.existsSync(dest)) || (["ar", "es"].includes(locale) && rel === "tools/text-redactor/index.html" && fs.existsSync(dest))) continue;
     fs.writeFileSync(dest, localize(sourceHtml.get(rel), locale, rel), "utf8");
   }
 }
