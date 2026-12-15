@@ -846,3 +846,9 @@ body.ads-enabled .ad-slot { display: block; }
 .redactor-status.error{background:#fef2f2;border-color:#fecaca;color:#991b1b}
 .redactor-status.success{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
 @media(max-width:600px){.redactor-options{grid-template-columns:1fr}.redactor-option{padding:11px 12px}}
+
+.redactor-faq{border:1px solid var(--border);border-radius:14px;background:var(--bg-card);padding:14px 16px;margin:10px 0}
+.redactor-faq summary{font-weight:700;color:var(--text);cursor:pointer}
+.redactor-faq p{margin:12px 0 0;color:var(--text-secondary)}
+.footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:600px){.workspace-card{padding:18px}.footer-bottom nav{width:100%;gap:12px}}
