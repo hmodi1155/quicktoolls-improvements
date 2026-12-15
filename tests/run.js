@@ -482,7 +482,7 @@ check("Arabic tool pages display translated editorial content", () => {
     if (translated && translated.who && !html.includes(escapeHtml(translated.who))) missing.push(tool.id + ": audience");
   }
   assert(missing.length === 0, missing.slice(0, 12).join("; "));
-  return tools.length + " localized detail pages";
+  return routeTools.length + " localized detail pages";
 });
 
 check("related tool links point to real tools", () => {
@@ -607,7 +607,7 @@ check("every tool page has specific metadata, unpadded copy and useful FAQs", ()
       assert((faq.match(/<details>/g) || []).length >= 1, locale + " missing task-specific FAQ for " + tool.id);
     }
   }
-  return tools.length + " tools × 3 languages; title, description, copy and FAQ validated";
+  return routeTools.length + " standard tools × 3 languages; title, description, copy and FAQ validated";
 });
 check("tool search targets and page metadata are distinct", () => {
   const primaryTargets = new Map();
@@ -633,7 +633,7 @@ check("tool search targets and page metadata are distinct", () => {
       descriptions.set(description, tool.id);
     }
   }
-  return primaryTargets.size + " unique primary search phrases and unique titles/descriptions across " + (tools.length * 3) + " tool pages";
+  return primaryTargets.size + " unique primary search phrases; unique titles/descriptions across " + (routeTools.length * 3) + " standard tool pages";
 });
 
 check("every tool page exists", () => {
@@ -749,6 +749,10 @@ check("sitemap and robots are consistent", () => {
   assert(new Set(locs).size === locs.length, "duplicate URLs in sitemap");
   for (const loc of locs) assert(/^https:\/\//.test(loc), "non-absolute URL: " + loc);
   for (const tool of tools) {
+    if (tool.id === "whatsapp-chat-analyzer") {
+      for (const prefix of ["", "ar/", "es/"]) assert(locs.some(loc => loc.endsWith("/" + prefix + "whatsapp-chat-analyzer/")), "sitemap misses standalone WhatsApp Analyzer route " + prefix);
+      continue;
+    }
     assert(locs.some((loc) => loc.endsWith("/articles/" + tool.id + "/")) || ["pdf-merge","pdf-to-jpg","images-to-pdf","compress-image-to-50kb","compress-image-to-100kb","png-to-webp","qr-code-generator","json-formatter","whatsapp-chat-analyzer"].includes(tool.id), "sitemap misses guide for " + tool.id);
     for (const locale of ["ar","es"]) {
       const guideSlug = ({ "pdf-merge":"merge-pdf-files-in-order", "pdf-to-jpg":"convert-pdf-pages-to-jpg", "images-to-pdf":"turn-images-into-one-pdf", "compress-image-to-50kb":"make-image-50kb", "compress-image-to-100kb":"reduce-photo-to-100kb", "png-to-webp":"png-vs-webp-convert", "qr-code-generator":"create-qr-code-that-scans", "json-formatter":"fix-common-json-errors" })[tool.id] || tool.id;
@@ -1241,13 +1245,13 @@ check("Arabic tool pages use localized names and descriptions", () => {
     if (html.indexOf("tool-translations.js") === -1) problems.push(tool.id + ": translation script missing");
   }
   assert(problems.length === 0, problems.slice(0, 8).join("; "));
-  return tools.length + " localized tool pages";
+  return routeTools.length + " localized tool pages";
 });
 
 check("Arabic SEO metadata and structured data match every translated tool", () => {
   const catalog = (translations.ar && translations.ar.tools) || {};
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const entry = catalog[tool.id];
     const html = read("ar/tools/" + tool.id + "/index.html");
     if (!entry) {
@@ -1264,7 +1268,7 @@ check("Arabic SEO metadata and structured data match every translated tool", () 
     if (!app || app.inLanguage !== "ar" || app.name !== textOf(h1) || !/[\u0600-\u06FF]/.test(app.description || "")) problems.push(tool.id + ": WebApplication schema does not match the visible Arabic heading " + JSON.stringify(app));
   }
   assert(problems.length === 0, problems.slice(0, 10).join("; "));
-  return tools.length + " Arabic titles, descriptions and WebApplication schema blocks";
+  return routeTools.length + " Arabic titles, descriptions and WebApplication schema blocks";
 });
 
 check("all tool pages use only English Spanish and Arabic canonicals and hreflang", () => {
@@ -1390,7 +1394,7 @@ check("tool pages carry the right schema and mount point", () => {
     if (html.indexOf(origin) === -1) problems.push(tool.id + ": does not load " + origin);
   }
   assert(problems.length === 0, problems.slice(0, 8).join("; "));
-  return tools.length + " pages";
+  return routeTools.length + " standard pages";
 });
 
 check("every page declares the CSP and loads only local resources", () => {
@@ -1456,9 +1460,18 @@ check("every internal link resolves to a file", () => {
 
 check("tool cards link to the matching tool pages", () => {
   const html = read("index.html");
-  const missing = tools.filter((tool) => html.indexOf('href="tools/' + tool.id + '/"') === -1);
-  assert(missing.length === 0, "home misses " + missing.map((tool) => tool.id).join(", "));
-  return tools.length + " links";
+  const cards = Array.from(html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>/g));
+  const missing = tools.filter((tool) => {
+    const card = cards.find((match) => match[1] === tool.id);
+    if (!card) return true;
+    const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
+    return tool.id === "whatsapp-chat-analyzer"
+      ? href !== "/whatsapp-chat-analyzer/"
+      : !["./tools/" + tool.id + "/", "./tools/" + tool.id + "/index.html", "tools/" + tool.id + "/"].includes(href);
+  });
+  assert(missing.length === 0, "home has missing or incorrect tool routes: " + missing.map((tool) => tool.id).join(", "));
+  assert(cards.length === tools.length, "home card count does not match the tool registry");
+  return cards.length + " links, including the standalone WhatsApp Analyzer";
 });
 
 /* ------------------------------------------------------------------ *
@@ -1467,7 +1480,7 @@ check("tool cards link to the matching tool pages", () => {
 console.log("\n[5/6] Security and privacy");
 
 check("no network calls in the runtime", () => {
-  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js"];
+  const files = ["registry.js", "tools.js", "tools2.js", "tools3.js", "tools4.js", "tools5.js", "app.js", "page.js", "ui.js", "theme.js", "studio.js", "assets/js/text-redactor.js"];
   const problems = [];
   for (const file of files) {
     const code = read(file);
