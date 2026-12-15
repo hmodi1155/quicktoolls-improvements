@@ -1,5 +1,6 @@
 name: Import complete Quicktoolls site
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
