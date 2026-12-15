@@ -2536,7 +2536,16 @@ for (const locale of QT_LOCALE_ORDER) {
         }
       });
     } else {
-      fs.cpSync(source, destination, { recursive: true });
+      fs.cpSync(source, destination, {
+        recursive: true,
+        filter: (entry) => {
+          const relative = path.relative(source, entry).split(path.sep).join("/");
+          // The Text Redactor has separately authored EN/AR/ES pages. Do not
+          // overwrite the translated AR/ES files with the English source copy.
+          if (folder === "tools" && (relative === "text-redactor" || relative.startsWith("text-redactor/"))) return false;
+          return true;
+        }
+      });
     }
   }
 
