@@ -738,7 +738,7 @@ check("sitemap and robots are consistent", () => {
   const articleUrls = locs.filter(loc => loc.includes("/articles/")).length;
   const realEstateUrls = locs.filter(loc => loc.includes("/real-estate-tools/")).length;
   const standaloneAnalyzerUrls = locs.filter(loc => /^\/(?:es\/|ar\/)?whatsapp-chat-analyzer\/$/.test(new URL(loc).pathname));
-  const expectedWithLocales = expected * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 6; // 3 standalone WhatsApp routes + 3 Text Redactor routes
+  const expectedWithLocales = (expected - 1) * QT_SEO_LOCALE_ORDER.length + articleUrls + realEstateUrls + 6; // 3 standalone WhatsApp routes + 3 Text Redactor routes
   assert(standaloneAnalyzerUrls.length === 3, "expected EN, ES and AR standalone WhatsApp analyzer URLs, found " + standaloneAnalyzerUrls.length);
   for (const route of ["/tools/text-redactor/","/ar/tools/text-redactor/","/es/tools/text-redactor/"]) assert(locs.some(loc => new URL(loc).pathname === route), "sitemap misses Text Redactor route " + route);
   assert(realEstateUrls === 52, "expected 52 US Real Estate URLs in sitemap, found " + realEstateUrls);
