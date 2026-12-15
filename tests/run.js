@@ -1511,18 +1511,19 @@ check("every internal link resolves to a file", () => {
 
 check("tool cards link to the matching tool pages", () => {
   const html = read("index.html");
+  const catalog = JSON.parse(read("data/tools-catalog.json"));
   const cards = Array.from(html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>/g));
-  const missing = tools.filter((tool) => {
-    const card = cards.find((match) => match[1] === tool.id);
+  const missing = catalog.tools.filter((tool) => {
+    const card = cards.find((match) => match[1] === tool.slug);
     if (!card) return true;
     const href = (card[0].match(/href="([^"]+)"/) || [])[1] || "";
-    return tool.id === "whatsapp-chat-analyzer"
+    return tool.slug === "whatsapp-chat-analyzer"
       ? href !== "./whatsapp-chat-analyzer/"
-      : !["./tools/" + tool.id + "/", "./tools/" + tool.id + "/index.html", "tools/" + tool.id + "/"].includes(href);
+      : !["./tools/" + tool.slug + "/", "./tools/" + tool.slug + "/index.html"].includes(href);
   });
-  assert(missing.length === 0, "home has missing or incorrect tool routes: " + missing.map((tool) => tool.id).join(", "));
-  assert(cards.length === tools.length, "home card count does not match the tool registry");
-  return cards.length + " links, including the standalone WhatsApp Analyzer";
+  assert(missing.length === 0, "home has missing or incorrect tool routes: " + missing.map((tool) => tool.slug).join(", "));
+  assert(cards.length === catalog.tools.length, "home card count does not match the 83-entry homepage catalog");
+  return cards.length + " links, including Text Redactor and standalone WhatsApp Analyzer";
 });
 
 /* ------------------------------------------------------------------ *
