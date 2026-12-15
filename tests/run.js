@@ -643,6 +643,21 @@ check("every tool page exists", () => {
   return routeTools.length + " standard pages + 3 standalone WhatsApp routes";
 });
 
+check("localized Text Redactor pages are preserved by the locale build", () => {
+  const builder = read("scripts/build-locales.js");
+  assert(builder.includes('relative === "text-redactor"'), "locale copy does not protect the custom Text Redactor directory");
+  for (const [locale, file, phrase] of [
+    ["ar", "ar/tools/text-redactor/index.html", "إخفاء البيانات"],
+    ["es", "es/tools/text-redactor/index.html", "Ocultar datos"]
+  ]) {
+    const html = read(file);
+    assert(html.includes('<html lang="' + locale + '"'), file + " has wrong language");
+    assert(html.includes(phrase), file + " lost its translated content");
+    assert(html.includes('hreflang="' + locale + '"'), file + " is missing its locale alternate");
+  }
+  return "custom Arabic and Spanish pages protected";
+});
+
 check("every category page exists", () => {
   for (const key of catKeys) assert(exists("categories/" + key + "/index.html"), "missing category " + key);
   assert(exists("categories/index.html"), "missing categories index");
