@@ -1026,7 +1026,7 @@ check("standalone WhatsApp Analyzer pages keep localized metadata and structured
   for (const [locale, prefix] of [["en", ""], ["ar", "ar/"], ["es", "es/"]]) {
     const html = read(prefix + "whatsapp-chat-analyzer/index.html");
     assert(html.includes('<html lang="' + locale + '"'), prefix + " WhatsApp page has wrong language");
-    assert((html.match(/<h1\\b/g) || []).length === 1, prefix + " WhatsApp page must have one H1");
+    assert((html.match(/<h1\b/g) || []).length === 1, prefix + " WhatsApp page must have one H1");
     assert(html.includes('rel="canonical"'), prefix + " WhatsApp page has no canonical");
     assert(html.includes('"@type": "WebApplication"') || html.includes('"@type":"WebApplication"'), prefix + " WhatsApp page has no WebApplication schema");
     assert(html.includes('"@type": "FAQPage"') || html.includes('"@type":"FAQPage"'), prefix + " WhatsApp page has no FAQ schema");
