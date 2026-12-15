@@ -81,6 +81,7 @@ console.log("[1/6] Registry and content");
 
 const registry = load(ROOT);
 const tools = registry.tools.filter((tool) => tool.status !== "draft" && tool.status !== "hidden");
+const routeTools = tools.filter((tool) => tool.id !== "whatsapp-chat-analyzer");
 const cats = registry.catInfo;
 const content = registry.content;
 const pages = registry.pages;
@@ -452,7 +453,7 @@ check("Arabic FAQ questions and answers contain no Spanish leftovers", () => {
 
 check("localized SEO introductions use the correct language", () => {
   for (const locale of ["ar", "es"]) {
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const html = read(locale + "/tools/" + tool.id + "/index.html");
       const intro = (html.match(/<p data-seo-intro>([\s\S]*?)<\/p>/) || [])[1] || "";
       assert(textOf(intro).length >= 30, locale + " SEO intro missing for " + tool.id);
@@ -471,7 +472,7 @@ check("localized SEO introductions use the correct language", () => {
 });
 check("Arabic tool pages display translated editorial content", () => {
   const missing = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const file = "ar/tools/" + tool.id + "/index.html";
     assert(exists(file), "missing Arabic route: " + file);
     const html = read(file);
@@ -587,7 +588,7 @@ check("new template tool cards use the correct localized names and descriptions"
 
 check("every tool page has specific metadata, unpadded copy and useful FAQs", () => {
   for (const locale of ["en", "ar", "es"]) {
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
       const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
@@ -619,7 +620,7 @@ check("tool search targets and page metadata are distinct", () => {
   for (const locale of ["en", "ar", "es"]) {
     const titles = new Map();
     const descriptions = new Map();
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const file = (locale === "en" ? "" : locale + "/") + "tools/" + tool.id + "/index.html";
       const html = read(file);
       const title = ((html.split("<title>")[1] || "").split("</title>")[0] || "").replace(/&amp;/g, "&").trim().toLowerCase();
@@ -636,9 +637,10 @@ check("tool search targets and page metadata are distinct", () => {
 });
 
 check("every tool page exists", () => {
-  const missing = tools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
+  const missing = routeTools.filter((tool) => !exists("tools/" + tool.id + "/index.html"));
   assert(missing.length === 0, "missing: " + missing.map((tool) => tool.id).join(", "));
-  return tools.length + " pages";
+  for (const locale of ["", "ar/", "es/"]) assert(exists(locale + "whatsapp-chat-analyzer/index.html"), "missing standalone WhatsApp Analyzer route: " + locale);
+  return routeTools.length + " standard pages + 3 standalone WhatsApp routes";
 });
 
 check("every category page exists", () => {
@@ -835,7 +837,7 @@ check("Arabic and Spanish pages render every tool-specific translated FAQ", () =
   const problems = [];
   for (const locale of ["ar", "es"]) {
     const catalog = contentTranslations[locale] || {};
-    for (const tool of tools) {
+    for (const tool of routeTools) {
       const entry = catalog[tool.id];
       const html = read(locale + "/tools/" + tool.id + "/index.html");
       if (!entry || !Array.isArray(entry.faq) || entry.faq.length < content[tool.id].faq.length) {
@@ -970,7 +972,10 @@ const htmlPages = [
   { file: "tools/text-redactor/index.html", label: "text-redactor", canonical: true },
   { file: "ar/tools/text-redactor/index.html", label: "ar:text-redactor", canonical: true },
   { file: "es/tools/text-redactor/index.html", label: "es:text-redactor", canonical: true },
-  ...tools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
+  ...routeTools.map((tool) => ({ file: "tools/" + tool.id + "/index.html", label: tool.id, canonical: true, tool })),
+  { file: "whatsapp-chat-analyzer/index.html", label: "whatsapp-analyzer", canonical: true },
+  { file: "ar/whatsapp-chat-analyzer/index.html", label: "ar:whatsapp-analyzer", canonical: true },
+  { file: "es/whatsapp-chat-analyzer/index.html", label: "es:whatsapp-analyzer", canonical: true },
   ...catKeys.map((key) => ({ file: "categories/" + key + "/index.html", label: "category:" + key, canonical: true })),
   { file: "categories/index.html", label: "categories", canonical: true },
   ...Object.keys(pages).map((key) => ({ file: "pages/" + key + "/index.html", label: "page:" + key, canonical: true })),
@@ -1106,7 +1111,7 @@ check("Arabic and Spanish category pages have unique localized editorial content
 check("Arabic structured data follows visible names and category counts", () => {
   const files = ["ar/index.html", "ar/categories/index.html"]
     .concat(catKeys.map(key => "ar/categories/" + key + "/index.html"))
-    .concat(tools.map(tool => "ar/tools/" + tool.id + "/index.html"));
+    .concat(routeTools.map(tool => "ar/tools/" + tool.id + "/index.html"));
   const forbidden = ["PDF Tools", "Home", "Categories", "Merge PDF Files", "Use "];
   const problems = [];
   for (const file of files) {
@@ -1228,7 +1233,7 @@ check("Arabic and Spanish PDF pages translate privacy, FAQs, footer and update d
 check("Arabic tool pages use localized names and descriptions", () => {
   const catalog = (translations.ar && translations.ar.tools) || {};
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const entry = catalog[tool.id];
     const html = read("ar/tools/" + tool.id + "/index.html");
     if (!entry || html.indexOf(entry[0]) === -1) problems.push(tool.id + ": name missing");
@@ -1267,7 +1272,7 @@ check("all tool pages use only English Spanish and Arabic canonicals and hreflan
   const base = String(cfg.baseUrl || "").replace(/\/+$/, "");
   const retired = ["bn","de","fr","hi","id","ja","ko","pt","ru","tr","ur","zh"];
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const route = "tools/" + tool.id + "/";
     for (const locale of ["en","ar","es"]) {
       const prefix = locale === "en" ? "" : locale + "/";
@@ -1374,7 +1379,7 @@ check("Hindi translations cover PDF, OCR, HEIC and newer image tool messages", (
 
 check("tool pages carry the right schema and mount point", () => {
   const problems = [];
-  for (const tool of tools) {
+  for (const tool of routeTools) {
     const html = read("tools/" + tool.id + "/index.html");
     if (html.indexOf('data-tool="' + tool.id + '"') === -1) problems.push(tool.id + ": missing data-tool");
     if (html.indexOf('"@type":"WebApplication"') === -1) problems.push(tool.id + ": missing WebApplication");
