@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word & Character Counter Online — Live Text Metrics | QuickToolls</title>
+  <meta name="description" content="Count words, characters with and without spaces, sentences, reading time, and top keyword density in your browser.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/word-counter/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/tools/word-counter/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../tools/word-counter/index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../../index.html#all-tools" class="active">All Tools</a>
+        <a href="../../real-estate-tools/index.html" class="">Real Estate</a>
+        <a href="../../articles/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="../../tools/word-counter/index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/tools/word-counter/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span>/</span><span>Text Tools</span><span>/</span><span>Word & Character Counter</span>
+    </nav>
+    <div class="tool-page-head">
+      <h1>Word & Character Counter</h1>
+      <p>Analyze words, characters, sentences, paragraphs, reading duration, and keyword frequency locally.</p>
+    </div>
+    <section class="workspace-card">
+      <div class="stats-bar">
+        <div class="stat-tile"><span class="stat-value" id="statWords">0</span><span class="stat-label">Words</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statChars">0</span><span class="stat-label">Characters</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statCharsNoSpace">0</span><span class="stat-label">No Spaces</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statSentences">0</span><span class="stat-label">Sentences</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statParagraphs">0</span><span class="stat-label">Paragraphs</span></div>
+        <div class="stat-tile"><span class="stat-value" id="statReadTime">0 min</span><span class="stat-label">Reading Time</span></div>
+      </div>
+      <textarea id="wcInput" class="tool-textarea" placeholder="Paste or start typing your text here..."></textarea>
+      <div class="tool-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopy">Copy Text</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnTrim">Clean Spaces</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnUpper">UPPERCASE</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnLower">lowercase</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnDownload">Download .TXT</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClear">Clear</button>
+        </div>
+        <span class="privacy-pill">&#10003; Processed locally</span>
+      </div>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);"><strong style="display:block;margin-bottom:8px;font-size:0.92rem;">Top Keyword Density</strong><div id="keywordList" style="display:flex;flex-wrap:wrap;gap:8px;"></div></div>
+    </section>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+    <article class="editorial-card prose">
+      <h2>Recommended Content Lengths</h2><p>Keep SEO titles between 50–60 characters, meta descriptions around 145–158 characters, and comprehensive how-to guides above 800 words for strong search visibility.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 free client-side browser tools &amp; 45 real estate calculators. Zero file uploads, zero sign-ups, instant results.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF &amp; Image Suite</h4>
+          <ul>
+            <li><a href="../../tools/image-tool/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/pdf-merge/index.html">Merge PDF</a></li>
+            <li><a href="../../tools/compress-pdf-to-200kb/index.html">Compress PDF to 200KB</a></li>
+            <li><a href="../../tools/heic-to-jpg/index.html">HEIC to JPG Converter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Text &amp; Developer</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/text-diff/index.html">Text Diff Checker</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+            <li><a href="../../tools/checklist/index.html">Online Checklist Creator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Time &amp; Real Estate</h4>
+          <ul>
+            <li><a href="../../tools/business-days/index.html">Business Days Calculator</a></li>
+            <li><a href="../../tools/date-calculator/index.html">Online Date Calculator</a></li>
+            <li><a href="../../real-estate-tools/homeowners-insurance-calculator/index.html">Homeowners Insurance Calc</a></li>
+            <li><a href="../../real-estate-tools/index.html">All 45 Real Estate Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../articles/index.html">Guides &amp; Articles</a></li>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>100% Client-Side Browser Execution &bull; EN / AR / ES</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/word-counter.js"></script>
+</body>
+</html>

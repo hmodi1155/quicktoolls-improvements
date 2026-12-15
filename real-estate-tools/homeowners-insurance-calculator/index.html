@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homeowners Insurance Cost Estimator & Monthly Calculator | QuickToolls</title>
+  <meta name="description" content="Estimate annual and monthly homeowners insurance premiums by home value, deductible, and regional risk factor locally in your browser.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/real-estate-tools/homeowners-insurance-calculator/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/real-estate-tools/homeowners-insurance-calculator/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/real-estate-tools/homeowners-insurance-calculator/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../real-estate-tools/homeowners-insurance-calculator/index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../../index.html#all-tools" class="active">All Tools</a>
+        <a href="../../real-estate-tools/index.html" class="">Real Estate</a>
+        <a href="../../articles/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="../../real-estate-tools/homeowners-insurance-calculator/index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span>/</span><span>Real Estate</span><span>/</span><span>Homeowners Insurance Calculator</span>
+    </nav>
+    <div class="tool-page-head">
+      <h1>Homeowners Insurance Calculator</h1>
+      <p>Estimate annual and monthly homeowners insurance premiums based on property value, deductible choice, and regional risk level.</p>
+    </div>
+    <section class="workspace-card">
+      <div class="stats-bar">
+        <div class="stat-tile"><span class="stat-value" id="hiMonthly">$0</span><span class="stat-label">Estimated Monthly</span></div>
+        <div class="stat-tile"><span class="stat-value" id="hiAnnual">$0</span><span class="stat-label">Estimated Annual</span></div>
+        <div class="stat-tile"><span class="stat-value" id="hiCoverage">$0</span><span class="stat-label">Suggested Dwelling (80%)</span></div>
+      </div>
+      <div class="controls-grid">
+        <div class="control-field"><label for="hiHomeValue">Home Replacement Value ($)</label><input type="number" id="hiHomeValue" value="380000" min="50000" step="10000"></div>
+        <div class="control-field"><label for="hiRate">Base Annual Rate (% of Value)</label><input type="number" id="hiRate" value="0.55" min="0.1" max="3.0" step="0.05"></div>
+        <div class="control-field"><label for="hiDeductible">Deductible ($)</label><select id="hiDeductible"><option value="500">$500 (Higher Premium)</option><option value="1000" selected>$1,000 (Standard)</option><option value="1500">$1,500</option><option value="2500">$2,500 (Lower Premium)</option></select></div>
+        <div class="control-field"><label for="hiRisk">Regional Weather Risk</label><select id="hiRisk"><option value="0.85">Low Risk Region</option><option value="1.0" selected>Average National Risk</option><option value="1.35">Elevated Storm / Wildfire Risk</option></select></div>
+      </div>
+    </section>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+    <article class="editorial-card prose">
+      <h2>How Homeowners Insurance Estimates Are Calculated</h2>
+      <p>Annual homeowners insurance typically ranges between <strong>0.35% and 0.90%</strong> of a home's rebuild value depending on state weather exposure, roof age, and deductible selection. Raising your deductible from $1,000 to $2,500 frequently lowers annual premiums by 10%–15%.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 free client-side browser tools &amp; 45 real estate calculators. Zero file uploads, zero sign-ups, instant results.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF &amp; Image Suite</h4>
+          <ul>
+            <li><a href="../../tools/image-tool/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/pdf-merge/index.html">Merge PDF</a></li>
+            <li><a href="../../tools/compress-pdf-to-200kb/index.html">Compress PDF to 200KB</a></li>
+            <li><a href="../../tools/heic-to-jpg/index.html">HEIC to JPG Converter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Text &amp; Developer</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/text-diff/index.html">Text Diff Checker</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+            <li><a href="../../tools/checklist/index.html">Online Checklist Creator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Time &amp; Real Estate</h4>
+          <ul>
+            <li><a href="../../tools/business-days/index.html">Business Days Calculator</a></li>
+            <li><a href="../../tools/date-calculator/index.html">Online Date Calculator</a></li>
+            <li><a href="../../real-estate-tools/homeowners-insurance-calculator/index.html">Homeowners Insurance Calc</a></li>
+            <li><a href="../../real-estate-tools/index.html">All 45 Real Estate Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../articles/index.html">Guides &amp; Articles</a></li>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>100% Client-Side Browser Execution &bull; EN / AR / ES</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/homeowners-insurance.js"></script>
+</body>
+</html>

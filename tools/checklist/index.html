@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Checklist Maker & Printable To-Do Creator | QuickToolls</title>
+  <meta name="description" content="Create, check off, print, and export interactive task checklists locally in your browser with no sign-up required.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="canonical" href="https://quicktoolls.com/tools/checklist/">
+  <link rel="alternate" hreflang="en" href="https://quicktoolls.com/tools/checklist/">
+  <link rel="alternate" hreflang="ar" href="https://quicktoolls.com/ar/tools/checklist/">
+  <link rel="alternate" hreflang="x-default" href="https://quicktoolls.com/tools/checklist/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body data-root="../../">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../tools/checklist/index.html" class="brand" aria-label="QuickToolls Home">
+        <img src="../../assets/img/favicon.svg" alt="QuickToolls Logo" class="brand-logo" width="36" height="36">
+        <span>Quick<span class="brand-accent">Toolls</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../../index.html#all-tools" class="active">All Tools</a>
+        <a href="../../real-estate-tools/index.html" class="">Real Estate</a>
+        <a href="../../articles/index.html" class="">Guides</a>
+        <a href="../../about.html" class="">About</a>
+        <a href="../../contact.html" class="">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" aria-label="Language Switcher">
+          <a href="../../tools/checklist/index.html" class="active" hreflang="en">EN</a>
+          <a href="../../ar/tools/checklist/index.html" class="" hreflang="ar">AR</a>
+          <a href="../../es/index.html" class="" hreflang="es">ES</a>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container-narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span>/</span><span>Productivity</span><span>/</span><span>Online Checklist Creator</span>
+    </nav>
+    <div class="tool-page-head">
+      <h1>Online Checklist Creator</h1>
+      <p>Organize daily tasks, packing lists, or project launch steps. Everything saves automatically in your browser.</p>
+    </div>
+    <section class="workspace-card">
+      <div class="stats-bar">
+        <div class="stat-tile"><span class="stat-value" id="chkTotal">0</span><span class="stat-label">Total Tasks</span></div>
+        <div class="stat-tile"><span class="stat-value" id="chkDone">0</span><span class="stat-label">Completed</span></div>
+        <div class="stat-tile"><span class="stat-value" id="chkPct">0%</span><span class="stat-label">Progress</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:16px;">
+        <input type="text" id="chkNewItem" class="hero-search-input" style="padding-inline-start:18px;border-radius:12px;" placeholder="Add a new checklist item and press Enter...">
+        <button type="button" class="btn btn-primary btn-sm" id="chkAddBtn">Add Task</button>
+      </div>
+      <ul id="chkList" style="list-style:none;margin:0;padding:0;display:grid;gap:8px;"></ul>
+      <div class="tool-toolbar">
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline btn-sm" id="chkExport">Export .TXT</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print List</button>
+          <button type="button" class="btn btn-outline btn-sm" id="chkClearDone">Clear Completed</button>
+        </div>
+        <span class="privacy-pill">&#10003; Auto-saved locally in this browser</span>
+      </div>
+    </section>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+    <article class="editorial-card prose">
+      <h2>Simple, Distraction-Free Task Lists</h2><p>Your checklist persists in your browser's local storage so it stays ready when you reopen the tab—with zero account creation and clean one-click printing or text export.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../../index.html" class="brand">
+            <img src="../../assets/img/favicon.svg" alt="" class="brand-logo" width="34" height="34">
+            <span>Quick<span class="brand-accent">Toolls</span></span>
+          </a>
+          <p>83 free client-side browser tools &amp; 45 real estate calculators. Zero file uploads, zero sign-ups, instant results.</p>
+        </div>
+        <div class="footer-col">
+          <h4>PDF &amp; Image Suite</h4>
+          <ul>
+            <li><a href="../../tools/image-tool/index.html">Image Compressor &amp; WebP</a></li>
+            <li><a href="../../tools/pdf-merge/index.html">Merge PDF</a></li>
+            <li><a href="../../tools/compress-pdf-to-200kb/index.html">Compress PDF to 200KB</a></li>
+            <li><a href="../../tools/heic-to-jpg/index.html">HEIC to JPG Converter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Text &amp; Developer</h4>
+          <ul>
+            <li><a href="../../tools/word-counter/index.html">Word &amp; Character Counter</a></li>
+            <li><a href="../../tools/text-diff/index.html">Text Diff Checker</a></li>
+            <li><a href="../../tools/json-formatter/index.html">JSON Formatter &amp; Validator</a></li>
+            <li><a href="../../tools/checklist/index.html">Online Checklist Creator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Time &amp; Real Estate</h4>
+          <ul>
+            <li><a href="../../tools/business-days/index.html">Business Days Calculator</a></li>
+            <li><a href="../../tools/date-calculator/index.html">Online Date Calculator</a></li>
+            <li><a href="../../real-estate-tools/homeowners-insurance-calculator/index.html">Homeowners Insurance Calc</a></li>
+            <li><a href="../../real-estate-tools/index.html">All 45 Real Estate Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="../../articles/index.html">Guides &amp; Articles</a></li>
+            <li><a href="../../about.html">About QuickToolls</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QuickToolls (quicktoolls.com). All rights reserved.</span>
+        <span>100% Client-Side Browser Execution &bull; EN / AR / ES</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script src="../../assets/js/checklist.js"></script>
+</body>
+</html>

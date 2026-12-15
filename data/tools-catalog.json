@@ -1,0 +1,1646 @@
+{
+  "site_name": "QuickToolls",
+  "domain": "https://quicktoolls.com",
+  "total_core_tools": 83,
+  "total_real_estate_tools": 45,
+  "tools": [
+    {
+      "slug": "pdf-merge",
+      "category": "pdf",
+      "badge": "PDF",
+      "en": {
+        "title": "Merge PDF",
+        "desc": "Combine multiple PDF files into one document in order."
+      },
+      "ar": {
+        "title": "دمج ملفات PDF",
+        "desc": "ادمج عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره."
+      },
+      "es": {
+        "title": "Unir PDF",
+        "desc": "Combina varios archivos PDF en un solo documento."
+      }
+    },
+    {
+      "slug": "pdf-split-by-size",
+      "category": "pdf",
+      "badge": "PDF",
+      "en": {
+        "title": "Split PDF by Size",
+        "desc": "Split large PDFs into smaller parts by target MB size."
+      },
+      "ar": {
+        "title": "تقسيم PDF حسب الحجم",
+        "desc": "قسّم ملفات PDF الكبيرة إلى أجزاء أصغر حسب الحجم المطلوب."
+      },
+      "es": {
+        "title": "Dividir PDF por tamaño",
+        "desc": "Divide archivos PDF grandes en partes más pequeñas."
+      }
+    },
+    {
+      "slug": "pdf-extract-pages",
+      "category": "pdf",
+      "badge": "PDF",
+      "en": {
+        "title": "Extract PDF Pages",
+        "desc": "Save specific pages from any PDF as a clean new file."
+      },
+      "ar": {
+        "title": "استخراج صفحات PDF",
+        "desc": "استخرج صفحات محددة من أي ملف PDF واحفظها في ملف مستقل."
+      },
+      "es": {
+        "title": "Extraer páginas PDF",
+        "desc": "Extrae páginas específicas de cualquier documento PDF."
+      }
+    },
+    {
+      "slug": "pdf-organize-pages",
+      "category": "pdf",
+      "badge": "PDF",
+      "en": {
+        "title": "Organize PDF Pages",
+        "desc": "Reorder, rotate, or delete PDF pages visually in browser."
+      },
+      "ar": {
+        "title": "ترتيب صفحات PDF",
+        "desc": "أعد ترتيب أو تدوير أو حذف صفحات PDF بسهولة داخل متصفحك."
+      },
+      "es": {
+        "title": "Organizar páginas PDF",
+        "desc": "Reordena, rota o elimina páginas de un PDF fácilmente."
+      }
+    },
+    {
+      "slug": "compress-pdf-to-100kb",
+      "category": "pdf",
+      "badge": "100K",
+      "en": {
+        "title": "Compress PDF to 100KB",
+        "desc": "Shrink PDF documents under 100 KB for portals and forms."
+      },
+      "ar": {
+        "title": "ضغط PDF إلى 100 كيلوبايت",
+        "desc": "قلّل حجم ملف PDF لأقل من 100 كيلوبايت لقبوله في المنصات."
+      },
+      "es": {
+        "title": "Comprimir PDF a 100KB",
+        "desc": "Reduce archivos PDF a menos de 100 KB para formularios."
+      }
+    },
+    {
+      "slug": "compress-pdf-to-200kb",
+      "category": "pdf",
+      "badge": "200K",
+      "en": {
+        "title": "Compress PDF to 200KB",
+        "desc": "Optimize PDF size under 200 KB while preserving clarity."
+      },
+      "ar": {
+        "title": "ضغط PDF إلى 200 كيلوبايت",
+        "desc": "اضغط ملفات PDF لأقل من 200 كيلوبايت مع الحفاظ على الوضوح."
+      },
+      "es": {
+        "title": "Comprimir PDF a 200KB",
+        "desc": "Optimiza el tamaño de tu PDF por debajo de 200 KB."
+      }
+    },
+    {
+      "slug": "sign-pdf",
+      "category": "pdf",
+      "badge": "SIGN",
+      "en": {
+        "title": "Sign PDF",
+        "desc": "Draw or type your signature and place it onto any PDF."
+      },
+      "ar": {
+        "title": "توقيع ملفات PDF",
+        "desc": "أضف توقيعك الإلكتروني مباشرة على مستندات PDF دون طباعة."
+      },
+      "es": {
+        "title": "Firmar PDF",
+        "desc": "Dibuja o escribe tu firma y colócala en cualquier PDF."
+      }
+    },
+    {
+      "slug": "ocr-pdf",
+      "category": "pdf",
+      "badge": "OCR",
+      "en": {
+        "title": "OCR PDF",
+        "desc": "Extract searchable text from scanned PDF pages locally."
+      },
+      "ar": {
+        "title": "استخراج النص من PDF (OCR)",
+        "desc": "حوّل ملفات PDF المصوّرة إلى نصوص قابلة للنسخ والبحث."
+      },
+      "es": {
+        "title": "OCR PDF",
+        "desc": "Extrae texto editable de documentos PDF escaneados."
+      }
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "category": "pdf",
+      "badge": "JPG",
+      "en": {
+        "title": "PDF to JPG",
+        "desc": "Export every PDF page as crisp high-resolution JPG images."
+      },
+      "ar": {
+        "title": "تحويل PDF إلى صور JPG",
+        "desc": "حوّل صفحات ملف PDF إلى صور JPG عالية الدقة فوراً."
+      },
+      "es": {
+        "title": "PDF a JPG",
+        "desc": "Convierte páginas de un archivo PDF en imágenes JPG."
+      }
+    },
+    {
+      "slug": "images-to-pdf",
+      "category": "pdf",
+      "badge": "IMG",
+      "en": {
+        "title": "Images to PDF",
+        "desc": "Turn JPG, PNG, and WebP photos into a single PDF file."
+      },
+      "ar": {
+        "title": "تحويل الصور إلى PDF",
+        "desc": "اجمع صور JPG وPNG وWebP في ملف PDF واحد مرتب."
+      },
+      "es": {
+        "title": "Imágenes a PDF",
+        "desc": "Convierte fotos JPG, PNG o WebP en un archivo PDF."
+      }
+    },
+    {
+      "slug": "pdf-watermark",
+      "category": "pdf",
+      "badge": "WM",
+      "en": {
+        "title": "PDF Watermark",
+        "desc": "Stamp text or logo watermarks across PDF pages."
+      },
+      "ar": {
+        "title": "إضافة علامة مائية لـ PDF",
+        "desc": "أضف علامة مائية نصية أو شعاراً لحماية مستندات PDF."
+      },
+      "es": {
+        "title": "Marca de agua PDF",
+        "desc": "Agrega marcas de agua personalizadas a tus archivos PDF."
+      }
+    },
+    {
+      "slug": "pdf-page-numbers",
+      "category": "pdf",
+      "badge": "123",
+      "en": {
+        "title": "PDF Page Numbers",
+        "desc": "Add customizable page numbering and skip cover pages."
+      },
+      "ar": {
+        "title": "ترقيم صفحات PDF",
+        "desc": "أضف أرقام الصفحات لملفات PDF مع خيار تخطي الغلاف."
+      },
+      "es": {
+        "title": "Numerar páginas PDF",
+        "desc": "Añade números de página a tus documentos PDF."
+      }
+    },
+    {
+      "slug": "pdf-flattener",
+      "category": "pdf",
+      "badge": "FLT",
+      "en": {
+        "title": "PDF Flattener",
+        "desc": "Flatten interactive PDF forms and annotations safely."
+      },
+      "ar": {
+        "title": "تسطيح ملفات PDF",
+        "desc": "دمج الحقول والتعليقات داخل PDF لمنع تعديلها لاحقاً."
+      },
+      "es": {
+        "title": "Aplanar PDF",
+        "desc": "Aplana formularios y anotaciones interactivas en PDF."
+      }
+    },
+    {
+      "slug": "pdf-metadata-remover",
+      "category": "pdf",
+      "badge": "META",
+      "en": {
+        "title": "PDF Metadata Remover",
+        "desc": "Strip author, software, and hidden metadata from PDFs."
+      },
+      "ar": {
+        "title": "حذف بيانات PDF الوصفية",
+        "desc": "احذف معلومات المؤلف والبيانات المخفية من ملف PDF لخصوصية أكبر."
+      },
+      "es": {
+        "title": "Eliminar metadatos PDF",
+        "desc": "Borra metadatos ocultos y datos de autor de tus PDF."
+      }
+    },
+    {
+      "slug": "image-tool",
+      "category": "image",
+      "badge": "IMG",
+      "en": {
+        "title": "Image Compressor & Studio",
+        "desc": "Compress, resize, and convert PNG, JPG, and WebP locally."
+      },
+      "ar": {
+        "title": "استوديو وضغط الصور",
+        "desc": "اضغط الصور وعدّل أبعادها وحوّلها إلى WebP أو JPG محلياً."
+      },
+      "es": {
+        "title": "Compresor de Imágenes",
+        "desc": "Comprime, redimensiona y convierte imágenes en tu navegador."
+      }
+    },
+    {
+      "slug": "compress-image-to-50kb",
+      "category": "image",
+      "badge": "50K",
+      "en": {
+        "title": "Compress Image to 50KB",
+        "desc": "Hit exact 50 KB photo limits for IDs and official portals."
+      },
+      "ar": {
+        "title": "ضغط الصورة إلى 50 كيلوبايت",
+        "desc": "صغّر حجم صورتك لأقل من 50 كيلوبايت لمتطلبات النماذج الرسمية."
+      },
+      "es": {
+        "title": "Comprimir imagen a 50KB",
+        "desc": "Ajusta tus fotos por debajo de 50 KB para trámites."
+      }
+    },
+    {
+      "slug": "compress-image-to-100kb",
+      "category": "image",
+      "badge": "100K",
+      "en": {
+        "title": "Compress Image to 100KB",
+        "desc": "Reduce JPG or PNG files under 100 KB with crisp quality."
+      },
+      "ar": {
+        "title": "ضغط الصورة إلى 100 كيلوبايت",
+        "desc": "قلّل حجم صور JPG وPNG لأقل من 100 كيلوبايت بجودة عالية."
+      },
+      "es": {
+        "title": "Comprimir imagen a 100KB",
+        "desc": "Reduce imágenes a menos de 100 KB manteniendo calidad."
+      }
+    },
+    {
+      "slug": "png-to-webp",
+      "category": "image",
+      "badge": "WEBP",
+      "en": {
+        "title": "PNG to WebP Converter",
+        "desc": "Convert PNG/JPG into fast WebP files to boost page speed."
+      },
+      "ar": {
+        "title": "تحويل الصور إلى WebP",
+        "desc": "حوّل صور PNG وJPG إلى صيغة WebP لتسريع موقعك."
+      },
+      "es": {
+        "title": "PNG a WebP",
+        "desc": "Convierte imágenes PNG y JPG a formato ligero WebP."
+      }
+    },
+    {
+      "slug": "heic-to-jpg",
+      "category": "image",
+      "badge": "HEIC",
+      "en": {
+        "title": "HEIC to JPG Converter",
+        "desc": "Convert iPhone HEIC photos to universal JPG locally."
+      },
+      "ar": {
+        "title": "تحويل HEIC إلى JPG",
+        "desc": "حوّل صور الآيفون HEIC إلى JPG متوافقة مع كل الأجهزة."
+      },
+      "es": {
+        "title": "HEIC a JPG",
+        "desc": "Convierte fotos HEIC de iPhone a JPG al instante."
+      }
+    },
+    {
+      "slug": "avif-to-jpg",
+      "category": "image",
+      "badge": "AVIF",
+      "en": {
+        "title": "AVIF to JPG Converter",
+        "desc": "Turn modern AVIF images into widely supported JPG/PNG."
+      },
+      "ar": {
+        "title": "تحويل AVIF إلى JPG",
+        "desc": "حوّل صور AVIF إلى صيغة JPG أو PNG بسهولة."
+      },
+      "es": {
+        "title": "AVIF a JPG",
+        "desc": "Transforma archivos AVIF en imágenes JPG compatibles."
+      }
+    },
+    {
+      "slug": "image-resizer",
+      "category": "image",
+      "badge": "SIZE",
+      "en": {
+        "title": "Image Resizer",
+        "desc": "Resize images by exact pixel width, height, or ratio."
+      },
+      "ar": {
+        "title": "تغيير أبعاد الصور",
+        "desc": "عدّل عرض وارتفاع الصور بدقة بالبكسل أو النسبة المئوية."
+      },
+      "es": {
+        "title": "Redimensionar imagen",
+        "desc": "Cambia las dimensiones exactas de cualquier imagen."
+      }
+    },
+    {
+      "slug": "image-crop-rotate",
+      "category": "image",
+      "badge": "CROP",
+      "en": {
+        "title": "Image Crop & Rotate",
+        "desc": "Crop aspect ratios, flip, and rotate photos cleanly."
+      },
+      "ar": {
+        "title": "قص وتدوير الصور",
+        "desc": "قص الصور وقم بتدويرها أو قلبها بأبعاد مخصصة."
+      },
+      "es": {
+        "title": "Recortar y rotar imagen",
+        "desc": "Recorta, gira y voltea tus imágenes al instante."
+      }
+    },
+    {
+      "slug": "image-filters",
+      "category": "image",
+      "badge": "FX",
+      "en": {
+        "title": "Image Filters",
+        "desc": "Apply brightness, contrast, blur, and grayscale presets."
+      },
+      "ar": {
+        "title": "فلاتر وتعديل الصور",
+        "desc": "طبّق فلاتر الإضاءة والتباين والأبيض والأسود على صورك."
+      },
+      "es": {
+        "title": "Filtros de imagen",
+        "desc": "Aplica ajustes de brillo, contraste y filtros visuales."
+      }
+    },
+    {
+      "slug": "image-watermark",
+      "category": "image",
+      "badge": "WM",
+      "en": {
+        "title": "Image Watermark",
+        "desc": "Add text or logo watermarks to protect your photos."
+      },
+      "ar": {
+        "title": "علامة مائية للصور",
+        "desc": "أضف نصاً أو شعاراً شفافاً لحماية حقوق صورك."
+      },
+      "es": {
+        "title": "Marca de agua imagen",
+        "desc": "Protege tus fotos añadiendo marcas de agua personalizadas."
+      }
+    },
+    {
+      "slug": "image-to-base64",
+      "category": "image",
+      "badge": "B64",
+      "en": {
+        "title": "Image to Base64",
+        "desc": "Encode any image file into a ready-to-use Data URI."
+      },
+      "ar": {
+        "title": "تحويل الصورة إلى Base64",
+        "desc": "حوّل أي صورة إلى كود Base64 جاهز للاستخدام في HTML وCSS."
+      },
+      "es": {
+        "title": "Imagen a Base64",
+        "desc": "Codifica imágenes en cadenas Base64 Data URI."
+      }
+    },
+    {
+      "slug": "qr-code-generator",
+      "category": "image",
+      "badge": "QR",
+      "en": {
+        "title": "QR Code Generator",
+        "desc": "Create crisp scannable QR codes for URLs, Wi-Fi, and text."
+      },
+      "ar": {
+        "title": "صانع رمز QR",
+        "desc": "أنشئ رموز QR عالية الدقة للروابط والنصوص وشبكات Wi-Fi."
+      },
+      "es": {
+        "title": "Generador de códigos QR",
+        "desc": "Crea códigos QR escaneables para enlaces y Wi-Fi."
+      }
+    },
+    {
+      "slug": "word-counter",
+      "category": "text",
+      "badge": "Aa",
+      "en": {
+        "title": "Word & Character Counter",
+        "desc": "Count words, characters, sentences, and keyword density."
+      },
+      "ar": {
+        "title": "عداد الكلمات والحروف",
+        "desc": "احسب الكلمات والحروف والجمل ووقت القراءة وكثافة الكلمات."
+      },
+      "es": {
+        "title": "Contador de palabras",
+        "desc": "Cuenta palabras, caracteres, oraciones y tiempo de lectura."
+      }
+    },
+    {
+      "slug": "text-diff",
+      "category": "text",
+      "badge": "DIFF",
+      "en": {
+        "title": "Text Diff Checker",
+        "desc": "Compare two versions of text or code line by line."
+      },
+      "ar": {
+        "title": "مقارنة النصوص",
+        "desc": "قارن بين نصين أو ملفين واكتشف الفروقات سطراً بسطر."
+      },
+      "es": {
+        "title": "Comparador de texto",
+        "desc": "Compara dos textos o códigos línea por línea."
+      }
+    },
+    {
+      "slug": "case-converter",
+      "category": "text",
+      "badge": "CASE",
+      "en": {
+        "title": "Text Case Converter",
+        "desc": "Switch between UPPERCASE, lowercase, Title & camelCase."
+      },
+      "ar": {
+        "title": "تحويل حالة الأحرف",
+        "desc": "حوّل النصوص الإنجليزية بين الأحرف الكبيرة والصغيرة والعناوين."
+      },
+      "es": {
+        "title": "Convertidor de mayúsculas",
+        "desc": "Cambia texto entre mayúsculas, minúsculas y título."
+      }
+    },
+    {
+      "slug": "text-cleaner",
+      "category": "text",
+      "badge": "CLN",
+      "en": {
+        "title": "Text Cleaner",
+        "desc": "Remove extra spaces, blank lines, and hidden formatting."
+      },
+      "ar": {
+        "title": "تنظيف النصوص",
+        "desc": "أزل المسافات الزائدة والأسطر الفارغة والتنسيقات غير المرغوبة."
+      },
+      "es": {
+        "title": "Limpiador de texto",
+        "desc": "Elimina espacios extra, saltos vacíos y formato oculto."
+      }
+    },
+    {
+      "slug": "find-replace",
+      "category": "text",
+      "badge": "F&R",
+      "en": {
+        "title": "Find & Replace Text",
+        "desc": "Bulk find and replace text with optional regex support."
+      },
+      "ar": {
+        "title": "بحث واستبدال النص",
+        "desc": "ابحث واستبدل الكلمات والعبارات داخل النصوص الطويلة دفعة واحدة."
+      },
+      "es": {
+        "title": "Buscar y reemplazar",
+        "desc": "Busca y reemplaza texto masivamente con o sin regex."
+      }
+    },
+    {
+      "slug": "line-tools",
+      "category": "text",
+      "badge": "LINE",
+      "en": {
+        "title": "Line Sorter & Deduplicator",
+        "desc": "Sort lines alphabetically, reverse order, or strip duplicates."
+      },
+      "ar": {
+        "title": "ترتيب وحذف الأسطر المكررة",
+        "desc": "رتّب الأسطر أبجدياً واحذف الأسطر المكررة بنقرة واحدة."
+      },
+      "es": {
+        "title": "Ordenar líneas",
+        "desc": "Ordena líneas alfabéticamente y elimina duplicados."
+      }
+    },
+    {
+      "slug": "word-frequency",
+      "category": "text",
+      "badge": "FREQ",
+      "en": {
+        "title": "Word Frequency Analyzer",
+        "desc": "Find the most repeated keywords and phrases in any draft."
+      },
+      "ar": {
+        "title": "تحليل تكرار الكلمات",
+        "desc": "اكتشف أكثر الكلمات تكراراً ونسبتها المئوية داخل مقالك."
+      },
+      "es": {
+        "title": "Frecuencia de palabras",
+        "desc": "Analiza la repetición y densidad de palabras en un texto."
+      }
+    },
+    {
+      "slug": "text-to-speech",
+      "category": "text",
+      "badge": "TTS",
+      "en": {
+        "title": "Text to Speech",
+        "desc": "Listen to pasted text aloud using native browser voices."
+      },
+      "ar": {
+        "title": "تحويل النص إلى صوت",
+        "desc": "استمع إلى النصوص العربية والإنجليزية بصوت واضح من المتصفح."
+      },
+      "es": {
+        "title": "Texto a voz",
+        "desc": "Escucha cualquier texto leído en voz alta en tu navegador."
+      }
+    },
+    {
+      "slug": "markdown-preview",
+      "category": "text",
+      "badge": "MD",
+      "en": {
+        "title": "Markdown Live Preview",
+        "desc": "Write Markdown and preview clean HTML side by side."
+      },
+      "ar": {
+        "title": "معاينة Markdown",
+        "desc": "اكتب نصوص Markdown وشاهد المعاينة المنسقة مباشرة."
+      },
+      "es": {
+        "title": "Vista previa Markdown",
+        "desc": "Escribe Markdown y previsualiza el HTML en tiempo real."
+      }
+    },
+    {
+      "slug": "slug-generator",
+      "category": "text",
+      "badge": "URL",
+      "en": {
+        "title": "URL Slug Generator",
+        "desc": "Turn article titles into clean, SEO-friendly URL slugs."
+      },
+      "ar": {
+        "title": "مولد روابط السيو (Slug)",
+        "desc": "حوّل عناوين المقالات إلى روابط نظيفة وصديقة لمحركات البحث."
+      },
+      "es": {
+        "title": "Generador de Slugs",
+        "desc": "Convierte títulos en enlaces limpios optimizados para SEO."
+      }
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "category": "text",
+      "badge": "TXT",
+      "en": {
+        "title": "Lorem Ipsum Generator",
+        "desc": "Generate placeholder paragraphs, sentences, or words."
+      },
+      "ar": {
+        "title": "مولد النصوص التجريبية",
+        "desc": "أنشئ فقرات نصوص تجريبية لتصاميم المواقع والواجهات."
+      },
+      "es": {
+        "title": "Generador Lorem Ipsum",
+        "desc": "Genera párrafos y textos de relleno para diseños."
+      }
+    },
+    {
+      "slug": "text-redactor",
+      "category": "text",
+      "badge": "HIDE",
+      "en": {
+        "title": "Zero-Upload Text Redactor",
+        "desc": "Mask emails, phone numbers, and sensitive IDs locally."
+      },
+      "ar": {
+        "title": "أداة التعتيم وإخفاء البيانات",
+        "desc": "أخفِ الأرقام والإيميلات والبيانات الحساسة من النصوص محلياً."
+      },
+      "es": {
+        "title": "Ocultar datos sensibles",
+        "desc": "Censura correos, teléfonos y datos privados localmente."
+      }
+    },
+    {
+      "slug": "json-formatter",
+      "category": "dev",
+      "badge": "{}",
+      "en": {
+        "title": "JSON Formatter & Validator",
+        "desc": "Beautify, minify, and pinpoint JSON syntax errors safely."
+      },
+      "ar": {
+        "title": "منسّق وفاحص JSON",
+        "desc": "رتّب أكواد JSON واضغطها واكتشف أخطاء الصياغة فوراً."
+      },
+      "es": {
+        "title": "Formateador JSON",
+        "desc": "Formatea, minifica y valida archivos JSON con seguridad."
+      }
+    },
+    {
+      "slug": "csv-viewer",
+      "category": "dev",
+      "badge": "CSV",
+      "en": {
+        "title": "CSV Viewer & Filter",
+        "desc": "Inspect, search, and sort large CSV tables in your browser."
+      },
+      "ar": {
+        "title": "عارض ملفات CSV",
+        "desc": "افتح جداول CSV وابحث فيها ورتّب أعمدتها بدون إكسل."
+      },
+      "es": {
+        "title": "Visor CSV",
+        "desc": "Visualiza, filtra y ordena tablas CSV en el navegador."
+      }
+    },
+    {
+      "slug": "csv-json-converter",
+      "category": "dev",
+      "badge": "C2J",
+      "en": {
+        "title": "CSV to JSON Converter",
+        "desc": "Convert CSV spreadsheets to structured JSON and back."
+      },
+      "ar": {
+        "title": "تحويل CSV إلى JSON",
+        "desc": "حوّل ملفات CSV إلى JSON منظم أو العكس بضغطة زر."
+      },
+      "es": {
+        "title": "CSV a JSON",
+        "desc": "Convierte hojas CSV en JSON estructurado y viceversa."
+      }
+    },
+    {
+      "slug": "base64",
+      "category": "dev",
+      "badge": "B64",
+      "en": {
+        "title": "Base64 Encoder / Decoder",
+        "desc": "Encode or decode Base64 and URL-safe Base64 strings."
+      },
+      "ar": {
+        "title": "تشفير وفك Base64",
+        "desc": "شفّر وفك تشفير نصوص Base64 القياسية والآمنة للروابط."
+      },
+      "es": {
+        "title": "Codificador Base64",
+        "desc": "Codifica y decodifica cadenas Base64 al instante."
+      }
+    },
+    {
+      "slug": "url-codec",
+      "category": "dev",
+      "badge": "%20",
+      "en": {
+        "title": "URL Encoder / Decoder",
+        "desc": "Encode query parameters or decode percent-encoded links."
+      },
+      "ar": {
+        "title": "ترميز وفك الروابط URL",
+        "desc": "رمّز الروابط العربية والخاصة أو فك ترميزها بسهولة."
+      },
+      "es": {
+        "title": "Codificador URL",
+        "desc": "Codifica y decodifica parámetros y enlaces URL."
+      }
+    },
+    {
+      "slug": "url-parser",
+      "category": "dev",
+      "badge": "URI",
+      "en": {
+        "title": "URL Parser",
+        "desc": "Break any URL into protocol, host, path, and query params."
+      },
+      "ar": {
+        "title": "محلل الروابط URL",
+        "desc": "فكّك أي رابط إلى نطاق ومسار ومعاملات استعلام بوضوح."
+      },
+      "es": {
+        "title": "Analizador de URL",
+        "desc": "Desglosa cualquier URL en dominio, ruta y parámetros."
+      }
+    },
+    {
+      "slug": "html-entities",
+      "category": "dev",
+      "badge": "&lt;",
+      "en": {
+        "title": "HTML Entities Encoder",
+        "desc": "Escape or unescape HTML special characters safely."
+      },
+      "ar": {
+        "title": "ترميز رموز HTML",
+        "desc": "حوّل رموز HTML الخاصة لتجنب أخطاء العرض في المتصفح."
+      },
+      "es": {
+        "title": "Entidades HTML",
+        "desc": "Codifica y decodifica caracteres especiales de HTML."
+      }
+    },
+    {
+      "slug": "html-minifier",
+      "category": "dev",
+      "badge": "HTML",
+      "en": {
+        "title": "HTML Minifier",
+        "desc": "Strip comments and whitespace to shrink HTML payloads."
+      },
+      "ar": {
+        "title": "ضغط كود HTML",
+        "desc": "احذف المسافات والتعليقات لتصغير حجم صفحات HTML."
+      },
+      "es": {
+        "title": "Minificador HTML",
+        "desc": "Reduce el peso de tu código HTML eliminando espacios."
+      }
+    },
+    {
+      "slug": "css-minifier",
+      "category": "dev",
+      "badge": "CSS",
+      "en": {
+        "title": "CSS Minifier",
+        "desc": "Compress stylesheets for faster page rendering."
+      },
+      "ar": {
+        "title": "ضغط كود CSS",
+        "desc": "اضغط ملفات التنسيق CSS لتسريع تحميل صفحات موقعك."
+      },
+      "es": {
+        "title": "Minificador CSS",
+        "desc": "Comprime hojas de estilo CSS para mayor velocidad."
+      }
+    },
+    {
+      "slug": "sql-formatter",
+      "category": "dev",
+      "badge": "SQL",
+      "en": {
+        "title": "SQL Formatter",
+        "desc": "Format complex SQL queries with readable indentation."
+      },
+      "ar": {
+        "title": "منسّق استعلامات SQL",
+        "desc": "رتّب استعلامات SQL الطويلة لتسهيل قراءتها ومراجعتها."
+      },
+      "es": {
+        "title": "Formateador SQL",
+        "desc": "Da formato legible a consultas SQL complejas."
+      }
+    },
+    {
+      "slug": "xml-formatter",
+      "category": "dev",
+      "badge": "XML",
+      "en": {
+        "title": "XML Formatter",
+        "desc": "Beautify and validate XML documents and sitemaps."
+      },
+      "ar": {
+        "title": "منسّق وفاحص XML",
+        "desc": "رتّب ملفات XML وخرائط المواقع وتأكد من سلامتها."
+      },
+      "es": {
+        "title": "Formateador XML",
+        "desc": "Formatea y valida documentos XML y sitemaps."
+      }
+    },
+    {
+      "slug": "regex-tester",
+      "category": "dev",
+      "badge": ".*",
+      "en": {
+        "title": "Regex Tester",
+        "desc": "Test regular expressions with real-time match highlighting."
+      },
+      "ar": {
+        "title": "مختبر التعبيرات النمطية Regex",
+        "desc": "اختبر تعبيرات Regex وشاهد التطابقات مباشرة على النص."
+      },
+      "es": {
+        "title": "Probador Regex",
+        "desc": "Prueba expresiones regulares con resaltado en vivo."
+      }
+    },
+    {
+      "slug": "hash-generator",
+      "category": "dev",
+      "badge": "SHA",
+      "en": {
+        "title": "Hash Generator (SHA-256)",
+        "desc": "Generate SHA-256, SHA-512, and MD5 hashes locally."
+      },
+      "ar": {
+        "title": "مولد التشفير Hash",
+        "desc": "أنشئ بصمات SHA-256 وSHA-512 للنصوص محلياً."
+      },
+      "es": {
+        "title": "Generador de Hash",
+        "desc": "Genera hashes SHA-256 y SHA-512 de forma local."
+      }
+    },
+    {
+      "slug": "uuid-generator",
+      "category": "dev",
+      "badge": "ID",
+      "en": {
+        "title": "UUID / GUID Generator",
+        "desc": "Generate bulk RFC-4122 v4 UUIDs with one click."
+      },
+      "ar": {
+        "title": "مولد معرّفات UUID",
+        "desc": "أنشئ معرّفات فريدة UUID v4 جاهزة للنسخ دفعة واحدة."
+      },
+      "es": {
+        "title": "Generador UUID",
+        "desc": "Genera identificadores únicos UUID v4 en lote."
+      }
+    },
+    {
+      "slug": "jwt-decoder",
+      "category": "dev",
+      "badge": "JWT",
+      "en": {
+        "title": "JWT Token Decoder",
+        "desc": "Inspect JWT header and payload claims without uploading."
+      },
+      "ar": {
+        "title": "فك رموز JWT",
+        "desc": "افحص محتوى وتاريخ انتهاء رموز JWT محلياً بأمان."
+      },
+      "es": {
+        "title": "Decodificador JWT",
+        "desc": "Inspecciona tokens JWT sin enviarlos a servidores."
+      }
+    },
+    {
+      "slug": "number-base-converter",
+      "category": "dev",
+      "badge": "HEX",
+      "en": {
+        "title": "Number Base Converter",
+        "desc": "Convert between Binary, Octal, Decimal, and Hexadecimal."
+      },
+      "ar": {
+        "title": "محول الأنظمة العددية",
+        "desc": "حوّل الأرقام بين النظام الثنائي والعشري والست عشري."
+      },
+      "es": {
+        "title": "Conversor de bases",
+        "desc": "Convierte entre binario, octal, decimal y hexadecimal."
+      }
+    },
+    {
+      "slug": "percentage-calculator",
+      "category": "calc",
+      "badge": "%",
+      "en": {
+        "title": "Percentage Calculator",
+        "desc": "Calculate percent increase, decrease, and ratios clearly."
+      },
+      "ar": {
+        "title": "حاسبة النسبة المئوية",
+        "desc": "احسب نسب الزيادة والخصم والنسبة بين أي رقمين بدقة."
+      },
+      "es": {
+        "title": "Calculadora de porcentajes",
+        "desc": "Calcula aumentos, descuentos y porcentajes fácilmente."
+      }
+    },
+    {
+      "slug": "discount-calculator",
+      "category": "calc",
+      "badge": "TAG",
+      "en": {
+        "title": "Discount Calculator",
+        "desc": "Find final sale price and exact savings after discounts."
+      },
+      "ar": {
+        "title": "حاسبة الخصم والتخفيضات",
+        "desc": "احسب السعر النهائي ومقدار التوفير بعد نسبة الخصم."
+      },
+      "es": {
+        "title": "Calculadora de descuentos",
+        "desc": "Calcula el precio final y el ahorro tras descuentos."
+      }
+    },
+    {
+      "slug": "sales-tax-calculator",
+      "category": "calc",
+      "badge": "TAX",
+      "en": {
+        "title": "Sales Tax & VAT Calculator",
+        "desc": "Add or extract VAT / sales tax (like 15% VAT) accurately."
+      },
+      "ar": {
+        "title": "حاسبة ضريبة القيمة المضافة",
+        "desc": "أضف أو استخرج ضريبة القيمة المضافة 15% من أي مبلغ."
+      },
+      "es": {
+        "title": "Calculadora de impuestos",
+        "desc": "Añade o extrae el IVA e impuestos sobre ventas."
+      }
+    },
+    {
+      "slug": "loan-calculator",
+      "category": "calc",
+      "badge": "LOAN",
+      "en": {
+        "title": "Loan Payment Calculator",
+        "desc": "Estimate monthly payments, total interest, and schedules."
+      },
+      "ar": {
+        "title": "حاسبة القروض والأقساط",
+        "desc": "احسب القسط الشهري وإجمالي الفوائد لأي قرض."
+      },
+      "es": {
+        "title": "Calculadora de préstamos",
+        "desc": "Estima cuotas mensuales e intereses totales."
+      }
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "category": "calc",
+      "badge": "ROI",
+      "en": {
+        "title": "Compound Interest Calculator",
+        "desc": "Project investment growth with recurring contributions."
+      },
+      "ar": {
+        "title": "حاسبة الفائدة المركبة",
+        "desc": "احسب نمو استثماراتك ومدخراتك بمرور السنوات."
+      },
+      "es": {
+        "title": "Interés compuesto",
+        "desc": "Proyecta el crecimiento de tus inversiones a largo plazo."
+      }
+    },
+    {
+      "slug": "tip-calculator",
+      "category": "calc",
+      "badge": "TIP",
+      "en": {
+        "title": "Tip & Bill Split Calculator",
+        "desc": "Calculate tips and split group bills fairly per person."
+      },
+      "ar": {
+        "title": "حاسبة تقسيم الفاتورة",
+        "desc": "احسب الإكرامية وقسّم الفاتورة بالتساوي بين الأشخاص."
+      },
+      "es": {
+        "title": "Calculadora de propinas",
+        "desc": "Calcula propinas y divide cuentas entre amigos."
+      }
+    },
+    {
+      "slug": "scientific-calculator",
+      "category": "calc",
+      "badge": "SIN",
+      "en": {
+        "title": "Scientific Calculator",
+        "desc": "Full trigonometry, logarithms, roots, and power math."
+      },
+      "ar": {
+        "title": "الآلة الحاسبة العلمية",
+        "desc": "حاسبة علمية متكاملة للدوال المثلثية واللوغاريتمات."
+      },
+      "es": {
+        "title": "Calculadora científica",
+        "desc": "Funciones trigonométricas, logaritmos y potencias."
+      }
+    },
+    {
+      "slug": "fraction-calculator",
+      "category": "calc",
+      "badge": "1/2",
+      "en": {
+        "title": "Fraction Calculator",
+        "desc": "Add, subtract, multiply, divide, and simplify fractions."
+      },
+      "ar": {
+        "title": "حاسبة الكسور",
+        "desc": "اجمع واطرح وبسّط الكسور الرياضية مع عرض الخطوات."
+      },
+      "es": {
+        "title": "Calculadora de fracciones",
+        "desc": "Suma, resta, multiplica y simplifica fracciones."
+      }
+    },
+    {
+      "slug": "statistics-calculator",
+      "category": "calc",
+      "badge": "AVG",
+      "en": {
+        "title": "Statistics Calculator",
+        "desc": "Compute mean, median, mode, variance, and std deviation."
+      },
+      "ar": {
+        "title": "حاسبة الإحصاء",
+        "desc": "احسب المتوسط والوسيط والمنوال والانحراف المعياري لمجموعة أرقام."
+      },
+      "es": {
+        "title": "Calculadora estadística",
+        "desc": "Calcula media, mediana, moda y desviación estándar."
+      }
+    },
+    {
+      "slug": "unit-converter",
+      "category": "calc",
+      "badge": "UNIT",
+      "en": {
+        "title": "Unit Converter",
+        "desc": "Convert length, weight, temperature, area, and speed."
+      },
+      "ar": {
+        "title": "محوّل الوحدات الشامل",
+        "desc": "حوّل بين وحدات الطول والوزن والحرارة والمساحة والسرعة."
+      },
+      "es": {
+        "title": "Conversor de unidades",
+        "desc": "Convierte longitud, peso, temperatura, área y velocidad."
+      }
+    },
+    {
+      "slug": "bmi-calculator",
+      "category": "calc",
+      "badge": "BMI",
+      "en": {
+        "title": "BMI Calculator",
+        "desc": "Check Body Mass Index across metric and imperial units."
+      },
+      "ar": {
+        "title": "حاسبة كتلة الجسم BMI",
+        "desc": "احسب مؤشر كتلة الجسم والوزن المثالي بالنظام المتري."
+      },
+      "es": {
+        "title": "Calculadora de IMC",
+        "desc": "Calcula tu Índice de Masa Corporal en segundos."
+      }
+    },
+    {
+      "slug": "business-days",
+      "category": "time",
+      "badge": "BIZ",
+      "en": {
+        "title": "Business Days Calculator",
+        "desc": "Add or subtract 5, 10, 15, or 30 working days skipping weekends."
+      },
+      "ar": {
+        "title": "حاسبة أيام العمل",
+        "desc": "احسب 5 أو 10 أو 30 يوم عمل مع استبعاد عطلة نهاية الأسبوع."
+      },
+      "es": {
+        "title": "Días hábiles",
+        "desc": "Suma o resta días laborables omitiendo fines de semana."
+      }
+    },
+    {
+      "slug": "date-calculator",
+      "category": "time",
+      "badge": "DATE",
+      "en": {
+        "title": "Online Date Calculator",
+        "desc": "Count exact days, weeks, and weekdays between two dates."
+      },
+      "ar": {
+        "title": "حاسبة التاريخ والفرق بين تاريخين",
+        "desc": "احسب عدد الأيام والأسابيع بين تاريخين أو أضف أياماً لتاريخ."
+      },
+      "es": {
+        "title": "Calculadora de fechas",
+        "desc": "Calcula días exactos y semanas entre dos fechas."
+      }
+    },
+    {
+      "slug": "age-calculator",
+      "category": "time",
+      "badge": "AGE",
+      "en": {
+        "title": "Age Calculator",
+        "desc": "Find exact age in years, months, days, and next birthday."
+      },
+      "ar": {
+        "title": "حاسبة العمر بدقة",
+        "desc": "احسب عمرك بالسنوات والأشهر والأيام وموعد عيد ميلادك القادم."
+      },
+      "es": {
+        "title": "Calculadora de edad",
+        "desc": "Calcula tu edad exacta en años, meses y días."
+      }
+    },
+    {
+      "slug": "days-until",
+      "category": "time",
+      "badge": "CNT",
+      "en": {
+        "title": "Days Until Countdown",
+        "desc": "Count exact days remaining until any target event date."
+      },
+      "ar": {
+        "title": "العد التنازلي للأيام",
+        "desc": "اعرف كم يوماً متبقياً على أي موعد أو مناسبة قادمة."
+      },
+      "es": {
+        "title": "Cuenta regresiva",
+        "desc": "Cuenta los días exactos que faltan para una fecha."
+      }
+    },
+    {
+      "slug": "time-zone-converter",
+      "category": "time",
+      "badge": "TZ",
+      "en": {
+        "title": "Time Zone Converter",
+        "desc": "Compare meeting times across global cities effortlessly."
+      },
+      "ar": {
+        "title": "محول المناطق الزمنية",
+        "desc": "قارن الأوقات بين مدن العالم لتحديد مواعيد الاجتماعات."
+      },
+      "es": {
+        "title": "Conversor de zonas horarias",
+        "desc": "Compara horarios entre ciudades del mundo fácilmente."
+      }
+    },
+    {
+      "slug": "timestamp-converter",
+      "category": "time",
+      "badge": "UNIX",
+      "en": {
+        "title": "Unix Timestamp Converter",
+        "desc": "Convert Epoch seconds/milliseconds to human dates."
+      },
+      "ar": {
+        "title": "محول الطابع الزمني Unix",
+        "desc": "حوّل التوقيت الرقمي Epoch إلى تاريخ ووقت مقروء."
+      },
+      "es": {
+        "title": "Conversor Timestamp",
+        "desc": "Convierte marcas de tiempo Unix a fechas legibles."
+      }
+    },
+    {
+      "slug": "stopwatch-timer",
+      "category": "time",
+      "badge": "TIME",
+      "en": {
+        "title": "Stopwatch & Timer",
+        "desc": "Accurate online stopwatch, lap tracker, and countdown."
+      },
+      "ar": {
+        "title": "ساعة إيقاف ومؤقت",
+        "desc": "ساعة إيقاف دقيقة ومؤقت تنازلي للمذاكرة والعمل."
+      },
+      "es": {
+        "title": "Cronómetro y temporizador",
+        "desc": "Cronómetro preciso con vueltas y cuenta regresiva."
+      }
+    },
+    {
+      "slug": "checklist",
+      "category": "productivity",
+      "badge": "CHK",
+      "en": {
+        "title": "Online Checklist Creator",
+        "desc": "Build interactive to-do checklists and export or print."
+      },
+      "ar": {
+        "title": "صانع قوائم المهام",
+        "desc": "أنشئ قوائم مهام تفاعلية قابلة للحفظ والطباعة فوراً."
+      },
+      "es": {
+        "title": "Creador de listas",
+        "desc": "Crea listas de verificación interactivas e imprimibles."
+      }
+    },
+    {
+      "slug": "password-generator",
+      "category": "productivity",
+      "badge": "PWD",
+      "en": {
+        "title": "Strong Password Generator",
+        "desc": "Generate cryptographically secure random passwords."
+      },
+      "ar": {
+        "title": "مولد كلمات مرور قوية",
+        "desc": "أنشئ كلمات مرور عشوائية وآمنة محلياً لحماية حساباتك."
+      },
+      "es": {
+        "title": "Generador de contraseñas",
+        "desc": "Genera contraseñas seguras y aleatorias localmente."
+      }
+    },
+    {
+      "slug": "password-strength",
+      "category": "productivity",
+      "badge": "CHK",
+      "en": {
+        "title": "Password Strength Checker",
+        "desc": "Estimate password entropy and crack time offline."
+      },
+      "ar": {
+        "title": "فاحص قوة كلمة المرور",
+        "desc": "اختبر قوة كلمة مرورك ومقاومتها للتخمين دون إرسالها لأي خادم."
+      },
+      "es": {
+        "title": "Verificador de contraseñas",
+        "desc": "Evalúa la seguridad de tus contraseñas sin subirlas."
+      }
+    },
+    {
+      "slug": "random-number-generator",
+      "category": "productivity",
+      "badge": "RNG",
+      "en": {
+        "title": "Random Number Generator",
+        "desc": "Pick unbiased random numbers within any custom range."
+      },
+      "ar": {
+        "title": "مولد الأرقام العشوائية",
+        "desc": "اختر أرقاماً عشوائية غير متحيزة ضمن أي نطاق تحدده."
+      },
+      "es": {
+        "title": "Números aleatorios",
+        "desc": "Genera números aleatorios dentro de cualquier rango."
+      }
+    },
+    {
+      "slug": "random-picker",
+      "category": "productivity",
+      "badge": "PICK",
+      "en": {
+        "title": "Random Name Picker",
+        "desc": "Draw fair random winners from any pasted list of names."
+      },
+      "ar": {
+        "title": "السحب العشوائي للأسماء",
+        "desc": "اختر فائزاً أو اسماً عشوائياً بنزاهة من أي قائمة."
+      },
+      "es": {
+        "title": "Selector aleatorio",
+        "desc": "Elige ganadores al azar de cualquier lista de nombres."
+      }
+    },
+    {
+      "slug": "color-converter",
+      "category": "design",
+      "badge": "HEX",
+      "en": {
+        "title": "Color Converter (HEX/RGB)",
+        "desc": "Convert between HEX, RGB, HSL, and CMYK with swatches."
+      },
+      "ar": {
+        "title": "محول أكواد الألوان",
+        "desc": "حوّل الألوان بين HEX وRGB وHSL مع معاينة فورية."
+      },
+      "es": {
+        "title": "Conversor de colores",
+        "desc": "Convierte entre HEX, RGB, HSL y CMYK al instante."
+      }
+    },
+    {
+      "slug": "contrast-checker",
+      "category": "design",
+      "badge": "WCAG",
+      "en": {
+        "title": "WCAG Contrast Checker",
+        "desc": "Verify AA and AAA text contrast ratios for accessibility."
+      },
+      "ar": {
+        "title": "فاحص تباين الألوان WCAG",
+        "desc": "تأكد من وضوح قراءة النصوص وتوافقها مع معايير الوصول."
+      },
+      "es": {
+        "title": "Verificador de contraste",
+        "desc": "Comprueba el contraste WCAG AA y AAA para accesibilidad."
+      }
+    },
+    {
+      "slug": "palette-generator",
+      "category": "design",
+      "badge": "PAL",
+      "en": {
+        "title": "Color Palette Generator",
+        "desc": "Create harmonious brand color schemes and copy CSS vars."
+      },
+      "ar": {
+        "title": "مولد لوحات الألوان",
+        "desc": "ابتكر تدرجات ولوحات ألوان متناسقة لمواقعك وتصاميمك."
+      },
+      "es": {
+        "title": "Generador de paletas",
+        "desc": "Crea paletas de colores armónicas para tus proyectos."
+      }
+    },
+    {
+      "slug": "gradient-generator",
+      "category": "design",
+      "badge": "GRAD",
+      "en": {
+        "title": "CSS Gradient Generator",
+        "desc": "Design smooth linear and radial CSS gradients visually."
+      },
+      "ar": {
+        "title": "مولد تدرجات CSS",
+        "desc": "صمّم تدرجات لونية احترافية وانسخ كود CSS جاهزاً."
+      },
+      "es": {
+        "title": "Generador de degradados",
+        "desc": "Diseña degradados CSS lineales y radiales visualmente."
+      }
+    },
+    {
+      "slug": "box-shadow-generator",
+      "category": "design",
+      "badge": "SHAD",
+      "en": {
+        "title": "CSS Box-Shadow Generator",
+        "desc": "Tune layered shadows visually and copy clean CSS."
+      },
+      "ar": {
+        "title": "مولد ظلال CSS",
+        "desc": "اضبط الظلال الناعمة لبطاقات موقعك وانسخ كود CSS مباشرة."
+      },
+      "es": {
+        "title": "Generador Box-Shadow",
+        "desc": "Ajusta sombras CSS en vivo y copia el código limpio."
+      }
+    },
+    {
+      "slug": "whatsapp-chat-analyzer",
+      "category": "productivity",
+      "badge": "CHAT",
+      "en": {
+        "title": "WhatsApp Chat Analyzer",
+        "desc": "Analyze exported chat stats & activity charts 100% locally."
+      },
+      "ar": {
+        "title": "محلل محادثات واتساب",
+        "desc": "حلّل إحصائيات محادثاتك المصدرة محلياً داخل متصفحك بخصوصية تامة."
+      },
+      "es": {
+        "title": "Analizador de chats",
+        "desc": "Analiza estadísticas de chats exportados localmente."
+      }
+    }
+  ],
+  "real_estate_tools": [
+    {
+      "slug": "homeowners-insurance-calculator",
+      "title": "Homeowners Insurance Calculator",
+      "desc": "Estimate monthly & annual homeowners insurance premiums."
+    },
+    {
+      "slug": "mortgage-calculator",
+      "title": "Mortgage Calculator",
+      "desc": "Calculate monthly mortgage principal, interest, tax & PMI."
+    },
+    {
+      "slug": "rent-vs-buy-calculator",
+      "title": "Rent vs. Buy Calculator",
+      "desc": "Compare long-term costs of renting versus buying a home."
+    },
+    {
+      "slug": "cap-rate-calculator",
+      "title": "Cap Rate Calculator",
+      "desc": "Measure net operating income yield on rental properties."
+    },
+    {
+      "slug": "cash-on-cash-return-calculator",
+      "title": "Cash-on-Cash Return Calculator",
+      "desc": "Evaluate annual pre-tax cash flow relative to cash invested."
+    },
+    {
+      "slug": "closing-costs-calculator",
+      "title": "Closing Costs Calculator",
+      "desc": "Estimate buyer and seller closing expenses accurately."
+    },
+    {
+      "slug": "down-payment-calculator",
+      "title": "Down Payment Calculator",
+      "desc": "Plan target down payment savings and LTV ratios."
+    },
+    {
+      "slug": "dscr-calculator",
+      "title": "DSCR Calculator",
+      "desc": "Compute Debt Service Coverage Ratio for investment loans."
+    },
+    {
+      "slug": "rental-property-roi-calculator",
+      "title": "Rental Property ROI Calculator",
+      "desc": "Analyze total return on investment for rental real estate."
+    },
+    {
+      "slug": "mortgage-refinance-calculator",
+      "title": "Mortgage Refinance Calculator",
+      "desc": "Check break-even month and lifetime savings on refinancing."
+    },
+    {
+      "slug": "house-flipping-profit-calculator",
+      "title": "House Flipping Profit Calculator",
+      "desc": "Estimate ARV, rehab costs, holding expenses, and net profit."
+    },
+    {
+      "slug": "property-tax-calculator",
+      "title": "Property Tax Calculator",
+      "desc": "Calculate annual and monthly property taxes by mill rate."
+    },
+    {
+      "slug": "acres-to-square-feet-converter",
+      "title": "Acres to Square Feet Converter",
+      "desc": "Convert land area between acres and square feet."
+    },
+    {
+      "slug": "square-feet-to-square-meters-converter",
+      "title": "Sq Ft to Sq Meters Converter",
+      "desc": "Convert floorplans between square feet and square meters."
+    },
+    {
+      "slug": "fha-loan-calculator",
+      "title": "FHA Loan Calculator",
+      "desc": "Estimate FHA mortgage payments and upfront MIP."
+    },
+    {
+      "slug": "va-loan-calculator",
+      "title": "VA Loan Calculator",
+      "desc": "Calculate zero-down VA home loan payments and funding fee."
+    },
+    {
+      "slug": "usda-loan-calculator",
+      "title": "USDA Loan Calculator",
+      "desc": "Estimate rural development USDA mortgage payments."
+    },
+    {
+      "slug": "pmi-calculator",
+      "title": "PMI Calculator",
+      "desc": "Estimate private mortgage insurance until 20% equity."
+    },
+    {
+      "slug": "hoa-fees-calculator",
+      "title": "HOA Fees Calculator",
+      "desc": "Measure impact of homeowners association dues on budget."
+    },
+    {
+      "slug": "home-equity-calculator",
+      "title": "Home Equity Calculator",
+      "desc": "Calculate current usable equity and HELOC limits."
+    },
+    {
+      "slug": "rental-cash-flow-calculator",
+      "title": "Rental Cash Flow Calculator",
+      "desc": "Project monthly net cash flow after vacancy & repairs."
+    },
+    {
+      "slug": "gross-rental-yield-calculator",
+      "title": "Gross Rental Yield Calculator",
+      "desc": "Quickly benchmark annual rental income against purchase price."
+    },
+    {
+      "slug": "net-operating-income-calculator",
+      "title": "Net Operating Income (NOI)",
+      "desc": "Compute property NOI before debt service and taxes."
+    },
+    {
+      "slug": "real-estate-commission-calculator",
+      "title": "Real Estate Commission Calculator",
+      "desc": "Split listing and buyer agent commissions cleanly."
+    },
+    {
+      "slug": "capital-gains-tax-estimator",
+      "title": "Capital Gains Tax Estimator",
+      "desc": "Estimate primary residence or investment sale tax impact."
+    },
+    {
+      "slug": "home-sale-net-proceeds-calculator",
+      "title": "Home Sale Net Proceeds",
+      "desc": "Calculate net cash received after payoff and closing fees."
+    },
+    {
+      "slug": "mortgage-amortization-calculator",
+      "title": "Mortgage Amortization Schedule",
+      "desc": "View year-by-year principal vs. interest payoff breakdown."
+    },
+    {
+      "slug": "extra-mortgage-payment-calculator",
+      "title": "Extra Mortgage Payment",
+      "desc": "See how extra monthly payments shave years off your loan."
+    },
+    {
+      "slug": "mortgage-points-calculator",
+      "title": "Mortgage Points Calculator",
+      "desc": "Compare upfront discount points against monthly savings."
+    },
+    {
+      "slug": "fixed-vs-adjustable-mortgage-calculator",
+      "title": "Fixed vs. ARM Calculator",
+      "desc": "Compare 30-year fixed rates against adjustable mortgages."
+    },
+    {
+      "slug": "escrow-calculator",
+      "title": "Escrow Payment Calculator",
+      "desc": "Estimate monthly escrow reserves for taxes and insurance."
+    },
+    {
+      "slug": "home-appreciation-calculator",
+      "title": "Home Appreciation Calculator",
+      "desc": "Forecast future property value at compound growth rates."
+    },
+    {
+      "slug": "home-maintenance-cost-calculator",
+      "title": "Home Maintenance Budget",
+      "desc": "Apply the 1%–2% annual upkeep rule to your home value."
+    },
+    {
+      "slug": "total-cost-of-homeownership-calculator",
+      "title": "Total Cost of Homeownership",
+      "desc": "Combine PITI, utilities, HOA, and maintenance in one view."
+    },
+    {
+      "slug": "rent-affordability-calculator",
+      "title": "Rent Affordability Calculator",
+      "desc": "Calculate comfortable monthly rent using the 30% rule."
+    },
+    {
+      "slug": "rent-increase-calculator",
+      "title": "Rent Increase Calculator",
+      "desc": "Project percentage and dollar rent adjustments over time."
+    },
+    {
+      "slug": "security-deposit-calculator",
+      "title": "Security Deposit Calculator",
+      "desc": "Calculate deposit limits and prorated move-in totals."
+    },
+    {
+      "slug": "rental-yield-calculator",
+      "title": "Rental Yield Calculator",
+      "desc": "Compare gross vs. net rental yield percentages."
+    },
+    {
+      "slug": "real-estate-investment-analyzer",
+      "title": "Real Estate Deal Analyzer",
+      "desc": "Score deals across cap rate, cash flow, and CoC return."
+    },
+    {
+      "slug": "price-per-square-foot-calculator",
+      "title": "Price Per Square Foot",
+      "desc": "Compare listing value per sq ft across neighborhoods."
+    },
+    {
+      "slug": "property-area-calculator",
+      "title": "Property Area Calculator",
+      "desc": "Calculate irregular room and lot square footage."
+    },
+    {
+      "slug": "lot-size-calculator",
+      "title": "Lot Size Calculator",
+      "desc": "Convert lot dimensions into sq ft, acres, and sq meters."
+    },
+    {
+      "slug": "property-value-growth-calculator",
+      "title": "Property Value Growth",
+      "desc": "Track historical and projected real estate equity growth."
+    },
+    {
+      "slug": "annual-property-tax-to-monthly-cost-calculator",
+      "title": "Annual to Monthly Property Tax",
+      "desc": "Convert yearly tax bills into monthly escrow amounts."
+    },
+    {
+      "slug": "square-feet-to-acres-converter",
+      "title": "Square Feet to Acres Converter",
+      "desc": "Convert square footage into exact acreage decimals."
+    }
+  ]
+}
