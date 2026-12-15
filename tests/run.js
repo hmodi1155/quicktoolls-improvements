@@ -572,7 +572,7 @@ check("new template tool cards use the correct localized names and descriptions"
   const catalog = JSON.parse(read("data/tools-catalog.json"));
   for (const locale of ["en", "ar", "es"]) {
     const html = read(locale === "en" ? "index.html" : locale + "/index.html");
-    const cards = [...html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)];
+    const cards = [...html.matchAll(/<a[^>]*class="tool-tile"[^>]*data-slug="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
     assert(cards.length === catalog.tools.length, locale + " has " + cards.length + " cards for " + catalog.tools.length + " catalog tools");
     for (const item of catalog.tools) {
       const card = cards.find(match => match[1] === item.slug);
@@ -1016,7 +1016,7 @@ check("structured data is valid JSON-LD", () => {
 check("all three homepage titles and descriptions are localized and descriptive", () => {
   for (const [file, locale] of [["index.html","en"],["ar/index.html","ar"],["es/index.html","es"]]) {
     const html = read(file);
-    const title = textOf((html.match(/<title>([\\s\\S]*?)<\\/title>/) || [, ""])[1]);
+    const title = textOf((html.match(/<title>([\s\S]*?)<\/title>/) || [, ""])[1]);
     const description = textOf((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
     assert(title.includes("QuickToolls") && title.length >= 30 && title.length <= 90, file + " has a weak or overlong title");
     assert(description.length >= 70 && description.length <= 180, file + " has a weak or overlong description");
