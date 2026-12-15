@@ -660,7 +660,17 @@ check("localized Text Redactor pages are preserved by the locale build", () => {
     assert(html.includes(phrase), file + " lost its translated content");
     assert(html.includes('hreflang="' + locale + '"'), file + " is missing its locale alternate");
   }
-  return "custom Arabic and Spanish pages protected";
+  for (const [locale, file] of [["en", "tools/text-redactor/index.html"], ["ar", "ar/tools/text-redactor/index.html"], ["es", "es/tools/text-redactor/index.html"]]) {
+    const html = read(file);
+    const prefix = locale === "en" ? "" : locale + "/";
+    const canonical = "https://quicktoolls.com/" + prefix + "tools/text-redactor/";
+    assert(html.includes('<link rel="canonical" href="' + canonical + '">'), file + " has wrong canonical");
+    for (const alternate of ["en", "ar", "es"]) {
+      const altPrefix = alternate === "en" ? "" : alternate + "/";
+      assert(html.includes('hreflang="' + alternate + '" href="https://quicktoolls.com/' + altPrefix + 'tools/text-redactor/"'), file + " is missing " + alternate + " alternate");
+    }
+  }
+  return "custom Arabic and Spanish pages protected; EN/AR/ES canonicals verified";
 });
 
 check("every category page exists", () => {
