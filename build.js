@@ -1265,6 +1265,9 @@ function build(options) {
       { loc: abs("whatsapp-chat-analyzer/"), lastmod: "2026-12-13", changefreq: "monthly", priority: "0.8" },
       { loc: abs("ar/whatsapp-chat-analyzer/"), lastmod: "2026-12-13", changefreq: "monthly", priority: "0.6" },
       { loc: abs("es/whatsapp-chat-analyzer/"), lastmod: "2026-12-13", changefreq: "monthly", priority: "0.6" },
+      { loc: abs("tools/text-redactor/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.7" },
+      { loc: abs("ar/tools/text-redactor/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
+      { loc: abs("es/tools/text-redactor/"), lastmod: BUILD_DATE, changefreq: "monthly", priority: "0.6" },
       ...["compress-pdf-to-100kb","compress-pdf-to-200kb","merge-pdf-files-in-order","convert-pdf-pages-to-jpg","turn-images-into-one-pdf","make-image-50kb","reduce-photo-to-100kb","png-vs-webp-convert","create-qr-code-that-scans","fix-common-json-errors"].map((slug) => ({ loc: abs("articles/" + slug + "/"), changefreq: "monthly", priority: "0.6" })),
       ...Object.keys(staticPages).map((key) => ({
         loc: abs("pages/" + key + "/"),
