@@ -20,20 +20,20 @@
     return node;
   }
   function field(label, control) {
-    var wrap = el("label", { className: "field" });
-    wrap.appendChild(el("span", { className: "field-label" }, label));
+    var wrap = el("label", { className: "redactor-field" });
+    wrap.appendChild(el("span", { className: "redactor-label" }, label));
     wrap.appendChild(control);
     return wrap;
   }
-  var input = el("textarea", { className: "area tall", rows: "9", placeholder: T.placeholder, "aria-label": T.input });
+  var input = el("textarea", { className: "tool-textarea", rows: "9", placeholder: T.placeholder, "aria-label": T.input });
   var output = el("textarea", { className: "area tall", rows: "9", readOnly: true, "aria-label": T.result });
   var email = el("input", { type: "checkbox", checked: true });
   var phone = el("input", { type: "checkbox", checked: true });
   var ids = el("input", { type: "checkbox", checked: true });
-  var status = el("p", { className: "msg", role: "status", "aria-live": "polite" });
+  var status = el("p", { className: "redactor-status", role: "status", "aria-live": "polite" });
   var options = el("div", { className: "redactor-options" });
   [[email,T.emails],[phone,T.phones],[ids,T.ids]].forEach(function (pair) {
-    var label = el("label", { className: "check-row" });
+    var label = el("label", { className: "redactor-option" });
     label.appendChild(pair[0]); label.appendChild(document.createTextNode(" " + pair[1])); options.appendChild(label);
   });
   function redact(source) {
@@ -55,9 +55,9 @@
     var summary = T.summary.replace("{emails}", processed.counts.emails).replace("{phones}", processed.counts.phones).replace("{ids}", processed.counts.ids);
     status.className = "msg ok"; status.textContent = T.ready + " " + summary;
   }
-  var actions = el("div", { className: "tool-actions" });
-  var runBtn = el("button", { type: "button", className: "btn primary" }, T.run);
-  var copyBtn = el("button", { type: "button", className: "btn ghost" }, T.copy);
+  var actions = el("div", { className: "tool-toolbar" });
+  var runBtn = el("button", { type: "button", className: "btn btn-primary" }, T.run);
+  var copyBtn = el("button", { type: "button", className: "btn btn-outline" }, T.copy);
   var downloadBtn = el("button", { type: "button", className: "btn ghost" }, T.download);
   var clearBtn = el("button", { type: "button", className: "btn ghost" }, T.clear);
   runBtn.addEventListener("click", run);
